@@ -6,7 +6,14 @@ import { createSupabaseServiceRoleClient } from "@/lib/supabase";
 import {
   startQuizSchema,
   submitQuizSchema,
+  attemptGenerationSchema,
+  mindMapSchema,
 } from "@/lib/validations/quiz";
+import {
+  buildMindMap,
+  buildRevisionNotes,
+  type MindMapResult,
+} from "@/lib/quiz/materials";
 
 export type QuizActionResult<T> =
   | { ok: true; data: T }
@@ -559,6 +566,245 @@ export async function getProgress(): Promise<
     });
 
     return { ok: true, data: progress };
+  } catch (error) {
+    return captureAndReturn(error);
+  }
+}
+
+export interface RevisionNotesSnapshot {
+  contentMd: string;
+  generatedAt: string;
+}
+
+export interface MindMapSnapshot {
+  structure: MindMapResult;
+  generatedAt: string;
+}
+
+async function requireOwnedAttempt(attemptId: string) {
+  const result = await getAttemptResult(attemptId);
+  if (!result.ok) {
+    throw new Error(result.error);
+  }
+  return result.data;
+}
+
+export async function getRevisionNotes(
+  attemptId: unknown,
+): Promise<QuizActionResult<RevisionNotesSnapshot>> {
+  try {
+    const userId = await getUserId();
+    if (!userId) {
+      return { ok: false, error: "Please sign in to view revision notes." };
+    }
+
+    const parsed = attemptGenerationSchema.safeParse({ attemptId });
+    if (!parsed.success) {
+      return { ok: false, error: "Invalid quiz attempt." };
+    }
+
+    const supabase = createSupabaseServiceRoleClient();
+    const { data: stored, error: storedError } = await supabase
+      .from("revision_notes")
+      .select("content_md,generated_at")
+      .eq("attempt_id", parsed.data.attemptId)
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (storedError) throw storedError;
+    if (stored) {
+      return {
+        ok: true,
+        data: {
+          contentMd: stored.content_md,
+          generatedAt: stored.generated_at,
+        },
+      };
+    }
+
+    const attempt = await requireOwnedAttempt(parsed.data.attemptId);
+    const contentMd = buildRevisionNotes(attempt);
+
+    const { data: saved, error: saveError } = await supabase
+      .from("revision_notes")
+      .insert({
+        user_id: userId,
+        attempt_id: attempt.attemptId,
+        topic_id: attempt.topicId,
+        content_md: contentMd,
+      })
+      .select("content_md,generated_at")
+      .single();
+
+    if (saveError) throw saveError;
+
+    return {
+      ok: true,
+      data: {
+        contentMd: saved.content_md,
+        generatedAt: saved.generated_at,
+      },
+    };
+  } catch (error) {
+    return captureAndReturn(error);
+  }
+}
+
+export async function regenerateRevisionNotes(
+  attemptId: unknown,
+): Promise<QuizActionResult<RevisionNotesSnapshot>> {
+  try {
+    const userId = await getUserId();
+    if (!userId) {
+      return { ok: false, error: "Please sign in to regenerate revision notes." };
+    }
+
+    const parsed = attemptGenerationSchema.safeParse({ attemptId });
+    if (!parsed.success) {
+      return { ok: false, error: "Invalid quiz attempt." };
+    }
+
+    const attempt = await requireOwnedAttempt(parsed.data.attemptId);
+    const contentMd = buildRevisionNotes(attempt);
+    const supabase = createSupabaseServiceRoleClient();
+
+    const { data: saved, error: saveError } = await supabase
+      .from("revision_notes")
+      .upsert(
+        {
+          user_id: userId,
+          attempt_id: attempt.attemptId,
+          topic_id: attempt.topicId,
+          content_md: contentMd,
+          generated_at: new Date().toISOString(),
+        },
+        { onConflict: "attempt_id" },
+      )
+      .select("content_md,generated_at")
+      .single();
+
+    if (saveError) throw saveError;
+
+    return {
+      ok: true,
+      data: {
+        contentMd: saved.content_md,
+        generatedAt: saved.generated_at,
+      },
+    };
+  } catch (error) {
+    return captureAndReturn(error);
+  }
+}
+
+export async function getMindMap(
+  attemptId: unknown,
+): Promise<QuizActionResult<MindMapSnapshot>> {
+  try {
+    const userId = await getUserId();
+    if (!userId) {
+      return { ok: false, error: "Please sign in to view the mind map." };
+    }
+
+    const parsed = attemptGenerationSchema.safeParse({ attemptId });
+    if (!parsed.success) {
+      return { ok: false, error: "Invalid quiz attempt." };
+    }
+
+    const supabase = createSupabaseServiceRoleClient();
+    const { data: stored, error: storedError } = await supabase
+      .from("mind_maps")
+      .select("structure,generated_at")
+      .eq("attempt_id", parsed.data.attemptId)
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (storedError) throw storedError;
+    if (stored) {
+      const validated = mindMapSchema.safeParse(stored.structure);
+      if (!validated.success) {
+        throw new Error("Stored mind map data is invalid.");
+      }
+      return {
+        ok: true,
+        data: {
+          structure: validated.data,
+          generatedAt: stored.generated_at,
+        },
+      };
+    }
+
+    const attempt = await requireOwnedAttempt(parsed.data.attemptId);
+    const structure = buildMindMap(attempt);
+    const validated = mindMapSchema.parse(structure);
+
+    const { data: saved, error: saveError } = await supabase
+      .from("mind_maps")
+      .insert({
+        user_id: userId,
+        attempt_id: attempt.attemptId,
+        topic_id: attempt.topicId,
+        structure: validated,
+      })
+      .select("structure,generated_at")
+      .single();
+
+    if (saveError) throw saveError;
+
+    return {
+      ok: true,
+      data: {
+        structure: saved.structure as MindMapResult,
+        generatedAt: saved.generated_at,
+      },
+    };
+  } catch (error) {
+    return captureAndReturn(error);
+  }
+}
+
+export async function regenerateMindMap(
+  attemptId: unknown,
+): Promise<QuizActionResult<MindMapSnapshot>> {
+  try {
+    const userId = await getUserId();
+    if (!userId) {
+      return { ok: false, error: "Please sign in to regenerate the mind map." };
+    }
+
+    const parsed = attemptGenerationSchema.safeParse({ attemptId });
+    if (!parsed.success) {
+      return { ok: false, error: "Invalid quiz attempt." };
+    }
+
+    const attempt = await requireOwnedAttempt(parsed.data.attemptId);
+    const structure = mindMapSchema.parse(buildMindMap(attempt));
+    const supabase = createSupabaseServiceRoleClient();
+
+    const { data: saved, error: saveError } = await supabase
+      .from("mind_maps")
+      .upsert(
+        {
+          user_id: userId,
+          attempt_id: attempt.attemptId,
+          topic_id: attempt.topicId,
+          structure,
+          generated_at: new Date().toISOString(),
+        },
+        { onConflict: "attempt_id" },
+      )
+      .select("structure,generated_at")
+      .single();
+
+    if (saveError) throw saveError;
+
+    return {
+      ok: true,
+      data: {
+        structure: saved.structure as MindMapResult,
+        generatedAt: saved.generated_at,
+      },
+    };
   } catch (error) {
     return captureAndReturn(error);
   }
