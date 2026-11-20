@@ -139,6 +139,37 @@ function shuffle<T>(items: readonly T[]): T[] {
   return shuffled;
 }
 
+function getTopicRelation(value: unknown) {
+  if (Array.isArray(value)) {
+    const first = value[0];
+    if (
+      first &&
+      typeof first === "object" &&
+      "title" in first &&
+      "subject" in first
+    ) {
+      return {
+        title: String(first.title),
+        subject: String(first.subject),
+      };
+    }
+  }
+
+  if (
+    value &&
+    typeof value === "object" &&
+    "title" in value &&
+    "subject" in value
+  ) {
+    return {
+      title: String(value.title),
+      subject: String(value.subject),
+    };
+  }
+
+  return null;
+}
+
 export async function getQuizTopics(): Promise<
   QuizActionResult<QuizTopic[]>
 > {
@@ -418,9 +449,7 @@ export async function getAttemptResult(
       };
     });
 
-    const topic = attempt.quiz_topics as
-      | { title: string; subject: string }
-      | null;
+    const topic = getTopicRelation(attempt.quiz_topics);
 
     return {
       ok: true,
@@ -468,9 +497,7 @@ export async function getAttemptHistory(
     if (error) throw error;
 
     const history = (data ?? []).map((attempt) => {
-      const topic = attempt.quiz_topics as
-        | { title: string; subject: string }
-        | null;
+      const topic = getTopicRelation(attempt.quiz_topics);
 
       return {
         id: attempt.id,
@@ -522,14 +549,12 @@ export async function getProgress(): Promise<
     >();
 
     for (const attempt of data ?? []) {
-      const topic = attempt.quiz_topics as
-        | { title: string; subject: string }
-        | null;
+      const topic = getTopicRelation(attempt.quiz_topics);
       const existing = grouped.get(attempt.topic_id) ?? {
         topicId: attempt.topic_id,
         topicTitle: topic?.title ?? "Quiz",
         subject: topic?.subject ?? "",
-        attempts: [],
+        attempts: [] as QuizProgressPoint[],
       };
 
       existing.attempts.push({

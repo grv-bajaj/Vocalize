@@ -33,7 +33,12 @@ function mcq(subtopic, question, options, correct, difficulty, explanation) {
   return {
     subtopic,
     question,
-    options,
+    options: {
+      A: options[0],
+      B: options[1],
+      C: options[2],
+      D: options[3],
+    },
     correct,
     difficulty,
     explanation,
