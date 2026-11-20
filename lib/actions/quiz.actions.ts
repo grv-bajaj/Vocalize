@@ -71,6 +71,38 @@ export interface QuizAttemptReview {
   answers: QuizReviewAnswer[];
 }
 
+export interface QuizHistoryAttempt {
+  id: string;
+  topicId: string;
+  topicTitle: string;
+  subject: string;
+  score: number;
+  totalQuestions: number;
+  percentage: number;
+  startedAt: string;
+  submittedAt: string;
+}
+
+export interface QuizProgressPoint {
+  attemptId: string;
+  submittedAt: string;
+  percentage: number;
+  score: number;
+  totalQuestions: number;
+}
+
+export interface QuizTopicProgress {
+  topicId: string;
+  topicTitle: string;
+  subject: string;
+  attemptsCount: number;
+  best: number;
+  average: number;
+  latest: number;
+  improvement: number;
+  attempts: QuizProgressPoint[];
+}
+
 function captureAndReturn<T>(error: unknown): QuizActionResult<T> {
   Sentry.captureException(error);
   const message =
@@ -398,6 +430,135 @@ export async function getAttemptResult(
         answers,
       },
     };
+  } catch (error) {
+    return captureAndReturn(error);
+  }
+}
+
+export async function getAttemptHistory(
+  topicId?: string,
+): Promise<QuizActionResult<QuizHistoryAttempt[]>> {
+  try {
+    const userId = await getUserId();
+    if (!userId) {
+      return { ok: false, error: "Please sign in to view quiz history." };
+    }
+
+    const supabase = createSupabaseServiceRoleClient();
+    let query = supabase
+      .from("quiz_attempts")
+      .select(
+        "id,topic_id,score,total_questions,percentage,started_at,submitted_at,quiz_topics(title,subject)",
+      )
+      .eq("user_id", userId)
+      .order("submitted_at", { ascending: false });
+
+    if (topicId) {
+      query = query.eq("topic_id", topicId);
+    }
+
+    const { data, error } = await query;
+    if (error) throw error;
+
+    const history = (data ?? []).map((attempt) => {
+      const topic = attempt.quiz_topics as
+        | { title: string; subject: string }
+        | null;
+
+      return {
+        id: attempt.id,
+        topicId: attempt.topic_id,
+        topicTitle: topic?.title ?? "Quiz",
+        subject: topic?.subject ?? "",
+        score: attempt.score,
+        totalQuestions: attempt.total_questions,
+        percentage: Number(attempt.percentage),
+        startedAt: attempt.started_at,
+        submittedAt: attempt.submitted_at,
+      };
+    });
+
+    return { ok: true, data: history };
+  } catch (error) {
+    return captureAndReturn(error);
+  }
+}
+
+export async function getProgress(): Promise<
+  QuizActionResult<QuizTopicProgress[]>
+> {
+  try {
+    const userId = await getUserId();
+    if (!userId) {
+      return { ok: false, error: "Please sign in to view progress." };
+    }
+
+    const supabase = createSupabaseServiceRoleClient();
+    const { data, error } = await supabase
+      .from("quiz_attempts")
+      .select(
+        "id,topic_id,score,total_questions,percentage,submitted_at,quiz_topics(title,subject)",
+      )
+      .eq("user_id", userId)
+      .order("submitted_at", { ascending: true });
+
+    if (error) throw error;
+
+    const grouped = new Map<
+      string,
+      {
+        topicId: string;
+        topicTitle: string;
+        subject: string;
+        attempts: QuizProgressPoint[];
+      }
+    >();
+
+    for (const attempt of data ?? []) {
+      const topic = attempt.quiz_topics as
+        | { title: string; subject: string }
+        | null;
+      const existing = grouped.get(attempt.topic_id) ?? {
+        topicId: attempt.topic_id,
+        topicTitle: topic?.title ?? "Quiz",
+        subject: topic?.subject ?? "",
+        attempts: [],
+      };
+
+      existing.attempts.push({
+        attemptId: attempt.id,
+        submittedAt: attempt.submitted_at,
+        percentage: Number(attempt.percentage),
+        score: attempt.score,
+        totalQuestions: attempt.total_questions,
+      });
+      grouped.set(attempt.topic_id, existing);
+    }
+
+    const progress = Array.from(grouped.values()).map((group) => {
+      const percentages = group.attempts.map(
+        (attempt) => attempt.percentage,
+      );
+      const latest = percentages.at(-1) ?? 0;
+      const previous = percentages.at(-2);
+      const average =
+        percentages.reduce((sum, percentage) => sum + percentage, 0) /
+        Math.max(percentages.length, 1);
+
+      return {
+        ...group,
+        attemptsCount: percentages.length,
+        best: Math.max(...percentages),
+        average: Math.round(average * 10) / 10,
+        latest,
+        improvement:
+          previous === undefined
+            ? 0
+            : Math.round((latest - previous) * 10) / 10,
+      };
+    });
+
+    return { ok: true, data: progress };
   } catch (error) {
     return captureAndReturn(error);
   }

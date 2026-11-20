@@ -903,6 +903,207 @@ body {
     margin-bottom: 16px;
   }
 
+  .quiz-history-main {
+    max-width: 1100px;
+  }
+
+  .quiz-history-layout,
+  .quiz-progress-section,
+  .quiz-compare-section,
+  .quiz-history-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .quiz-section-heading,
+  .quiz-history-heading,
+  .quiz-progress-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .quiz-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .quiz-progress-card {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    background: var(--card);
+  }
+
+  .quiz-progress-card-heading h3 {
+    margin-top: 3px;
+  }
+
+  .quiz-progress-card-heading span {
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+
+  .quiz-progress-card-heading .quiz-improvement {
+    border-radius: 999px;
+    padding: 5px 8px;
+    font-weight: 800;
+  }
+
+  .quiz-improvement.positive {
+    background: rgba(34, 197, 94, 0.12);
+    color: #16a34a;
+  }
+
+  .quiz-improvement.negative {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+  }
+
+  .quiz-progress-chart {
+    width: 100%;
+    height: 140px;
+  }
+
+  .quiz-chart-grid {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .quiz-chart-label {
+    fill: var(--muted-foreground);
+    font-size: 9px;
+  }
+
+  .quiz-chart-line {
+    fill: none;
+    stroke: #fe5933;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .quiz-chart-point {
+    fill: var(--card);
+    stroke: #fe5933;
+    stroke-width: 3;
+  }
+
+  .quiz-progress-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .quiz-progress-stats span,
+  .quiz-compare-card span {
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+
+  .quiz-progress-stats strong {
+    display: block;
+    color: var(--foreground);
+  }
+
+  .quiz-history-empty {
+    display: flex;
+    min-height: 120px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+  }
+
+  .quiz-compare-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .quiz-compare-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .quiz-compare-controls select {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    background: var(--card);
+    color: var(--foreground);
+  }
+
+  .quiz-compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .quiz-compare-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    background: var(--card);
+  }
+
+  .quiz-compare-card strong {
+    font-size: 22px;
+  }
+
+  .quiz-compare-card a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #fe5933;
+  }
+
+  .quiz-history-table {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .quiz-history-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(100px, 1fr)) 24px;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+  }
+
+  .quiz-history-row:last-child {
+    border-bottom: 0;
+  }
+
+  .quiz-history-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .quiz-history-row span {
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+
+  .quiz-history-subject {
+    color: #fe5933 !important;
+    font-weight: 800;
+  }
+
   @keyframes quizPulse {
     0%, 100% { opacity: 0.55; }
     50% { opacity: 1; }
@@ -918,7 +1119,10 @@ body {
 
     .quiz-topic-grid,
     .quiz-options,
-    .quiz-score-grid {
+    .quiz-score-grid,
+    .quiz-progress-grid,
+    .quiz-compare-controls,
+    .quiz-compare-grid {
       grid-template-columns: 1fr;
     }
 
@@ -939,6 +1143,20 @@ body {
     .quiz-review-status {
       width: 32px;
       height: 32px;
+    }
+
+    .quiz-history-heading,
+    .quiz-progress-stats {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .quiz-history-row {
+      grid-template-columns: 1fr 24px;
+    }
+
+    .quiz-history-row div:not(:first-child) {
+      display: none;
     }
   }
 
