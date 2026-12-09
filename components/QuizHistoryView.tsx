@@ -13,6 +13,12 @@ interface QuizHistoryViewProps {
   progress: QuizTopicProgress[];
 }
 
+const submittedAtFormatter = new Intl.DateTimeFormat("en-IN", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "Asia/Kolkata",
+});
+
 function ProgressChart({ attempts }: { attempts: QuizTopicProgress["attempts"] }) {
   const width = 300;
   const height = 140;
@@ -202,7 +208,11 @@ export function QuizHistoryView({
                 <div>
                   <span>Submitted</span>
                   <strong>
-                    {new Date(attempt.submittedAt).toLocaleDateString()}
+                    <time dateTime={attempt.submittedAt}>
+                      {submittedAtFormatter.format(
+                        new Date(attempt.submittedAt),
+                      )}
+                    </time>
                   </strong>
                 </div>
                 <ArrowUpRight size={16} />

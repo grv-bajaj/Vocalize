@@ -45,6 +45,25 @@ function mcq(subtopic, question, options, correct, difficulty, explanation) {
   };
 }
 
+function topicFromSource(source) {
+  return {
+    subject: source.subject,
+    title: source.topic,
+    description: source.description,
+    questions: source.questions.map((question) => ({
+      subtopic: question.subtopic,
+      question: question.question,
+      options: ["A", "B", "C", "D"].reduce((result, label) => {
+        result[label] = question.options[label];
+        return result;
+      }, {}),
+      correct: question.correct,
+      difficulty: question.difficulty,
+      explanation: question.explanation,
+    })),
+  };
+}
+
 const codingSource = JSON.parse(
   fs.readFileSync(
     path.join(root, "docs/json_sampel_data)for_quiz.json"),
@@ -52,22 +71,17 @@ const codingSource = JSON.parse(
   ),
 );
 
-const codingTopic = {
-  subject: codingSource.subject,
-  title: codingSource.topic,
-  description: codingSource.description,
-  questions: codingSource.questions.map((question) => ({
-    subtopic: question.subtopic,
-    question: question.question,
-    options: ["A", "B", "C", "D"].reduce((result, label) => {
-      result[label] = question.options[label];
-      return result;
-    }, {}),
-    correct: question.correct,
-    difficulty: question.difficulty,
-    explanation: question.explanation,
-  })),
-};
+const codingTopic = topicFromSource(codingSource);
+const additionalTopics = [
+  "quiz_english_grammar_essentials.json",
+  "quiz_personal_finance_basics.json",
+  "quiz_microeconomics_basics.json",
+].map((filename) => {
+  const source = JSON.parse(
+    fs.readFileSync(path.join(root, "scripts", "quiz-data", filename), "utf8"),
+  );
+  return topicFromSource(source);
+});
 
 const mathsTopic = {
   subject: "Maths",
@@ -198,7 +212,13 @@ const historyTopic = {
   ],
 };
 
-const topics = [codingTopic, mathsTopic, scienceTopic, historyTopic];
+const topics = [
+  codingTopic,
+  mathsTopic,
+  scienceTopic,
+  historyTopic,
+  ...additionalTopics,
+];
 
 async function validateAndUpsertTopic(topic) {
   if (topic.questions.length < 35) {
@@ -368,7 +388,11 @@ async function main() {
     throw new Error("At least 4 quiz topics are required.");
   }
 
-  for (const topic of topics) {
+  const topicsToSeed = process.argv.includes("--new-topics-only")
+    ? additionalTopics
+    : topics;
+
+  for (const topic of topicsToSeed) {
     const result = await validateAndUpsertTopic(topic);
     console.log(
       `Seeded ${topic.title}: ${result.activeCount} active questions.`,

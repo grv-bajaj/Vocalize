@@ -548,6 +548,16 @@ body {
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 8px 34px 8px 10px;
+    color-scheme: light;
+  }
+
+  .dark .quiz-filter select {
+    color-scheme: dark;
+  }
+
+  .quiz-filter select option {
+    background-color: var(--card);
+    color: var(--foreground);
   }
 
   .quiz-topic-grid {
