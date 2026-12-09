@@ -33,7 +33,7 @@ export default async function QuizTopicPage({
 
   return (
     <main className="quiz-runner-main">
-      <QuizRunner quiz={result.data} />
+      <QuizRunner key={result.data.attemptKey} quiz={result.data} />
     </main>
   );
 }

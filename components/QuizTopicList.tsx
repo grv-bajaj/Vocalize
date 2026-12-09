@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { BookOpen, Search } from "lucide-react";
+import { BookOpen, Clock, Search } from "lucide-react";
 import type { QuizTopic } from "@/lib/actions/quiz.actions";
+import { QUIZ_DURATION_SECONDS } from "@/lib/quiz/timer";
 
 interface QuizTopicListProps {
   topics: QuizTopic[];
@@ -78,10 +79,17 @@ export function QuizTopicList({ topics }: QuizTopicListProps) {
               <h2>{topic.title}</h2>
               <p>{topic.description || "Test your knowledge on this topic."}</p>
               <div className="quiz-topic-footer">
-                <span>{topic.question_count} questions</span>
+                <div className="quiz-topic-info">
+                  <span>{topic.question_count} questions</span>
+                  <span>
+                    <Clock size={15} aria-hidden="true" />
+                    {QUIZ_DURATION_SECONDS / 60} min
+                  </span>
+                </div>
                 <Link
                   href={`/quiz/${topic.id}`}
                   className="btn-primary quiz-start-link"
+                  prefetch={false}
                 >
                   Start quiz
                 </Link>
