@@ -915,7 +915,6 @@ body {
 
   .quiz-history-layout,
   .quiz-progress-section,
-  .quiz-compare-section,
   .quiz-history-section {
     display: flex;
     flex-direction: column;
@@ -1004,8 +1003,7 @@ body {
     gap: 6px;
   }
 
-  .quiz-progress-stats span,
-  .quiz-compare-card span {
+  .quiz-progress-stats span {
     color: var(--muted-foreground);
     font-size: 12px;
   }
@@ -1024,53 +1022,6 @@ body {
     gap: 10px;
     border: 1px dashed var(--border);
     border-radius: 16px;
-  }
-
-  .quiz-compare-controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .quiz-compare-controls label {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .quiz-compare-controls select {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 9px 10px;
-    background: var(--card);
-    color: var(--foreground);
-  }
-
-  .quiz-compare-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .quiz-compare-card {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px;
-    background: var(--card);
-  }
-
-  .quiz-compare-card strong {
-    font-size: 22px;
-  }
-
-  .quiz-compare-card a {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: #fe5933;
   }
 
   .quiz-history-table {
@@ -1282,9 +1233,7 @@ body {
     .quiz-topic-grid,
     .quiz-options,
     .quiz-score-grid,
-    .quiz-progress-grid,
-    .quiz-compare-controls,
-    .quiz-compare-grid {
+    .quiz-progress-grid {
       grid-template-columns: 1fr;
     }
 

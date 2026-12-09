@@ -78,12 +78,6 @@ export function QuizHistoryView({
   progress,
 }: QuizHistoryViewProps) {
   const [topicFilter, setTopicFilter] = useState("all");
-  const [firstAttemptId, setFirstAttemptId] = useState(
-    history[0]?.id ?? "",
-  );
-  const [secondAttemptId, setSecondAttemptId] = useState(
-    history[1]?.id ?? history[0]?.id ?? "",
-  );
 
   const topics = useMemo(
     () =>
@@ -102,11 +96,6 @@ export function QuizHistoryView({
     topicFilter === "all"
       ? history
       : history.filter((attempt) => attempt.topicId === topicFilter);
-
-  const firstAttempt =
-    history.find((attempt) => attempt.id === firstAttemptId) ?? null;
-  const secondAttempt =
-    history.find((attempt) => attempt.id === secondAttemptId) ?? null;
 
   return (
     <div className="quiz-history-layout">
@@ -155,57 +144,6 @@ export function QuizHistoryView({
           </div>
         )}
       </section>
-
-      {history.length >= 2 && (
-        <section className="quiz-compare-section">
-          <h2>Compare attempts</h2>
-          <div className="quiz-compare-controls">
-            <label>
-              <span>Attempt A</span>
-              <select
-                value={firstAttemptId}
-                onChange={(event) => setFirstAttemptId(event.target.value)}
-              >
-                {history.map((attempt) => (
-                  <option value={attempt.id} key={attempt.id}>
-                    {attempt.topicTitle} - {attempt.percentage}%
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <span>Attempt B</span>
-              <select
-                value={secondAttemptId}
-                onChange={(event) => setSecondAttemptId(event.target.value)}
-              >
-                {history.map((attempt) => (
-                  <option value={attempt.id} key={attempt.id}>
-                    {attempt.topicTitle} - {attempt.percentage}%
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          {firstAttempt && secondAttempt && (
-            <div className="quiz-compare-grid">
-              {[firstAttempt, secondAttempt].map((attempt, index) => (
-                <article className="quiz-compare-card" key={attempt.id}>
-                  <span>Attempt {index === 0 ? "A" : "B"}</span>
-                  <h3>{attempt.topicTitle}</h3>
-                  <strong>{attempt.score}/{attempt.totalQuestions}</strong>
-                  <p>{attempt.percentage}%</p>
-                  <Link href={`/quiz/attempts/${attempt.id}`}>
-                    Review attempt
-                    <ArrowUpRight size={14} />
-                  </Link>
-                </article>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
 
       <section className="quiz-history-section">
         <div className="quiz-history-heading">
