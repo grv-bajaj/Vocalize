@@ -7,6 +7,8 @@ import { auth } from "@clerk/nextjs/server";
 import Image from "next/image";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
+import { getAttemptHistory, getProgress } from "@/lib/actions/quiz.actions";
+import { HomeQuizCard } from "@/components/HomeQuizCard";
 
 const Page = async () => {
   const [{ userId }, companions] = await Promise.all([
@@ -16,6 +18,17 @@ const Page = async () => {
   const recentSessionsCompanions = userId
     ? await getUserSessions(userId, 10)
     : [];
+  const [historyResult, progressResult] = userId
+    ? await Promise.all([
+        getAttemptHistory(),
+        getProgress(),
+      ])
+    : [
+        { ok: false as const, error: "" },
+        { ok: false as const, error: "" },
+      ];
+  const quizHistory = historyResult.ok ? historyResult.data : [];
+  const quizProgress = progressResult.ok ? progressResult.data : [];
 
   return (
     <main>
@@ -37,29 +50,36 @@ const Page = async () => {
       </section>
 
       <section className='home-section'>
-        {recentSessionsCompanions.length > 0 ? (
-          <CompanionsList
-            title="Recently completed sessions"
-            companions={recentSessionsCompanions}
-            classNames="w-2/3 max-lg:w-full"
-          />
-        ) : (
-          <section className="companion-list flex w-2/3 flex-col items-center justify-center gap-4 py-10 text-center max-lg:w-full">
-            <Image
-              src="/images/cta.svg"
-              alt="Start your learning journey"
-              width={220}
-              height={140}
+        <div className="home-content-column">
+          {recentSessionsCompanions.length > 0 ? (
+            <CompanionsList
+              title="Recently completed sessions"
+              companions={recentSessionsCompanions}
+              classNames="w-full"
             />
-            <h2 className="text-2xl font-bold">Your learning journey starts here</h2>
-            <p className="max-w-md text-muted-foreground">
-              No sessions yet. Choose a companion above and start your first lesson.
-            </p>
-            <Link href="/companions" className="btn-primary">
-              Explore companions
-            </Link>
-          </section>
-        )}
+          ) : (
+            <section className="companion-list flex w-full flex-col items-center justify-center gap-4 py-10 text-center">
+              <Image
+                src="/images/cta.svg"
+                alt="Start your learning journey"
+                width={220}
+                height={140}
+              />
+              <h2 className="text-2xl font-bold">Your learning journey starts here</h2>
+              <p className="max-w-md text-muted-foreground">
+                No sessions yet. Choose a companion above and start your first lesson.
+              </p>
+              <Link href="/companions" className="btn-primary">
+                Explore companions
+              </Link>
+            </section>
+          )}
+          <HomeQuizCard
+            attempts={quizHistory}
+            progress={quizProgress}
+            classNames="w-full"
+          />
+        </div>
         <CTA />
       </section>
     </main>

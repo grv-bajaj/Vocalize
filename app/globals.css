@@ -202,6 +202,12 @@ body {
   .home-section {
     @apply flex gap-4 justify-between items-start w-full max-lg:flex-col-reverse max-lg:items-center;
   }
+  .home-content-column {
+    display: flex;
+    width: 66.666%;
+    flex-direction: column;
+    gap: 16px;
+  }
   .companions-grid {
     @apply flex flex-wrap gap-4 w-full max-md:justify-center;
   }
@@ -1316,6 +1322,199 @@ body {
     }
 
     .quiz-mind-branches {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .home-quiz-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 112px;
+    padding: 16px 20px;
+  }
+
+
+  .home-quiz-content h2 {
+    margin: 2px 0 4px;
+  }
+
+  .home-quiz-content p:last-child {
+    color: var(--muted-foreground);
+  }
+
+  .home-quiz-stats {
+    display: flex;
+    gap: 8px;
+  }
+
+  .home-quiz-stats span {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 5px;
+    min-width: 82px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    color: var(--muted-foreground);
+    font-size: 11px;
+  }
+
+  .home-quiz-stats svg {
+    grid-row: 1 / 3;
+    align-self: center;
+    color: #fe5933;
+  }
+
+  .home-quiz-stats strong {
+    color: var(--foreground);
+    font-size: 16px;
+  }
+
+  .home-quiz-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+  }
+
+
+  .quiz-secondary-link {
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+
+  .quiz-history-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    background: var(--card);
+  }
+
+  .journey-quiz-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    background: var(--card);
+  }
+
+  .journey-quiz-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .journey-quiz-heading > svg {
+    color: #fe5933;
+  }
+
+  .journey-quiz-empty {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .journey-quiz-empty > svg {
+    color: #fe5933;
+  }
+
+  .journey-quiz-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .journey-quiz-stats article {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  .journey-quiz-stats article > svg {
+    color: #fe5933;
+  }
+
+  .journey-quiz-stats article div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .journey-quiz-stats span {
+    color: var(--muted-foreground);
+    font-size: 11px;
+  }
+
+  .journey-quiz-latest {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .journey-quiz-latest div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .journey-quiz-latest span,
+  .journey-quiz-latest p {
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+
+  .journey-quiz-latest a,
+  .journey-quiz-history-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #fe5933;
+  }
+
+  .journey-quiz-history-link {
+    align-self: flex-end;
+  }
+
+  @media (max-width: 768px) {
+    .home-content-column {
+      width: 100%;
+    }
+    .home-quiz-card {
+      grid-template-columns: 1fr;
+      align-items: stretch;
+    }
+
+    .home-quiz-stats,
+    .home-quiz-actions {
+      grid-column: 1 / -1;
+    }
+
+    .journey-quiz-empty {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .journey-quiz-empty .btn-primary {
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+
+    .journey-quiz-stats {
       grid-template-columns: 1fr;
     }
   }

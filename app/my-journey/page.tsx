@@ -14,16 +14,22 @@ import {
 import Image from "next/image";
 import CompanionsList from "@/components/CompanionsList";
 import { GraduationCap, Trophy } from "lucide-react";
+import { getAttemptHistory, getProgress } from "@/lib/actions/quiz.actions";
+import { JourneyQuizInsights } from "@/components/JourneyQuizInsights";
 
 const Profile = async () => {
   const user = await currentUser();
   if (!user) redirect("/sign-in");
 
-  const [companions, sessionHistory, bookmarkedCompanions] = await Promise.all([
+  const [companions, sessionHistory, bookmarkedCompanions, historyResult, progressResult] = await Promise.all([
     getUserCompanions(user.id),
     getUserSessions(user.id),
     getBookmarkedCompanions(user.id),
+    getAttemptHistory(),
+    getProgress(),
   ]);
+  const quizHistory = historyResult.ok ? historyResult.data : [];
+  const quizProgress = progressResult.ok ? progressResult.data : [];
 
   return (
     <main className="min-lg:w-3/4">
@@ -62,6 +68,17 @@ const Profile = async () => {
         </div>
       </section>
       <Accordion className="gap-0">
+        <AccordionItem value="quiz">
+          <AccordionTrigger className="text-2xl font-bold">
+            Quiz Insights
+          </AccordionTrigger>
+          <AccordionContent>
+            <JourneyQuizInsights
+              history={quizHistory}
+              progress={quizProgress}
+            />
+          </AccordionContent>
+        </AccordionItem>
         <AccordionItem value="bookmarks">
           <AccordionTrigger className="text-2xl font-bold">
             Bookmarked Companions {`(${bookmarkedCompanions.length})`}
