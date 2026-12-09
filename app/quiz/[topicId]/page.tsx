@@ -1,6 +1,8 @@
 import { startQuiz } from "@/lib/actions/quiz.actions";
 import { QuizRunner } from "@/components/QuizRunner";
+import { currentUser } from "@clerk/nextjs/server";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 interface QuizTopicPageProps {
   params: Promise<{ topicId: string }>;
@@ -10,6 +12,9 @@ export default async function QuizTopicPage({
   params,
 }: QuizTopicPageProps) {
   const { topicId } = await params;
+  const user = await currentUser();
+  if (!user) redirect("/sign-in");
+
   const result = await startQuiz({ topicId });
 
   if (!result.ok) {

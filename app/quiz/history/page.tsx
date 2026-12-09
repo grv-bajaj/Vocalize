@@ -3,8 +3,13 @@ import {
   getProgress,
 } from "@/lib/actions/quiz.actions";
 import { QuizHistoryView } from "@/components/QuizHistoryView";
+import { currentUser } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 
 export default async function QuizHistoryPage() {
+  const user = await currentUser();
+  if (!user) redirect("/sign-in");
+
   const [historyResult, progressResult] = await Promise.all([
     getAttemptHistory(),
     getProgress(),

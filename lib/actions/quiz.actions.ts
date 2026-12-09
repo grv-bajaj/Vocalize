@@ -174,11 +174,6 @@ export async function getQuizTopics(): Promise<
   QuizActionResult<QuizTopic[]>
 > {
   try {
-    const userId = await getUserId();
-    if (!userId) {
-      return { ok: false, error: "Please sign in to view quizzes." };
-    }
-
     const supabase = createSupabaseServiceRoleClient();
     const { data, error } = await supabase
       .from("quiz_topics")
