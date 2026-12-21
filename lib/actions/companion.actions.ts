@@ -145,14 +145,22 @@ export const getRecentSessions = async (limit = 10) => {
     }));
 }
 
-export const getUserSessions = async (userId: string, limit = 10) => {
+export const getUserSessions = async (
+  userId: string,
+  limit: number | null = 10,
+) => {
     const supabase = createSupabaseClient();
-    const { data, error } = await supabase
+    let query = supabase
         .from('session_history')
         .select(`id, companions:companion_id (*)`)
         .eq('user_id', userId)
-        .order('created_at', { ascending: false })
-        .limit(limit)
+        .order('created_at', { ascending: false });
+
+    if (limit !== null) {
+        query = query.limit(limit);
+    }
+
+    const { data, error } = await query;
 
     if(error) throw new Error(error.message);
 

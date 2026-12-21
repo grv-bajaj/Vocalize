@@ -1,5 +1,5 @@
 import CompanionCard from '@/components/CompanionCard'
-import CompanionsList from '@/components/CompanionsList'
+import HomeRecentSessions from "@/components/HomeRecentSessions";
 import CTA from '@/components/CTA'
 import {getAllCompanions, getUserSessions} from "@/lib/actions/companion.actions";
 import {getSubjectColor} from "@/lib/utils";
@@ -16,7 +16,7 @@ const Page = async () => {
     getAllCompanions({ limit: 3 }),
   ]);
   const recentSessionsCompanions = userId
-    ? await getUserSessions(userId, 10)
+    ? await getUserSessions(userId, null)
     : [];
   const [historyResult, progressResult] = userId
     ? await Promise.all([
@@ -52,11 +52,7 @@ const Page = async () => {
       <section className='home-section'>
         <div className="home-content-column">
           {recentSessionsCompanions.length > 0 ? (
-            <CompanionsList
-              title="Recently completed sessions"
-              companions={recentSessionsCompanions}
-              classNames="w-full"
-            />
+            <HomeRecentSessions companions={recentSessionsCompanions} />
           ) : (
             <section className="companion-list flex w-full flex-col items-center justify-center gap-4 py-10 text-center">
               <Image

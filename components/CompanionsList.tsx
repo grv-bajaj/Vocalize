@@ -9,14 +9,16 @@ import {
 import { cn, getSubjectColor } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 interface CompanionsListProps {
   title: string;
   companions?: Companion[];
   classNames?: string;
+  footer?: ReactNode;
 }
 
-const CompanionsList = ({ title, companions, classNames }: CompanionsListProps) => {
+const CompanionsList = ({ title, companions, classNames, footer }: CompanionsListProps) => {
   const uniqueCompanions = companions?.filter((companion, index, all) => {
     const key = companion.sessionId ?? companion.id;
     return all.findIndex((item) => (item.sessionId ?? item.id) === key) === index;
@@ -91,6 +93,7 @@ const CompanionsList = ({ title, companions, classNames }: CompanionsListProps) 
           ))}
         </TableBody>
       </Table>
+      {footer}
     </article>
   );
 };
