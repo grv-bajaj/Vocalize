@@ -9,6 +9,7 @@ import { redirect } from "next/navigation";
 import {
   getUserCompanions,
   getUserSessions,
+  getUserSessionCount,
   getBookmarkedCompanions,
 } from "@/lib/actions/companion.actions";
 import Image from "next/image";
@@ -21,9 +22,17 @@ const Profile = async () => {
   const user = await currentUser();
   if (!user) redirect("/sign-in");
 
-  const [companions, sessionHistory, bookmarkedCompanions, historyResult, progressResult] = await Promise.all([
+  const [
+    companions,
+    sessionHistory,
+    sessionCount,
+    bookmarkedCompanions,
+    historyResult,
+    progressResult,
+  ] = await Promise.all([
     getUserCompanions(user.id),
-    getUserSessions(user.id),
+    getUserSessions(user.id, 3),
+    getUserSessionCount(),
     getBookmarkedCompanions(user.id),
     getAttemptHistory(),
     getProgress(),
@@ -54,7 +63,7 @@ const Profile = async () => {
           <div className="profile-stat">
             <div className="flex gap-2 items-center">
               <Trophy size={22} className="text-[#fe5933]" />
-              <p className="text-2xl font-bold">{sessionHistory.length}</p>
+              <p className="text-2xl font-bold">{sessionCount}</p>
             </div>
             <div>Lessons completed</div>
           </div>

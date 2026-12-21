@@ -151,7 +151,7 @@ export const getRecentSessions = async (limit = 10) => {
 
 export const getUserSessions = async (
   userId: string,
-  limit: number | null = 10,
+  limit: number | null = 3,
 ) => {
     const supabase = createSupabaseClient();
     let query = supabase
@@ -172,6 +172,21 @@ export const getUserSessions = async (
         ...companions,
         sessionId,
     }));
+}
+
+export const getUserSessionCount = async () => {
+    const { userId } = await auth();
+    if (!userId) throw new Error('You must be signed in to view session history');
+
+    const supabase = createSupabaseClient();
+    const { count, error } = await supabase
+        .from('session_history')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', userId);
+
+    if (error) throw new Error(error.message);
+
+    return count ?? 0;
 }
 
 export const getUserCompanions = async (userId: string) => {
