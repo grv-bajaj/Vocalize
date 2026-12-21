@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   Check,
@@ -40,17 +40,46 @@ function formatDuration(startedAt: string, submittedAt: string) {
   return `${minutes}m ${remainingSeconds}s`;
 }
 
+function renderInlineMarkdown(text: string, keyPrefix: number): ReactNode[] {
+  const parts = text.split(/(\*\*.+?\*\*|~~.+?~~|`[^`]+`|\*[^*]+\*)/g);
+
+  return parts.map((part, index) => {
+    const key = `${keyPrefix}-${index}`;
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={key}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("~~") && part.endsWith("~~")) {
+      return <del key={key}>{part.slice(2, -2)}</del>;
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return <code key={key}>{part.slice(1, -1)}</code>;
+    }
+    if (part.startsWith("*") && part.endsWith("*")) {
+      return <em key={key}>{part.slice(1, -1)}</em>;
+    }
+    return part;
+  });
+}
+
 function renderMarkdown(markdown: string) {
   return markdown.split("\n").map((line, index) => {
-    if (line.startsWith("# ")) return <h2 key={index}>{line.slice(2)}</h2>;
-    if (line.startsWith("## ")) return <h3 key={index}>{line.slice(3)}</h3>;
-    if (line.startsWith("### ")) return <h4 key={index}>{line.slice(4)}</h4>;
-    if (line.startsWith("#### ")) return <h5 key={index}>{line.slice(5)}</h5>;
+    if (line.startsWith("# ")) {
+      return <h2 key={index}>{renderInlineMarkdown(line.slice(2), index)}</h2>;
+    }
+    if (line.startsWith("## ")) {
+      return <h3 key={index}>{renderInlineMarkdown(line.slice(3), index)}</h3>;
+    }
+    if (line.startsWith("### ")) {
+      return <h4 key={index}>{renderInlineMarkdown(line.slice(4), index)}</h4>;
+    }
+    if (line.startsWith("#### ")) {
+      return <h5 key={index}>{renderInlineMarkdown(line.slice(5), index)}</h5>;
+    }
     if (line.startsWith("- [ ] ")) {
       return (
         <label className="quiz-notes-checklist" key={index}>
           <input type="checkbox" />
-          <span>{line.slice(6)}</span>
+          <span>{renderInlineMarkdown(line.slice(6), index)}</span>
         </label>
       );
     }
@@ -58,12 +87,12 @@ function renderMarkdown(markdown: string) {
       return (
         <p className="quiz-notes-bullet" key={index}>
           <span>•</span>
-          <span>{line.slice(2)}</span>
+          <span>{renderInlineMarkdown(line.slice(2), index)}</span>
         </p>
       );
     }
     if (!line.trim()) return <div className="quiz-notes-space" key={index} />;
-    return <p key={index}>{line}</p>;
+    return <p key={index}>{renderInlineMarkdown(line, index)}</p>;
   });
 }
 
