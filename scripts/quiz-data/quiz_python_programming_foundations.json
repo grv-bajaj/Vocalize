@@ -1,0 +1,462 @@
+{
+  "subject": "Coding",
+  "topic": "Python Programming Foundations",
+  "description": "Python syntax, control flow, functions, collections, exceptions and modules.",
+  "questions": [
+    {
+      "question": "What defines a block of code in Python?",
+      "subtopic": "Syntax & Data Types",
+      "options": {
+        "A": "Indentation",
+        "B": "Curly braces only",
+        "C": "A semicolon at every line",
+        "D": "Capital letters"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Python uses indentation to group statements into blocks."
+    },
+    {
+      "question": "Which character begins a single-line comment in Python?",
+      "subtopic": "Syntax & Data Types",
+      "options": {
+        "A": "#",
+        "B": "//",
+        "C": "!",
+        "D": "--"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A hash character begins a Python comment."
+    },
+    {
+      "question": "Which built-in type represents whole numbers?",
+      "subtopic": "Syntax & Data Types",
+      "options": {
+        "A": "int",
+        "B": "str",
+        "C": "bool",
+        "D": "list"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "int represents integer values."
+    },
+    {
+      "question": "What is the result type of 3.5 in Python?",
+      "subtopic": "Syntax & Data Types",
+      "options": {
+        "A": "float",
+        "B": "int",
+        "C": "str",
+        "D": "tuple"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A number written with a decimal point is a float."
+    },
+    {
+      "question": "What does None represent?",
+      "subtopic": "Syntax & Data Types",
+      "options": {
+        "A": "The absence of a value",
+        "B": "The number zero only",
+        "C": "An empty string",
+        "D": "A false string"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "None is Python's singleton value used to represent no value."
+    },
+    {
+      "question": "Which operator checks whether two values are equal?",
+      "subtopic": "Syntax & Data Types",
+      "options": {
+        "A": "==",
+        "B": "=",
+        "C": "is not",
+        "D": ":="
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The == operator compares values for equality."
+    },
+    {
+      "question": "Which statement about Python strings is correct?",
+      "subtopic": "Syntax & Data Types",
+      "options": {
+        "A": "Strings are immutable",
+        "B": "Strings can only contain letters",
+        "C": "Strings are mutable lists",
+        "D": "Strings cannot contain spaces"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A string cannot be changed in place; operations create new strings."
+    },
+    {
+      "question": "Which keyword begins a conditional branch?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "if",
+        "B": "for",
+        "C": "def",
+        "D": "import"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "if begins a conditional statement."
+    },
+    {
+      "question": "What does range(5) produce when iterated?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "0 through 4",
+        "B": "1 through 5",
+        "C": "0 through 5",
+        "D": "5 through 1"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The stop value is excluded, so range(5) yields 0, 1, 2, 3, 4."
+    },
+    {
+      "question": "Which loop naturally iterates over items in a list?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "for",
+        "B": "class",
+        "C": "try",
+        "D": "with"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A for loop iterates over items from an iterable such as a list."
+    },
+    {
+      "question": "What does break do inside a loop?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "Exits the nearest loop",
+        "B": "Skips to the next iteration",
+        "C": "Defines a function",
+        "D": "Restarts the loop from the beginning"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "break terminates the nearest enclosing loop."
+    },
+    {
+      "question": "What does continue do inside a loop?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "Skips the rest of the current iteration",
+        "B": "Exits the entire program",
+        "C": "Returns from the module",
+        "D": "Creates a new loop"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "continue moves to the next iteration without running the remaining loop body."
+    },
+    {
+      "question": "Which keyword adds another condition after an if branch?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "elif",
+        "B": "catch",
+        "C": "elseif()",
+        "D": "otherwise"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Python uses elif for an additional conditional branch."
+    },
+    {
+      "question": "Which keyword combines two conditions so both must be true?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "and",
+        "B": "or",
+        "C": "not",
+        "D": "in"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The and operator is true only when both operands are true."
+    },
+    {
+      "question": "Which keyword defines a function?",
+      "subtopic": "Functions & Scope",
+      "options": {
+        "A": "def",
+        "B": "func",
+        "C": "function",
+        "D": "lambda:"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A named Python function is declared with def."
+    },
+    {
+      "question": "Which keyword sends a value back from a function?",
+      "subtopic": "Functions & Scope",
+      "options": {
+        "A": "return",
+        "B": "yieldto",
+        "C": "send",
+        "D": "result"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "return exits a function and optionally supplies a value."
+    },
+    {
+      "question": "What does a function return if it reaches its end without a return statement?",
+      "subtopic": "Functions & Scope",
+      "options": {
+        "A": "None",
+        "B": "0",
+        "C": "False",
+        "D": "An empty list"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A function without an explicit return value returns None."
+    },
+    {
+      "question": "What does *args collect in a function definition?",
+      "subtopic": "Functions & Scope",
+      "options": {
+        "A": "Extra positional arguments in a tuple",
+        "B": "Extra keyword arguments in a dictionary",
+        "C": "Only integer arguments",
+        "D": "The function's return value"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "*args collects additional positional arguments into a tuple."
+    },
+    {
+      "question": "What does **kwargs collect in a function definition?",
+      "subtopic": "Functions & Scope",
+      "options": {
+        "A": "Extra keyword arguments in a dictionary",
+        "B": "Extra positional arguments in a list",
+        "C": "Only default arguments",
+        "D": "The function's local variables"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "**kwargs collects extra keyword arguments into a dictionary."
+    },
+    {
+      "question": "What kind of expression can a lambda function contain?",
+      "subtopic": "Functions & Scope",
+      "options": {
+        "A": "A single expression",
+        "B": "A sequence of statements with return",
+        "C": "A class declaration",
+        "D": "A try block"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A lambda creates a small anonymous function from a single expression."
+    },
+    {
+      "question": "When is a default argument value normally evaluated?",
+      "subtopic": "Functions & Scope",
+      "options": {
+        "A": "When the function is defined",
+        "B": "Every time before the module loads",
+        "C": "Only after the function returns",
+        "D": "Only when the value is None"
+      },
+      "correct": "A",
+      "difficulty": "hard",
+      "explanation": "Default argument expressions are evaluated once when the def statement executes."
+    },
+    {
+      "question": "Which Python collection is ordered and mutable?",
+      "subtopic": "Collections",
+      "options": {
+        "A": "list",
+        "B": "tuple",
+        "C": "frozenset",
+        "D": "str"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A list is an ordered, mutable sequence."
+    },
+    {
+      "question": "Which built-in sequence is immutable?",
+      "subtopic": "Collections",
+      "options": {
+        "A": "tuple",
+        "B": "list",
+        "C": "dict",
+        "D": "set"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A tuple cannot be changed after it is created."
+    },
+    {
+      "question": "What does a dictionary store?",
+      "subtopic": "Collections",
+      "options": {
+        "A": "Key-value pairs",
+        "B": "Only unique numbers",
+        "C": "An ordered set of functions",
+        "D": "Only text values"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A dictionary maps keys to values."
+    },
+    {
+      "question": "What is a key property of a set?",
+      "subtopic": "Collections",
+      "options": {
+        "A": "It stores unique elements",
+        "B": "It preserves duplicate entries",
+        "C": "It maps keys to values",
+        "D": "It is always sorted"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A set contains distinct elements and removes duplicates."
+    },
+    {
+      "question": "What does items[1:3] include?",
+      "subtopic": "Collections",
+      "options": {
+        "A": "Elements at indexes 1 and 2",
+        "B": "Elements at indexes 1, 2 and 3",
+        "C": "Only the element at index 3",
+        "D": "Every element before index 1"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A slice includes its start index and excludes its stop index."
+    },
+    {
+      "question": "Which list method adds one item to the end of a list?",
+      "subtopic": "Collections",
+      "options": {
+        "A": "append()",
+        "B": "pop()",
+        "C": "sort()",
+        "D": "clear()"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "append adds a single item to the end of a list."
+    },
+    {
+      "question": "What does a list comprehension commonly create?",
+      "subtopic": "Collections",
+      "options": {
+        "A": "A list from an iterable, optionally filtering or transforming items",
+        "B": "A function that runs forever",
+        "C": "A class with no methods",
+        "D": "A dictionary key only"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A list comprehension builds a list by iterating over an iterable."
+    },
+    {
+      "question": "Which construct handles an exception in Python?",
+      "subtopic": "Exceptions & Modules",
+      "options": {
+        "A": "try and except",
+        "B": "if and elif",
+        "C": "for and else",
+        "D": "class and def"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Code that may fail goes in try, with handling in except."
+    },
+    {
+      "question": "What is finally commonly used for?",
+      "subtopic": "Exceptions & Modules",
+      "options": {
+        "A": "Cleanup that should happen whether an exception occurred or not",
+        "B": "Declaring a module",
+        "C": "Repeating a failed loop",
+        "D": "Ignoring every exception"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A finally block is commonly used for cleanup after try/except processing."
+    },
+    {
+      "question": "What does with open('file.txt') as file help ensure?",
+      "subtopic": "Exceptions & Modules",
+      "options": {
+        "A": "The file is closed when the with block exits",
+        "B": "The file is always deleted",
+        "C": "The file is converted to a list",
+        "D": "The file is opened only for writing"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The file object's context manager closes it when the block exits."
+    },
+    {
+      "question": "Which exception commonly indicates that a value has the right type but is inappropriate?",
+      "subtopic": "Exceptions & Modules",
+      "options": {
+        "A": "ValueError",
+        "B": "TypeError",
+        "C": "ImportError",
+        "D": "IndexError"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "ValueError is raised for an inappropriate value of an otherwise valid type."
+    },
+    {
+      "question": "Which exception commonly indicates an operation received an inappropriate type?",
+      "subtopic": "Exceptions & Modules",
+      "options": {
+        "A": "TypeError",
+        "B": "ValueError",
+        "C": "KeyError",
+        "D": "StopIteration"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "TypeError commonly indicates an operation or function received an incompatible type."
+    },
+    {
+      "question": "Which keyword makes a module or name available from another module?",
+      "subtopic": "Exceptions & Modules",
+      "options": {
+        "A": "import",
+        "B": "export",
+        "C": "include",
+        "D": "using"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Python's import statement loads modules or names."
+    },
+    {
+      "question": "What is the purpose of if __name__ == '__main__': ?",
+      "subtopic": "Exceptions & Modules",
+      "options": {
+        "A": "Run code only when the file is executed as the main program",
+        "B": "Make every function private",
+        "C": "Import the module twice",
+        "D": "Declare a class constructor"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The guard distinguishes direct execution from importing the module."
+    }
+  ]
+}

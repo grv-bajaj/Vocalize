@@ -1,0 +1,462 @@
+{
+  "subject": "Coding",
+  "topic": "Java Programming Foundations",
+  "description": "Java syntax, types, control flow, object-oriented programming and core collections.",
+  "questions": [
+    {
+      "question": "Which keyword begins a class declaration in Java?",
+      "subtopic": "Syntax & Types",
+      "options": {
+        "A": "class",
+        "B": "object",
+        "C": "define",
+        "D": "struct"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The class keyword declares a class."
+    },
+    {
+      "question": "Which method signature is the conventional Java application entry point?",
+      "subtopic": "Syntax & Types",
+      "options": {
+        "A": "public static void main(String[] args)",
+        "B": "public void start(String args)",
+        "C": "static int main()",
+        "D": "private static run()"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The Java launcher conventionally starts at public static void main(String[] args)."
+    },
+    {
+      "question": "Which statement prints text followed by a line break?",
+      "subtopic": "Syntax & Types",
+      "options": {
+        "A": "System.printLine()",
+        "B": "System.out.println()",
+        "C": "Console.write()",
+        "D": "print.out()"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "System.out.println writes to standard output and ends the line."
+    },
+    {
+      "question": "Which punctuation mark normally ends a Java statement?",
+      "subtopic": "Syntax & Types",
+      "options": {
+        "A": ":",
+        "B": ";",
+        "C": ",",
+        "D": "."
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Most Java statements end with a semicolon."
+    },
+    {
+      "question": "Which token begins a single-line comment in Java?",
+      "subtopic": "Syntax & Types",
+      "options": {
+        "A": "//",
+        "B": "<!--",
+        "C": "**",
+        "D": "##"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A double slash starts a single-line Java comment."
+    },
+    {
+      "question": "What file extension is used for a Java source file?",
+      "subtopic": "Syntax & Types",
+      "options": {
+        "A": ".class",
+        "B": ".java",
+        "C": ".jar",
+        "D": ".js"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Java source code is conventionally saved in a .java file."
+    },
+    {
+      "question": "Which statement about String is correct?",
+      "subtopic": "Syntax & Types",
+      "options": {
+        "A": "String is a Java class, not a primitive type",
+        "B": "String stores only one character",
+        "C": "String is a numeric primitive",
+        "D": "String cannot hold spaces"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "String is a reference type provided by the Java standard library."
+    },
+    {
+      "question": "Which type is commonly used for whole-number values such as 42?",
+      "subtopic": "Variables & Operators",
+      "options": {
+        "A": "boolean",
+        "B": "int",
+        "C": "char",
+        "D": "double"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "int is Java's common 32-bit integer type."
+    },
+    {
+      "question": "Which primitive type stores true or false?",
+      "subtopic": "Variables & Operators",
+      "options": {
+        "A": "byte",
+        "B": "boolean",
+        "C": "float",
+        "D": "char"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The boolean type represents the two values true and false."
+    },
+    {
+      "question": "Which primitive type represents a single UTF-16 code unit?",
+      "subtopic": "Variables & Operators",
+      "options": {
+        "A": "String",
+        "B": "char",
+        "C": "long",
+        "D": "boolean"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Java char represents one UTF-16 code unit."
+    },
+    {
+      "question": "What does final prevent for a local variable after it has been assigned?",
+      "subtopic": "Variables & Operators",
+      "options": {
+        "A": "Reassignment",
+        "B": "Reading its value",
+        "C": "Use in an expression",
+        "D": "Declaration inside a method"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A final local variable can be assigned once and cannot then be reassigned."
+    },
+    {
+      "question": "For two int operands, what does the == operator compare?",
+      "subtopic": "Variables & Operators",
+      "options": {
+        "A": "Their primitive values",
+        "B": "Their variable names",
+        "C": "Their source-code locations",
+        "D": "Their declared types only"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "For primitive operands, == compares the values."
+    },
+    {
+      "question": "How should two String objects usually be compared for equal text?",
+      "subtopic": "Variables & Operators",
+      "options": {
+        "A": "Use equals()",
+        "B": "Use assignment =",
+        "C": "Use instanceof",
+        "D": "Use compare by identity with =="
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "String.equals compares character content; == checks whether references identify the same object."
+    },
+    {
+      "question": "What is the result of the Java integer expression 7 / 2?",
+      "subtopic": "Variables & Operators",
+      "options": {
+        "A": "3",
+        "B": "3.5",
+        "C": "4",
+        "D": "2"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Integer division discards the fractional part, producing 3."
+    },
+    {
+      "question": "Which construct runs a block only when a condition is true?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "if",
+        "B": "import",
+        "C": "package",
+        "D": "new"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "An if statement conditionally runs its body."
+    },
+    {
+      "question": "Which keyword introduces an alternative branch when an if condition is false?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "otherwise",
+        "B": "else",
+        "C": "then",
+        "D": "except"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The else branch runs when the preceding if condition is false."
+    },
+    {
+      "question": "Which loop is commonly used when the number of iterations is known?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "for",
+        "B": "try",
+        "C": "switch",
+        "D": "catch"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A for loop is commonly used for counted iteration."
+    },
+    {
+      "question": "When is a while loop condition checked?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "Before each iteration",
+        "B": "Only after the loop finishes",
+        "C": "Only once at compile time",
+        "D": "After every second iteration"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A while loop checks its condition before each iteration."
+    },
+    {
+      "question": "What does break do inside a loop?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "Ends the nearest loop",
+        "B": "Skips only the current statement",
+        "C": "Restarts the program",
+        "D": "Declares a new block"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "break exits the nearest enclosing loop."
+    },
+    {
+      "question": "What does continue do inside a loop?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "Skips to the next iteration",
+        "B": "Ends the entire program",
+        "C": "Exits every enclosing method",
+        "D": "Repeats the previous iteration"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "continue skips the remaining statements in the current iteration."
+    },
+    {
+      "question": "In a traditional switch statement, what can happen when a case has no break?",
+      "subtopic": "Control Flow",
+      "options": {
+        "A": "Execution can continue into the following case",
+        "B": "The switch cannot compile",
+        "C": "The case becomes a loop",
+        "D": "The default case always runs first"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Without a break, control can fall through to the next case label."
+    },
+    {
+      "question": "What is a constructor used for?",
+      "subtopic": "Methods & OOP",
+      "options": {
+        "A": "Initializing a new object",
+        "B": "Declaring a package",
+        "C": "Catching an exception",
+        "D": "Importing a class"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A constructor initializes an instance when it is created."
+    },
+    {
+      "question": "Which description of a Java constructor is correct?",
+      "subtopic": "Methods & OOP",
+      "options": {
+        "A": "It has the class name and no return type",
+        "B": "It must be named main",
+        "C": "It always returns int",
+        "D": "It must be declared static"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A constructor has the same name as its class and declares no return type."
+    },
+    {
+      "question": "Which keyword declares that one class inherits from another class?",
+      "subtopic": "Methods & OOP",
+      "options": {
+        "A": "extends",
+        "B": "inherits",
+        "C": "implements",
+        "D": "superclass"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A Java class uses extends to inherit from a class."
+    },
+    {
+      "question": "Which keyword indicates that a class implements an interface?",
+      "subtopic": "Methods & OOP",
+      "options": {
+        "A": "extends",
+        "B": "implements",
+        "C": "interfaceOf",
+        "D": "instanceof"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "A class declares interface implementation with implements."
+    },
+    {
+      "question": "What is method overloading?",
+      "subtopic": "Methods & OOP",
+      "options": {
+        "A": "Same method name with different parameter lists",
+        "B": "Replacing a field with a class",
+        "C": "Defining two packages with one name",
+        "D": "Changing only a method's return type"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Overloaded methods share a name but have different parameter lists."
+    },
+    {
+      "question": "What is method overriding?",
+      "subtopic": "Methods & OOP",
+      "options": {
+        "A": "A subclass provides an implementation for an inherited method",
+        "B": "A method calls itself forever",
+        "C": "Two methods differ only by return type",
+        "D": "A field hides a package"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Overriding lets a subclass provide behavior for an inherited method signature."
+    },
+    {
+      "question": "What does encapsulation commonly involve?",
+      "subtopic": "Methods & OOP",
+      "options": {
+        "A": "Keeping fields private and exposing controlled methods",
+        "B": "Making every field global",
+        "C": "Removing all methods from a class",
+        "D": "Putting every class in one file"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Encapsulation hides internal state and offers controlled access through a class API."
+    },
+    {
+      "question": "Which collection is a resizable list implementation?",
+      "subtopic": "Collections & Exceptions",
+      "options": {
+        "A": "ArrayList",
+        "B": "HashMap",
+        "C": "HashSet",
+        "D": "Tree"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "ArrayList is a resizable array implementation of List."
+    },
+    {
+      "question": "Which collection stores key-value mappings?",
+      "subtopic": "Collections & Exceptions",
+      "options": {
+        "A": "HashMap",
+        "B": "ArrayList",
+        "C": "LinkedList",
+        "D": "Queue"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "HashMap stores mappings from keys to values."
+    },
+    {
+      "question": "What does List<String> communicate to the compiler?",
+      "subtopic": "Collections & Exceptions",
+      "options": {
+        "A": "The list is intended to contain String values",
+        "B": "The list can contain only one item",
+        "C": "The list is immutable",
+        "D": "The list is a map"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Generics provide compile-time type information for collection elements."
+    },
+    {
+      "question": "Which block handles a matching exception thrown from a try block?",
+      "subtopic": "Collections & Exceptions",
+      "options": {
+        "A": "catch",
+        "B": "finally",
+        "C": "throws",
+        "D": "package"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A catch block handles an exception of a compatible type."
+    },
+    {
+      "question": "What is the usual purpose of a finally block?",
+      "subtopic": "Collections & Exceptions",
+      "options": {
+        "A": "Run cleanup code after try/catch processing",
+        "B": "Declare a new exception type",
+        "C": "Repeat the try block",
+        "D": "Prevent all exceptions"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A finally block is used for cleanup and normally runs after try/catch processing."
+    },
+    {
+      "question": "What does try-with-resources do for an AutoCloseable resource?",
+      "subtopic": "Collections & Exceptions",
+      "options": {
+        "A": "Closes it automatically when the block exits",
+        "B": "Converts it to a primitive",
+        "C": "Keeps it open for the entire program",
+        "D": "Catches every possible error"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Try-with-resources automatically closes declared resources when the block exits."
+    },
+    {
+      "question": "Which statement about IOException is generally correct?",
+      "subtopic": "Collections & Exceptions",
+      "options": {
+        "A": "It is a checked exception that must be caught or declared",
+        "B": "It is a primitive type",
+        "C": "It is always ignored by the compiler",
+        "D": "It is a collection"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "IOException is checked, so code must catch it or declare it with throws."
+    }
+  ]
+}

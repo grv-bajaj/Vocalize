@@ -1,0 +1,462 @@
+{
+  "subject": "Coding",
+  "topic": "Next.js App Router Essentials",
+  "description": "App Router files, dynamic routes, layouts, server and client components, caching and Route Handlers.",
+  "questions": [
+    {
+      "question": "In the App Router, which file creates the UI for the root route /?",
+      "subtopic": "Routing & Files",
+      "options": {
+        "A": "app/page.tsx",
+        "B": "app/layout.tsx only",
+        "C": "app/root.tsx",
+        "D": "pages/index.html"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A page file at app/page.tsx defines the root route UI."
+    },
+    {
+      "question": "What does a folder such as app/blog represent?",
+      "subtopic": "Routing & Files",
+      "options": {
+        "A": "A route segment in the URL hierarchy",
+        "B": "A database table",
+        "C": "A CSS class",
+        "D": "A React hook"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Folders in the App Router define route segments."
+    },
+    {
+      "question": "What does app/blog/[slug]/page.tsx define?",
+      "subtopic": "Routing & Files",
+      "options": {
+        "A": "A dynamic route with a slug segment",
+        "B": "A static file named slug",
+        "C": "A route group omitted from the URL",
+        "D": "A request middleware"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Square brackets define a dynamic segment whose value can vary."
+    },
+    {
+      "question": "What does [...slug] represent in a route folder?",
+      "subtopic": "Routing & Files",
+      "options": {
+        "A": "A required catch-all route segment",
+        "B": "An optional query parameter",
+        "C": "A CSS module",
+        "D": "A static route named slug"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A catch-all segment matches one or more remaining path segments."
+    },
+    {
+      "question": "What does [[...slug]] allow that [...slug] does not?",
+      "subtopic": "Routing & Files",
+      "options": {
+        "A": "The catch-all segment can also be absent",
+        "B": "It matches only one segment",
+        "C": "It disables routing",
+        "D": "It creates a route handler"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The optional catch-all pattern can match the route with no remaining segments."
+    },
+    {
+      "question": "What is the effect of a route group folder such as (marketing)?",
+      "subtopic": "Routing & Files",
+      "options": {
+        "A": "It organizes routes without adding that folder name to the URL",
+        "B": "It makes every route dynamic",
+        "C": "It creates a query parameter",
+        "D": "It prevents layouts from applying"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Parenthesized route groups organize files but are omitted from the URL."
+    },
+    {
+      "question": "Where can a file in the public directory commonly be referenced from?",
+      "subtopic": "Routing & Files",
+      "options": {
+        "A": "By a root-relative URL using its filename",
+        "B": "Only through a database query",
+        "C": "Only from a Server Action",
+        "D": "By importing it as a route"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Files in public are served from root-relative URLs."
+    },
+    {
+      "question": "What is the main role of a layout.tsx file?",
+      "subtopic": "Layouts & Navigation",
+      "options": {
+        "A": "Provide shared UI around child routes",
+        "B": "Define a database schema",
+        "C": "Handle only POST requests",
+        "D": "Replace every page component"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Layouts wrap child pages or nested layouts with shared UI."
+    },
+    {
+      "question": "What must the root layout include?",
+      "subtopic": "Layouts & Navigation",
+      "options": {
+        "A": "html and body elements",
+        "B": "A GET function",
+        "C": "A useState call",
+        "D": "A dynamic route parameter"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The root layout is required and must define the html and body tags."
+    },
+    {
+      "question": "What is a documented behavior of shared layouts during navigation?",
+      "subtopic": "Layouts & Navigation",
+      "options": {
+        "A": "They preserve state and do not rerender",
+        "B": "They are deleted after every click",
+        "C": "They render only on the client",
+        "D": "They cannot contain navigation"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Shared layouts preserve state and remain interactive across navigation."
+    },
+    {
+      "question": "Which component is the standard Next.js way to link between routes?",
+      "subtopic": "Layouts & Navigation",
+      "options": {
+        "A": "next/link Link",
+        "B": "next/button Button",
+        "C": "react/route Route",
+        "D": "next/navigation Anchor"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The Link component from next/link provides client-side navigation features."
+    },
+    {
+      "question": "When may Next.js automatically prefetch a route linked with Link?",
+      "subtopic": "Layouts & Navigation",
+      "options": {
+        "A": "When the link enters the viewport",
+        "B": "Only after a form is submitted",
+        "C": "Only during a production build",
+        "D": "Whenever a user types in a text box"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Next.js can prefetch Link routes as the links enter the viewport."
+    },
+    {
+      "question": "What is the purpose of loading.tsx in a route segment?",
+      "subtopic": "Layouts & Navigation",
+      "options": {
+        "A": "Provide loading UI while the route's content is prepared",
+        "B": "Define the route's database",
+        "C": "Replace the root layout",
+        "D": "Declare supported HTTP methods"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A loading file provides fallback UI and can enable streaming for the route."
+    },
+    {
+      "question": "Which file convention defines a route's not-found UI?",
+      "subtopic": "Layouts & Navigation",
+      "options": {
+        "A": "not-found.tsx",
+        "B": "missing.tsx",
+        "C": "404.route.ts",
+        "D": "empty.tsx"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The not-found file convention supplies not-found UI for a route segment."
+    },
+    {
+      "question": "What component type are App Router pages and layouts by default?",
+      "subtopic": "Server & Client Components",
+      "options": {
+        "A": "Server Components",
+        "B": "Client Components",
+        "C": "Web Components",
+        "D": "Service Workers"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Layouts and pages are Server Components by default."
+    },
+    {
+      "question": "When is a Client Component appropriate?",
+      "subtopic": "Server & Client Components",
+      "options": {
+        "A": "When using state, event handlers or browser APIs",
+        "B": "Whenever a component renders text",
+        "C": "For every database query",
+        "D": "Only for static images"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Client Components support interactivity and browser-only APIs."
+    },
+    {
+      "question": "Which directive marks a component module as a Client Component?",
+      "subtopic": "Server & Client Components",
+      "options": {
+        "A": "'use client'",
+        "B": "'use browser'",
+        "C": "'client only'",
+        "D": "'use state'"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The use client directive establishes a client boundary."
+    },
+    {
+      "question": "Where should a private API key normally be used?",
+      "subtopic": "Server & Client Components",
+      "options": {
+        "A": "In server-side code, not exposed to the client bundle",
+        "B": "In a client component's visible text",
+        "C": "In a public image URL",
+        "D": "Inside a CSS selector"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Server Components can use secrets without bundling them for the browser."
+    },
+    {
+      "question": "Which is a benefit of using Server Components where possible?",
+      "subtopic": "Server & Client Components",
+      "options": {
+        "A": "Less JavaScript needs to be sent to the browser",
+        "B": "All routes become static automatically",
+        "C": "The browser no longer needs HTML",
+        "D": "CSS is disabled"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Server Components can reduce the JavaScript sent to the client."
+    },
+    {
+      "question": "What does hydration do for a Client Component on the first load?",
+      "subtopic": "Server & Client Components",
+      "options": {
+        "A": "Makes its prerendered UI interactive using JavaScript",
+        "B": "Moves the database into the browser",
+        "C": "Converts TypeScript into CSS",
+        "D": "Creates a new URL segment"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Hydration attaches client-side behavior to prerendered HTML."
+    },
+    {
+      "question": "What should generally be true of props passed from a Server Component to a Client Component?",
+      "subtopic": "Server & Client Components",
+      "options": {
+        "A": "They should be serializable by React",
+        "B": "They must contain a database connection",
+        "C": "They must be functions from the server",
+        "D": "They must be browser DOM nodes"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Values crossing the Server/Client boundary must be serializable."
+    },
+    {
+      "question": "How can an App Router Server Component fetch data?",
+      "subtopic": "Fetching & Caching",
+      "options": {
+        "A": "Use asynchronous I/O such as fetch or a database client",
+        "B": "Only through useEffect",
+        "C": "Only by reading localStorage",
+        "D": "Only through a Route Handler"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Server Components can use fetch, database clients and other asynchronous I/O."
+    },
+    {
+      "question": "In the current installed Next.js docs, are fetch requests cached by default?",
+      "subtopic": "Fetching & Caching",
+      "options": {
+        "A": "No, they are not cached by default",
+        "B": "Yes, every fetch is cached forever",
+        "C": "Only POST requests are cached",
+        "D": "Only requests made in Client Components are cached"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The installed Next.js 16 guide says fetch requests are not cached by default."
+    },
+    {
+      "question": "What does the 'use cache' directive do when applied to an async function?",
+      "subtopic": "Fetching & Caching",
+      "options": {
+        "A": "Caches the function's result",
+        "B": "Makes the function run only in the browser",
+        "C": "Turns the function into a route",
+        "D": "Disables server rendering"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The use cache directive enables caching for a function's returned result."
+    },
+    {
+      "question": "What is cacheLife commonly used to configure?",
+      "subtopic": "Fetching & Caching",
+      "options": {
+        "A": "The lifetime or revalidation profile of cached data",
+        "B": "The HTTP request body",
+        "C": "A route's URL segment",
+        "D": "The number of React components"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "cacheLife defines how long a cached result is considered fresh."
+    },
+    {
+      "question": "How can uncached asynchronous content be streamed while a fallback is shown?",
+      "subtopic": "Fetching & Caching",
+      "options": {
+        "A": "Wrap the content in Suspense with a fallback",
+        "B": "Put it in a CSS file",
+        "C": "Use a static export only",
+        "D": "Add a query string to the route"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Suspense lets the prerendered shell show a fallback while async content loads."
+    },
+    {
+      "question": "What does revalidation generally do to cached content?",
+      "subtopic": "Fetching & Caching",
+      "options": {
+        "A": "Refreshes or invalidates it so updated data can be served",
+        "B": "Deletes the route definition",
+        "C": "Converts a Server Component to a Client Component",
+        "D": "Changes the URL path"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Revalidation refreshes cached data according to a time-based or on-demand policy."
+    },
+    {
+      "question": "What happens to identical fetch requests in a React component tree according to the guide?",
+      "subtopic": "Fetching & Caching",
+      "options": {
+        "A": "They are memoized by default",
+        "B": "They always create duplicate database tables",
+        "C": "They are converted to POST requests",
+        "D": "They are rejected"
+      },
+      "correct": "A",
+      "difficulty": "hard",
+      "explanation": "The guide notes identical fetch requests in a component tree are memoized by default."
+    },
+    {
+      "question": "Which filename defines an App Router Route Handler?",
+      "subtopic": "Route Handlers",
+      "options": {
+        "A": "route.ts",
+        "B": "handler.tsx",
+        "C": "api.tsx",
+        "D": "request.page.ts"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Route Handlers are defined in route.js or route.ts files inside app."
+    },
+    {
+      "question": "How is a GET Route Handler commonly declared?",
+      "subtopic": "Route Handlers",
+      "options": {
+        "A": "Export an async function named GET",
+        "B": "Export a component named Page",
+        "C": "Call useEffect in layout.tsx",
+        "D": "Create a file named get.html"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A Route Handler exports a function named for the HTTP method, such as GET."
+    },
+    {
+      "question": "Which request and response APIs can Route Handlers use?",
+      "subtopic": "Route Handlers",
+      "options": {
+        "A": "Web Request and Response APIs",
+        "B": "Only XMLHttpRequest callbacks",
+        "C": "Only React props",
+        "D": "Only database result objects"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Route Handlers use the standard Web Request and Response APIs."
+    },
+    {
+      "question": "Which set contains supported Route Handler HTTP methods?",
+      "subtopic": "Route Handlers",
+      "options": {
+        "A": "GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS",
+        "B": "GET and TRACE only",
+        "C": "CREATE, READ, UPDATE and REMOVE only",
+        "D": "OPEN and CLOSE only"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The App Router supports these standard HTTP method exports."
+    },
+    {
+      "question": "Can route.ts and page.tsx define the same route segment together?",
+      "subtopic": "Route Handlers",
+      "options": {
+        "A": "No, they cannot coexist at the same segment level",
+        "B": "Yes, but only when both are client components",
+        "C": "Yes, if one is named index.ts",
+        "D": "Only in development"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A Route Handler and page cannot be defined at the same route segment level."
+    },
+    {
+      "question": "What happens when an unsupported HTTP method is called for a Route Handler?",
+      "subtopic": "Route Handlers",
+      "options": {
+        "A": "Next.js returns 405 Method Not Allowed",
+        "B": "The route silently becomes a page",
+        "C": "The request is always cached",
+        "D": "Next.js returns 200 with no body"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Unsupported methods receive a 405 response."
+    },
+    {
+      "question": "Are Route Handler responses cached by default?",
+      "subtopic": "Route Handlers",
+      "options": {
+        "A": "No; GET handlers can opt into caching",
+        "B": "Yes; every method is cached forever",
+        "C": "Only POST handlers are cached",
+        "D": "Caching is controlled by CSS"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Route Handlers are not cached by default; GET can opt in under documented rules."
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "subject": "Language",
+  "topic": "Mandarin Chinese Essentials",
+  "description": "Pinyin, tones, useful phrases, numbers, characters and basic Mandarin sentence patterns.",
+  "questions": [
+    {
+      "question": "What is Pinyin mainly used for?",
+      "subtopic": "Pinyin & Tones",
+      "options": {
+        "A": "Representing Mandarin pronunciation with the Latin alphabet",
+        "B": "Replacing all Chinese characters in every context",
+        "C": "Writing only traditional characters",
+        "D": "Showing sentence punctuation"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Pinyin is a romanization system used to represent Mandarin pronunciation."
+    },
+    {
+      "question": "How many lexical tones are commonly taught for Mandarin, including the neutral tone?",
+      "subtopic": "Pinyin & Tones",
+      "options": {
+        "A": "Two",
+        "B": "Three",
+        "C": "Four plus a neutral tone",
+        "D": "Seven"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Mandarin is commonly taught with four main tones and a neutral tone."
+    },
+    {
+      "question": "Which tone mark appears in mā?",
+      "subtopic": "Pinyin & Tones",
+      "options": {
+        "A": "First tone",
+        "B": "Second tone",
+        "C": "Third tone",
+        "D": "Fourth tone"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The macron in mā marks the first tone."
+    },
+    {
+      "question": "Which tone mark appears in mǎ?",
+      "subtopic": "Pinyin & Tones",
+      "options": {
+        "A": "First tone",
+        "B": "Second tone",
+        "C": "Third tone",
+        "D": "Fourth tone"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "The caron in mǎ marks the third tone."
+    },
+    {
+      "question": "Why are tone marks important in Mandarin Pinyin?",
+      "subtopic": "Pinyin & Tones",
+      "options": {
+        "A": "They distinguish syllables that can have different meanings",
+        "B": "They show whether a word is a noun",
+        "C": "They replace spaces between words",
+        "D": "They mark plural nouns only"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The same syllable with different tones can represent different words or meanings."
+    },
+    {
+      "question": "In Pinyin, how is p generally different from b?",
+      "subtopic": "Pinyin & Tones",
+      "options": {
+        "A": "p is aspirated; b is unaspirated",
+        "B": "p is always silent; b is always voiced",
+        "C": "p is a vowel; b is a tone mark",
+        "D": "They have identical pronunciation"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Pinyin distinguishes aspirated p from unaspirated b."
+    },
+    {
+      "question": "What commonly happens when a third-tone syllable comes before another third-tone syllable?",
+      "subtopic": "Pinyin & Tones",
+      "options": {
+        "A": "The first is usually pronounced with a rising tone",
+        "B": "Both syllables become silent",
+        "C": "The second changes to the first tone",
+        "D": "The words are joined into one character"
+      },
+      "correct": "A",
+      "difficulty": "hard",
+      "explanation": "In third-tone sandhi, the first of two consecutive third tones is commonly pronounced like a second tone."
+    },
+    {
+      "question": "What does 你好 (nǐ hǎo) commonly mean?",
+      "subtopic": "Greetings & Phrases",
+      "options": {
+        "A": "Hello",
+        "B": "Good night",
+        "C": "Thank you",
+        "D": "Goodbye"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "你好 is a common greeting meaning hello."
+    },
+    {
+      "question": "What does 谢谢 (xièxie) mean?",
+      "subtopic": "Greetings & Phrases",
+      "options": {
+        "A": "Please",
+        "B": "Thank you",
+        "C": "Excuse me",
+        "D": "See you tomorrow"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "谢谢 is the common phrase for thank you."
+    },
+    {
+      "question": "What does 再见 (zàijiàn) mean?",
+      "subtopic": "Greetings & Phrases",
+      "options": {
+        "A": "Goodbye",
+        "B": "Good morning",
+        "C": "Sorry",
+        "D": "Welcome"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "再见 is a common way to say goodbye."
+    },
+    {
+      "question": "What is 请问 (qǐngwèn) commonly used to mean?",
+      "subtopic": "Greetings & Phrases",
+      "options": {
+        "A": "May I ask?",
+        "B": "I am hungry",
+        "C": "Well done",
+        "D": "I do not know"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "请问 is a polite expression used before asking a question."
+    },
+    {
+      "question": "What does 对不起 (duìbuqǐ) mean?",
+      "subtopic": "Greetings & Phrases",
+      "options": {
+        "A": "Sorry",
+        "B": "You're welcome",
+        "C": "Good luck",
+        "D": "Please sit"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "对不起 is a common apology."
+    },
+    {
+      "question": "What does 不客气 (bú kèqi) commonly mean in response to thanks?",
+      "subtopic": "Greetings & Phrases",
+      "options": {
+        "A": "You're welcome",
+        "B": "Goodbye",
+        "C": "Please wait",
+        "D": "I agree"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "不客气 is a common response meaning you're welcome."
+    },
+    {
+      "question": "Which phrase is a polite way to say 'please' before a request?",
+      "subtopic": "Greetings & Phrases",
+      "options": {
+        "A": "请 (qǐng)",
+        "B": "猫 (māo)",
+        "C": "水 (shuǐ)",
+        "D": "书 (shū)"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "请 is used as a polite please in requests."
+    },
+    {
+      "question": "What number does 一 (yī) represent?",
+      "subtopic": "Numbers & Time",
+      "options": {
+        "A": "One",
+        "B": "Two",
+        "C": "Three",
+        "D": "Ten"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "一 is the Mandarin character for one."
+    },
+    {
+      "question": "What number does 十 (shí) represent?",
+      "subtopic": "Numbers & Time",
+      "options": {
+        "A": "Five",
+        "B": "Eight",
+        "C": "Ten",
+        "D": "Twenty"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "十 means ten."
+    },
+    {
+      "question": "How is the number 20 commonly written in Mandarin characters?",
+      "subtopic": "Numbers & Time",
+      "options": {
+        "A": "二十",
+        "B": "十二",
+        "C": "两百",
+        "D": "二"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "二十 combines two and ten to represent twenty."
+    },
+    {
+      "question": "What day of the week is 星期一 (xīngqīyī)?",
+      "subtopic": "Numbers & Time",
+      "options": {
+        "A": "Monday",
+        "B": "Wednesday",
+        "C": "Friday",
+        "D": "Sunday"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "星期一 means Monday."
+    },
+    {
+      "question": "What does 今天 (jīntiān) mean?",
+      "subtopic": "Numbers & Time",
+      "options": {
+        "A": "Today",
+        "B": "Tomorrow",
+        "C": "Yesterday",
+        "D": "Next week"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "今天 means today."
+    },
+    {
+      "question": "What does 明天 (míngtiān) mean?",
+      "subtopic": "Numbers & Time",
+      "options": {
+        "A": "Yesterday",
+        "B": "Tomorrow",
+        "C": "Today",
+        "D": "Tonight"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "明天 means tomorrow."
+    },
+    {
+      "question": "In a time expression, what does 点 (diǎn) commonly indicate?",
+      "subtopic": "Numbers & Time",
+      "options": {
+        "A": "The hour or o'clock",
+        "B": "A month",
+        "C": "A person's age",
+        "D": "A weekday"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "点 is used to express the hour, as in 三点 for three o'clock."
+    },
+    {
+      "question": "What are 汉字 (hànzì)?",
+      "subtopic": "Characters & Writing",
+      "options": {
+        "A": "Chinese characters",
+        "B": "Pinyin tone marks",
+        "C": "Mandarin verbs",
+        "D": "Arabic numerals"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "汉字 refers to Chinese characters."
+    },
+    {
+      "question": "Where are simplified Chinese characters commonly used?",
+      "subtopic": "Characters & Writing",
+      "options": {
+        "A": "Mainland China",
+        "B": "Only in ancient manuscripts",
+        "C": "Only in Japan",
+        "D": "Only in Pinyin dictionaries"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Simplified characters are standard in mainland China and are also used in some other regions."
+    },
+    {
+      "question": "Where are traditional Chinese characters commonly used?",
+      "subtopic": "Characters & Writing",
+      "options": {
+        "A": "Taiwan, Hong Kong and Macau",
+        "B": "Only mainland China",
+        "C": "Only Singapore",
+        "D": "Only in spoken Mandarin"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Traditional characters are commonly used in Taiwan, Hong Kong and Macau."
+    },
+    {
+      "question": "Why do learners practice stroke order when writing characters?",
+      "subtopic": "Characters & Writing",
+      "options": {
+        "A": "It supports consistent, readable character formation",
+        "B": "It identifies the speaker's tone",
+        "C": "It converts characters into numbers",
+        "D": "It replaces learning vocabulary"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Standard stroke order helps learners write characters consistently and legibly."
+    },
+    {
+      "question": "What can a character radical sometimes help indicate?",
+      "subtopic": "Characters & Writing",
+      "options": {
+        "A": "A broad meaning category",
+        "B": "The speaker's age",
+        "C": "The exact sentence tense",
+        "D": "Whether a word is plural"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Some radicals provide clues about a character's semantic category, though not every radical does."
+    },
+    {
+      "question": "In the phrase 一个朋友 (yí ge péngyou), what role does 个 (ge) play?",
+      "subtopic": "Characters & Writing",
+      "options": {
+        "A": "A measure word",
+        "B": "A verb meaning to go",
+        "C": "A tone mark",
+        "D": "A question particle"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "个 is a common measure word used with many nouns, including 朋友."
+    },
+    {
+      "question": "Which statement best describes many Chinese characters?",
+      "subtopic": "Characters & Writing",
+      "options": {
+        "A": "They represent syllables associated with morphemes, rather than alphabet letters",
+        "B": "Each character is a punctuation mark",
+        "C": "They are all pronunciation-only symbols",
+        "D": "Each character represents a full paragraph"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Chinese characters generally represent morphemes and are associated with syllables; they are not alphabet letters."
+    },
+    {
+      "question": "What is a common basic word order for a Mandarin statement?",
+      "subtopic": "Basic Grammar",
+      "options": {
+        "A": "Subject-verb-object",
+        "B": "Object-subject-verb",
+        "C": "Verb-object-subject",
+        "D": "Adjective-subject-object"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A basic Mandarin sentence commonly follows subject-verb-object order."
+    },
+    {
+      "question": "Where is 吗 (ma) commonly placed to form a yes/no question?",
+      "subtopic": "Basic Grammar",
+      "options": {
+        "A": "At the end of the statement",
+        "B": "At the start of every noun",
+        "C": "Between a subject and its pronoun",
+        "D": "Before the first character only"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "吗 is commonly placed at the end of a statement to form a yes/no question."
+    },
+    {
+      "question": "Which word commonly negates a simple present or future action, as in 不去 (bú qù)?",
+      "subtopic": "Basic Grammar",
+      "options": {
+        "A": "不 (bù)",
+        "B": "吗 (ma)",
+        "C": "的 (de)",
+        "D": "了 (le)"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "不 commonly negates actions or states, especially present or future ones."
+    },
+    {
+      "question": "What is a common role of 的 (de) in a phrase?",
+      "subtopic": "Basic Grammar",
+      "options": {
+        "A": "Marking possession or linking a modifier to a noun",
+        "B": "Marking every question",
+        "C": "Indicating the past tense only",
+        "D": "Separating every syllable"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "的 often links a modifier or possessor to the noun it describes."
+    },
+    {
+      "question": "How is 很 (hěn) commonly used with an adjective in a basic Mandarin sentence?",
+      "subtopic": "Basic Grammar",
+      "options": {
+        "A": "It can link a subject to a descriptive adjective",
+        "B": "It changes a noun into a question",
+        "C": "It always means 'very' with strong emphasis",
+        "D": "It marks the plural form"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "很 commonly appears before a predicative adjective; its presence does not always add strong emphasis."
+    },
+    {
+      "question": "What does 在 (zài) express in 我在学校 (wǒ zài xuéxiào)?",
+      "subtopic": "Basic Grammar",
+      "options": {
+        "A": "Being at a place",
+        "B": "Owning a book",
+        "C": "A past event",
+        "D": "A question"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "在 indicates location in this sentence: I am at school."
+    },
+    {
+      "question": "What can 了 (le) indicate, depending on context?",
+      "subtopic": "Basic Grammar",
+      "options": {
+        "A": "A completed action or a change of state",
+        "B": "A plural noun",
+        "C": "A person's name",
+        "D": "A future question only"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "了 can mark a completed situation or a change of state; it is not simply a past-tense marker."
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "subject": "Economics",
+  "topic": "Macroeconomics Basics",
+  "description": "National output, inflation, unemployment, economic policy and international trade.",
+  "questions": [
+    {
+      "question": "What does gross domestic product (GDP) measure?",
+      "subtopic": "GDP & Economic Growth",
+      "options": {
+        "A": "The market value of final goods and services produced within a country over a period",
+        "B": "The total wealth owned by every citizen worldwide",
+        "C": "The amount of tax collected by local governments only",
+        "D": "The value of all goods a country has ever produced"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "GDP measures the market value of final goods and services produced within a country's borders during a given period."
+    },
+    {
+      "question": "Why does GDP count final goods rather than also counting every intermediate good?",
+      "subtopic": "GDP & Economic Growth",
+      "options": {
+        "A": "Intermediate goods are never sold",
+        "B": "Counting both would count the same value more than once",
+        "C": "Final goods are always made by the government",
+        "D": "Intermediate goods have no market price"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "The value of intermediate goods is included in the price of final goods, so counting both would double-count production."
+    },
+    {
+      "question": "What does real GDP adjust for that nominal GDP does not?",
+      "subtopic": "GDP & Economic Growth",
+      "options": {
+        "A": "Changes in population",
+        "B": "Changes in the price level",
+        "C": "Changes in the number of firms",
+        "D": "Changes in tax rates"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Real GDP removes the effect of price changes so output can be compared over time."
+    },
+    {
+      "question": "How is GDP per capita calculated?",
+      "subtopic": "GDP & Economic Growth",
+      "options": {
+        "A": "GDP divided by the population",
+        "B": "Population divided by GDP",
+        "C": "GDP multiplied by the unemployment rate",
+        "D": "Exports minus imports"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "GDP per capita is GDP divided by the population and gives an average output measure per person."
+    },
+    {
+      "question": "Why might GDP growth not mean that every household is better off?",
+      "subtopic": "GDP & Economic Growth",
+      "options": {
+        "A": "GDP includes only imported goods",
+        "B": "GDP does not show how income is distributed",
+        "C": "GDP measures the weather",
+        "D": "GDP cannot increase when employment rises"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "GDP measures total output, but it does not reveal how the resulting income is shared among people."
+    },
+    {
+      "question": "Which change is most consistent with an economy experiencing a broad contraction?",
+      "subtopic": "GDP & Economic Growth",
+      "options": {
+        "A": "Real output and employment decline across many industries",
+        "B": "One shop changes its opening hours",
+        "C": "The price of one product increases",
+        "D": "Exports rise while domestic output is unchanged"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A broad contraction involves weakening activity across much of the economy, often including output and employment."
+    },
+    {
+      "question": "In the expenditure approach to GDP, which item is counted as investment?",
+      "subtopic": "GDP & Economic Growth",
+      "options": {
+        "A": "A household buying a used bicycle",
+        "B": "A firm buying new machinery for production",
+        "C": "A person buying shares from another investor",
+        "D": "A government paying an existing pension"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "GDP investment includes new productive capital, such as machinery; purchases of existing assets are not new production."
+    },
+    {
+      "question": "What is inflation?",
+      "subtopic": "Inflation & Price Levels",
+      "options": {
+        "A": "A sustained increase in the general price level",
+        "B": "A decrease in the price of one product",
+        "C": "A rise in real wages for every worker",
+        "D": "An increase in the quantity of goods produced"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Inflation is a sustained increase in the overall level of prices, rather than a change in one price alone."
+    },
+    {
+      "question": "What does a consumer price index (CPI) generally track?",
+      "subtopic": "Inflation & Price Levels",
+      "options": {
+        "A": "The price of a representative basket of consumer goods and services",
+        "B": "The number of people employed by retailers",
+        "C": "The total value of a country's exports",
+        "D": "The average interest paid on government debt"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A CPI tracks changes over time in the prices of a representative basket of consumer goods and services."
+    },
+    {
+      "question": "A sudden rise in household spending increases demand faster than firms can produce. This is an example of:",
+      "subtopic": "Inflation & Price Levels",
+      "options": {
+        "A": "Demand-pull inflation",
+        "B": "Deflation",
+        "C": "A fall in aggregate demand",
+        "D": "Structural unemployment"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Demand-pull inflation can occur when total demand grows faster than the economy's capacity to supply goods and services."
+    },
+    {
+      "question": "If energy and transport costs rise for many businesses, what kind of inflationary pressure may result?",
+      "subtopic": "Inflation & Price Levels",
+      "options": {
+        "A": "Cost-push pressure",
+        "B": "A fall in the price level",
+        "C": "A reduction in production costs",
+        "D": "A rise in labor-force participation"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Higher input costs can raise firms' costs of production and put upward pressure on prices."
+    },
+    {
+      "question": "What does disinflation mean?",
+      "subtopic": "Inflation & Price Levels",
+      "options": {
+        "A": "Prices are falling across the economy",
+        "B": "The inflation rate is positive but slowing",
+        "C": "The inflation rate is accelerating",
+        "D": "All prices remain permanently unchanged"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Disinflation is a decline in the rate of inflation; prices may still be rising, but more slowly."
+    },
+    {
+      "question": "What is deflation?",
+      "subtopic": "Inflation & Price Levels",
+      "options": {
+        "A": "A sustained decrease in the general price level",
+        "B": "A slower rate of price increases",
+        "C": "A temporary increase in one price",
+        "D": "A rise in the rate of inflation"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Deflation is a sustained fall in the overall price level, unlike disinflation, which is slower positive inflation."
+    },
+    {
+      "question": "How can unexpected inflation affect someone whose income is fixed in nominal terms?",
+      "subtopic": "Inflation & Price Levels",
+      "options": {
+        "A": "It can reduce the purchasing power of that income",
+        "B": "It guarantees that the income rises at the same rate",
+        "C": "It increases the amount of goods the income can buy",
+        "D": "It removes all uncertainty about future prices"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "If income does not adjust while prices rise, the same amount of money buys fewer goods and services."
+    },
+    {
+      "question": "Who is counted as unemployed in the standard labor-force measure?",
+      "subtopic": "Unemployment",
+      "options": {
+        "A": "Anyone without a paid job, whether seeking work or not",
+        "B": "A person without a job who is available for and actively seeking work",
+        "C": "Only people who have never had a job",
+        "D": "Anyone working fewer hours than they would like"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Standard measures generally count people without work who are available for work and actively seeking a job."
+    },
+    {
+      "question": "A worker leaves one job and spends several weeks searching for a better match. This is an example of:",
+      "subtopic": "Unemployment",
+      "options": {
+        "A": "Frictional unemployment",
+        "B": "Structural unemployment",
+        "C": "Cyclical unemployment",
+        "D": "Seasonal inflation"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Frictional unemployment occurs while people move between jobs or search for a suitable position."
+    },
+    {
+      "question": "A region's main industry changes, leaving workers with skills that local employers no longer need. This is:",
+      "subtopic": "Unemployment",
+      "options": {
+        "A": "Frictional unemployment",
+        "B": "Structural unemployment",
+        "C": "Cyclical unemployment",
+        "D": "Voluntary inflation"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Structural unemployment can result from a mismatch between workers' skills or locations and available jobs."
+    },
+    {
+      "question": "When a recession reduces demand for goods, firms lay off workers. This is most closely associated with:",
+      "subtopic": "Unemployment",
+      "options": {
+        "A": "Cyclical unemployment",
+        "B": "Frictional unemployment",
+        "C": "Structural unemployment",
+        "D": "Seasonal employment"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Cyclical unemployment rises when a downturn reduces overall demand and production."
+    },
+    {
+      "question": "Why are discouraged workers often excluded from the official unemployment rate?",
+      "subtopic": "Unemployment",
+      "options": {
+        "A": "They are counted as employed",
+        "B": "They are not currently actively seeking work",
+        "C": "They are all retired",
+        "D": "They work only in public services"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "People who have stopped actively seeking work are generally outside the measured labor force."
+    },
+    {
+      "question": "How is the labor-force participation rate generally calculated?",
+      "subtopic": "Unemployment",
+      "options": {
+        "A": "Labor force divided by the working-age population",
+        "B": "Unemployed people divided by total population",
+        "C": "Employed people divided by all businesses",
+        "D": "Working-age population divided by GDP"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The participation rate is the share of the working-age population that is employed or actively seeking work."
+    },
+    {
+      "question": "The natural rate of unemployment is generally associated with which types?",
+      "subtopic": "Unemployment",
+      "options": {
+        "A": "Frictional and structural unemployment",
+        "B": "Only cyclical unemployment",
+        "C": "Only temporary layoffs during recessions",
+        "D": "Inflation and deflation"
+      },
+      "correct": "A",
+      "difficulty": "hard",
+      "explanation": "The natural rate generally reflects frictional and structural unemployment rather than cyclical unemployment."
+    },
+    {
+      "question": "Which pair of tools is part of fiscal policy?",
+      "subtopic": "Fiscal & Monetary Policy",
+      "options": {
+        "A": "Government spending and taxation",
+        "B": "Exchange rates and private saving",
+        "C": "Wages and household shopping",
+        "D": "Import quotas and company dividends"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Fiscal policy uses government spending and taxation to influence economic activity."
+    },
+    {
+      "question": "During a downturn, which action is an example of expansionary fiscal policy?",
+      "subtopic": "Fiscal & Monetary Policy",
+      "options": {
+        "A": "Reducing public spending and raising taxes",
+        "B": "Increasing public spending or reducing taxes",
+        "C": "Reducing the labor force",
+        "D": "Restricting all private lending"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Higher government spending or lower taxes can support demand during a downturn."
+    },
+    {
+      "question": "When does a government budget deficit occur?",
+      "subtopic": "Fiscal & Monetary Policy",
+      "options": {
+        "A": "When government spending exceeds its revenue over a period",
+        "B": "When exports exceed imports",
+        "C": "When tax revenue is exactly equal to spending",
+        "D": "When the central bank lowers interest rates"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A budget deficit occurs when government outlays are greater than government revenue during a period."
+    },
+    {
+      "question": "Which institution usually conducts monetary policy in a country?",
+      "subtopic": "Fiscal & Monetary Policy",
+      "options": {
+        "A": "The central bank",
+        "B": "A private retailer",
+        "C": "A household budget committee",
+        "D": "The largest exporter"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A country's central bank typically manages monetary policy, including policy interest rates."
+    },
+    {
+      "question": "Why might a central bank raise its policy interest rate when inflation is high?",
+      "subtopic": "Fiscal & Monetary Policy",
+      "options": {
+        "A": "To make borrowing cheaper and increase demand",
+        "B": "To discourage borrowing and reduce demand pressure",
+        "C": "To directly set every retail price",
+        "D": "To increase the number of imports automatically"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Higher interest rates can make borrowing more expensive, moderating spending and inflationary demand pressures."
+    },
+    {
+      "question": "When a central bank buys government securities in an open-market operation, what is the usual immediate effect?",
+      "subtopic": "Fiscal & Monetary Policy",
+      "options": {
+        "A": "It adds liquidity to the banking system",
+        "B": "It collects income tax from households",
+        "C": "It removes all government debt",
+        "D": "It directly changes the amount of exports"
+      },
+      "correct": "A",
+      "difficulty": "hard",
+      "explanation": "A central bank purchase typically pays funds into the banking system, increasing reserves and liquidity."
+    },
+    {
+      "question": "Which is an example of an automatic stabilizer?",
+      "subtopic": "Fiscal & Monetary Policy",
+      "options": {
+        "A": "Unemployment benefits rising automatically as more people qualify during a downturn",
+        "B": "A central bank changing its policy rate at a scheduled meeting",
+        "C": "A company changing its product design",
+        "D": "A household choosing a different grocery store"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Automatic stabilizers change government revenue or spending as economic conditions change, without a new policy decision."
+    },
+    {
+      "question": "What are exports?",
+      "subtopic": "International Trade & Exchange Rates",
+      "options": {
+        "A": "Goods and services produced domestically and sold to buyers abroad",
+        "B": "Goods produced abroad and bought by domestic residents",
+        "C": "Taxes collected on local sales",
+        "D": "Payments made only between local firms"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Exports are domestically produced goods and services sold to buyers in other countries."
+    },
+    {
+      "question": "How is the trade balance commonly calculated?",
+      "subtopic": "International Trade & Exchange Rates",
+      "options": {
+        "A": "Imports minus government spending",
+        "B": "Exports minus imports",
+        "C": "Taxes minus household income",
+        "D": "GDP divided by population"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "The trade balance is commonly measured as the value of exports minus the value of imports."
+    },
+    {
+      "question": "If a country's currency depreciates, what may happen to its exports, all else equal?",
+      "subtopic": "International Trade & Exchange Rates",
+      "options": {
+        "A": "They may become less expensive for foreign buyers",
+        "B": "They become illegal to sell abroad",
+        "C": "They always disappear",
+        "D": "They become more expensive for foreign buyers"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A weaker currency can make domestic goods less expensive to foreign buyers, assuming other prices do not change."
+    },
+    {
+      "question": "If a country's currency appreciates, what is one likely effect, all else equal?",
+      "subtopic": "International Trade & Exchange Rates",
+      "options": {
+        "A": "Imported goods may become cheaper in domestic currency",
+        "B": "Imports must stop completely",
+        "C": "Foreign currency becomes unavailable",
+        "D": "Domestic prices are guaranteed to fall"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A stronger currency can buy more foreign currency, making imports cheaper in domestic currency, all else equal."
+    },
+    {
+      "question": "A country has a comparative advantage in a product when it can produce it:",
+      "subtopic": "International Trade & Exchange Rates",
+      "options": {
+        "A": "At a lower opportunity cost than another country",
+        "B": "With no workers or resources",
+        "C": "Only after banning all imports",
+        "D": "At a higher money price than every alternative"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Comparative advantage is based on having a lower opportunity cost of producing a good or service."
+    },
+    {
+      "question": "What is a tariff?",
+      "subtopic": "International Trade & Exchange Rates",
+      "options": {
+        "A": "A tax on imported goods",
+        "B": "A payment made to every exporter",
+        "C": "A limit on domestic wages",
+        "D": "A measure of unemployment"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A tariff is a tax imposed on imported goods."
+    },
+    {
+      "question": "In the expenditure formula for GDP, what does net exports represent?",
+      "subtopic": "International Trade & Exchange Rates",
+      "options": {
+        "A": "Exports minus imports",
+        "B": "Imports plus household saving",
+        "C": "Government spending minus taxes",
+        "D": "Investment minus consumption"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Net exports are exports minus imports and form the NX term in the expenditure approach to GDP."
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "subject": "Language",
+  "topic": "English Vocabulary & Reading",
+  "description": "Word meanings, context clues, word parts, reading comprehension and figurative language.",
+  "questions": [
+    {
+      "question": "In the sentence 'The editor asked for a concise summary,' what does 'concise' mean?",
+      "subtopic": "Word Meaning in Context",
+      "options": {
+        "A": "Brief and clear",
+        "B": "Difficult to understand",
+        "C": "Very detailed",
+        "D": "Written by hand"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A concise summary expresses the main points in few, clear words."
+    },
+    {
+      "question": "In 'Fresh water was scarce during the drought,' what does 'scarce' mean?",
+      "subtopic": "Word Meaning in Context",
+      "options": {
+        "A": "Unsafe to drink",
+        "B": "Limited or hard to find",
+        "C": "Easy to transport",
+        "D": "More than necessary"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Scarce means available in small amounts, which fits a drought."
+    },
+    {
+      "question": "The hikers found the steep climb strenuous. What does 'strenuous' mean?",
+      "subtopic": "Word Meaning in Context",
+      "options": {
+        "A": "Requiring a lot of effort",
+        "B": "Short and relaxing",
+        "C": "Dangerous because of weather",
+        "D": "Easy to complete"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Strenuous describes an activity that takes considerable effort or energy."
+    },
+    {
+      "question": "Nina was reluctant to volunteer for the presentation. What does 'reluctant' mean?",
+      "subtopic": "Word Meaning in Context",
+      "options": {
+        "A": "Unable to prepare",
+        "B": "Unwilling or hesitant",
+        "C": "Excited to begin",
+        "D": "Certain to succeed"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "A reluctant person is hesitant or unwilling to do something."
+    },
+    {
+      "question": "The museum displays artifacts from the ancient settlement. What are artifacts?",
+      "subtopic": "Word Meaning in Context",
+      "options": {
+        "A": "Objects made or used by people in the past",
+        "B": "Stories written about imaginary places",
+        "C": "Maps showing current roads",
+        "D": "Tools designed only for farming"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Artifacts are objects created or used by people and studied as evidence of the past."
+    },
+    {
+      "question": "The directions were ambiguous, so the group was unsure which door to use. What does 'ambiguous' mean?",
+      "subtopic": "Word Meaning in Context",
+      "options": {
+        "A": "Impossible to follow",
+        "B": "Having more than one possible meaning",
+        "C": "Written in another language",
+        "D": "Very brief and direct"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Ambiguous wording can be understood in more than one way."
+    },
+    {
+      "question": "The new treatment helped alleviate the patient's pain. What does 'alleviate' mean?",
+      "subtopic": "Word Meaning in Context",
+      "options": {
+        "A": "Make less severe",
+        "B": "Measure precisely",
+        "C": "Cause to return",
+        "D": "Explain in detail"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "To alleviate something is to reduce its seriousness or make it easier to bear."
+    },
+    {
+      "question": "Which word is closest in meaning to 'rapid'?",
+      "subtopic": "Synonyms & Antonyms",
+      "options": {
+        "A": "Careful",
+        "B": "Swift",
+        "C": "Quiet",
+        "D": "Ordinary"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Rapid and swift both mean happening or moving quickly."
+    },
+    {
+      "question": "Which word is closest in meaning to 'diligent'?",
+      "subtopic": "Synonyms & Antonyms",
+      "options": {
+        "A": "Hardworking",
+        "B": "Forgetful",
+        "C": "Impatient",
+        "D": "Uncertain"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A diligent person works carefully and consistently."
+    },
+    {
+      "question": "Which word is closest in meaning to 'transparent' when describing an explanation?",
+      "subtopic": "Synonyms & Antonyms",
+      "options": {
+        "A": "Confusing",
+        "B": "Clear",
+        "C": "Unimportant",
+        "D": "Incomplete"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "A transparent explanation is clear and easy to understand."
+    },
+    {
+      "question": "Which word is an antonym of 'expand'?",
+      "subtopic": "Synonyms & Antonyms",
+      "options": {
+        "A": "Enlarge",
+        "B": "Stretch",
+        "C": "Contract",
+        "D": "Increase"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Expand means grow or make larger; contract means become smaller."
+    },
+    {
+      "question": "Which word is an antonym of 'scarce'?",
+      "subtopic": "Synonyms & Antonyms",
+      "options": {
+        "A": "Rare",
+        "B": "Limited",
+        "C": "Abundant",
+        "D": "Insufficient"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Scarce means limited in amount; abundant means plentiful."
+    },
+    {
+      "question": "Which word is an antonym of 'ancient'?",
+      "subtopic": "Synonyms & Antonyms",
+      "options": {
+        "A": "Historic",
+        "B": "Modern",
+        "C": "Aged",
+        "D": "Traditional"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Ancient refers to the distant past, while modern refers to the present or recent times."
+    },
+    {
+      "question": "Which word is closest in meaning to 'observe'?",
+      "subtopic": "Synonyms & Antonyms",
+      "options": {
+        "A": "Notice",
+        "B": "Ignore",
+        "C": "Predict",
+        "D": "Repeat"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "To observe is to watch or notice something carefully."
+    },
+    {
+      "question": "What does the prefix 'mis-' usually mean in a word such as 'misread'?",
+      "subtopic": "Prefixes & Suffixes",
+      "options": {
+        "A": "Before",
+        "B": "Again",
+        "C": "Wrongly",
+        "D": "Together"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "The prefix mis- means wrongly or incorrectly; to misread is to read incorrectly."
+    },
+    {
+      "question": "In the word 'preview,' what does the prefix 'pre-' mean?",
+      "subtopic": "Prefixes & Suffixes",
+      "options": {
+        "A": "After",
+        "B": "Before",
+        "C": "Against",
+        "D": "Not"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Pre- means before, so a preview is a view shown before the full event or release."
+    },
+    {
+      "question": "What does the suffix '-less' mean in the word 'careless'?",
+      "subtopic": "Prefixes & Suffixes",
+      "options": {
+        "A": "Full of",
+        "B": "Able to be",
+        "C": "Without",
+        "D": "One who"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "The suffix -less means without; careless means without care."
+    },
+    {
+      "question": "What does the suffix '-ful' mean in the word 'helpful'?",
+      "subtopic": "Prefixes & Suffixes",
+      "options": {
+        "A": "Full of",
+        "B": "Without",
+        "C": "Before",
+        "D": "Again"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The suffix -ful means full of; helpful means giving or providing help."
+    },
+    {
+      "question": "What does the prefix 're-' mean in the word 'rewrite'?",
+      "subtopic": "Prefixes & Suffixes",
+      "options": {
+        "A": "Not",
+        "B": "Under",
+        "C": "Again",
+        "D": "Across"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "The prefix re- means again, so rewrite means write again."
+    },
+    {
+      "question": "What does the prefix 'un-' mean in the word 'unfair'?",
+      "subtopic": "Prefixes & Suffixes",
+      "options": {
+        "A": "Not or opposite of",
+        "B": "Before",
+        "C": "Many",
+        "D": "Around"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The prefix un- often means not, making unfair mean not fair."
+    },
+    {
+      "question": "Which suffix turns the verb 'develop' into the noun 'development'?",
+      "subtopic": "Prefixes & Suffixes",
+      "options": {
+        "A": "-ly",
+        "B": "-ment",
+        "C": "-ous",
+        "D": "-able"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "The suffix -ment can form a noun describing an action or result, as in development."
+    },
+    {
+      "question": "Maya checked the weather forecast before leaving and packed an umbrella. What can you infer?",
+      "subtopic": "Reading Comprehension",
+      "options": {
+        "A": "She expected it might rain",
+        "B": "She planned to go swimming",
+        "C": "She had lost her umbrella",
+        "D": "The forecast promised clear skies"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Checking the forecast and carrying an umbrella suggest Maya thought rain was possible."
+    },
+    {
+      "question": "Read: 'Although the trail was muddy, the hikers continued toward the lookout.' What did the hikers do?",
+      "subtopic": "Reading Comprehension",
+      "options": {
+        "A": "Turned back before starting",
+        "B": "Continued despite the muddy trail",
+        "C": "Waited for the trail to dry",
+        "D": "Avoided the lookout completely"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The word 'although' signals a contrast: despite the muddy trail, they continued."
+    },
+    {
+      "question": "Read: 'The library opens at nine on Saturdays, one hour later than on weekdays.' When does it open on Saturday?",
+      "subtopic": "Reading Comprehension",
+      "options": {
+        "A": "At eight",
+        "B": "At nine",
+        "C": "At ten",
+        "D": "At noon"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The sentence directly states that the Saturday opening time is nine."
+    },
+    {
+      "question": "Read: 'Ravi saved part of his allowance each week. By June, he had enough to buy the bicycle.' Why could Ravi buy the bicycle?",
+      "subtopic": "Reading Comprehension",
+      "options": {
+        "A": "He borrowed it from a friend",
+        "B": "He saved money over time",
+        "C": "The bicycle was free",
+        "D": "He stopped going to school"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The passage says Ravi saved part of his allowance until he had enough."
+    },
+    {
+      "question": "Read: 'Unlike her talkative brother, Leena preferred to listen before sharing her ideas.' How is Leena described?",
+      "subtopic": "Reading Comprehension",
+      "options": {
+        "A": "She speaks more than her brother",
+        "B": "She is a thoughtful listener",
+        "C": "She never has ideas",
+        "D": "She avoids her brother"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "The contrast with her talkative brother and her habit of listening first suggest she is a thoughtful listener."
+    },
+    {
+      "question": "Read: 'The seedlings received water every morning. After several weeks, new leaves appeared.' What most likely helped the seedlings grow?",
+      "subtopic": "Reading Comprehension",
+      "options": {
+        "A": "Regular watering",
+        "B": "Being kept in a box",
+        "C": "Receiving no sunlight",
+        "D": "Being moved each hour"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The passage links regular watering with the seedlings' growth."
+    },
+    {
+      "question": "Read: 'The train was scheduled to arrive at 10:15 but reached the station at 10:35.' How late was it?",
+      "subtopic": "Reading Comprehension",
+      "options": {
+        "A": "10 minutes",
+        "B": "15 minutes",
+        "C": "20 minutes",
+        "D": "35 minutes"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "The train arrived 20 minutes after its scheduled time."
+    },
+    {
+      "question": "What figure of speech is used in 'The wind whispered through the trees'?",
+      "subtopic": "Figurative Language",
+      "options": {
+        "A": "Personification",
+        "B": "Simile",
+        "C": "Alliteration",
+        "D": "Onomatopoeia"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The wind is given the human action of whispering, which is personification."
+    },
+    {
+      "question": "Which figure of speech appears in 'Her smile was like sunshine'?",
+      "subtopic": "Figurative Language",
+      "options": {
+        "A": "Metaphor",
+        "B": "Simile",
+        "C": "Hyperbole",
+        "D": "Personification"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "A simile compares two things using a word such as 'like' or 'as'."
+    },
+    {
+      "question": "In 'The classroom was a zoo after the bell rang,' which figure of speech is used?",
+      "subtopic": "Figurative Language",
+      "options": {
+        "A": "Simile",
+        "B": "Metaphor",
+        "C": "Onomatopoeia",
+        "D": "Alliteration"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "The classroom is directly described as a zoo to suggest it was noisy or chaotic; this is a metaphor."
+    },
+    {
+      "question": "What figure of speech is used in 'I have told you a million times'?",
+      "subtopic": "Figurative Language",
+      "options": {
+        "A": "Hyperbole",
+        "B": "Simile",
+        "C": "Personification",
+        "D": "Metaphor"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A million times is an intentional exaggeration, or hyperbole."
+    },
+    {
+      "question": "Which word is an example of onomatopoeia?",
+      "subtopic": "Figurative Language",
+      "options": {
+        "A": "Gentle",
+        "B": "Buzz",
+        "C": "Bright",
+        "D": "Silent"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Onomatopoeia uses words that imitate sounds; 'buzz' imitates the sound made by bees."
+    },
+    {
+      "question": "What figure of speech appears in 'The leaves danced in the autumn breeze'?",
+      "subtopic": "Figurative Language",
+      "options": {
+        "A": "Personification",
+        "B": "Hyperbole",
+        "C": "Simile",
+        "D": "Onomatopoeia"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The leaves are given the human action of dancing, which is personification."
+    },
+    {
+      "question": "Which figure of speech is used in 'The snow was as soft as a blanket'?",
+      "subtopic": "Figurative Language",
+      "options": {
+        "A": "Metaphor",
+        "B": "Simile",
+        "C": "Hyperbole",
+        "D": "Personification"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "This comparison uses 'as' and is therefore a simile."
+    }
+  ]
+}

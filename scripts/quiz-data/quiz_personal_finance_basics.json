@@ -1,0 +1,462 @@
+{
+  "subject": "Finance",
+  "topic": "Personal Finance Basics",
+  "description": "Budgeting, saving, interest, investing, credit and insurance fundamentals.",
+  "questions": [
+    {
+      "question": "In the popular 50/30/20 budgeting rule, what does the 20% represent?",
+      "subtopic": "Budgeting & Saving",
+      "options": {
+        "A": "Savings and debt repayment",
+        "B": "Entertainment and hobbies",
+        "C": "Rent and utilities",
+        "D": "Taxes only"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The rule suggests 50% for needs, 30% for wants and 20% for saving and paying off debt."
+    },
+    {
+      "question": "How much should an emergency fund typically cover?",
+      "subtopic": "Budgeting & Saving",
+      "options": {
+        "A": "1 week of expenses",
+        "B": "A single month of entertainment",
+        "C": "3 to 6 months of essential expenses",
+        "D": "10 years of expenses"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "A common guideline is to hold enough savings for three to six months of essential living costs."
+    },
+    {
+      "question": "Which of the following is a need rather than a want?",
+      "subtopic": "Budgeting & Saving",
+      "options": {
+        "A": "A streaming subscription",
+        "B": "Monthly rent for your home",
+        "C": "Designer shoes",
+        "D": "Dining out every weekend"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Needs are essentials such as housing, food and utilities; the others are optional wants."
+    },
+    {
+      "question": "What does 'paying yourself first' mean?",
+      "subtopic": "Budgeting & Saving",
+      "options": {
+        "A": "Buying yourself a reward before paying bills",
+        "B": "Paying off all debts before saving anything",
+        "C": "Setting aside savings as soon as you receive income, before spending",
+        "D": "Spending first and saving what is left"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "Paying yourself first treats saving as a priority by moving money to savings before spending on other things."
+    },
+    {
+      "question": "Which of these is typically a variable expense?",
+      "subtopic": "Budgeting & Saving",
+      "options": {
+        "A": "Rent",
+        "B": "Monthly grocery spending",
+        "C": "Loan EMI",
+        "D": "Insurance premium"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Variable expenses change from month to month, while rent, EMIs and premiums are usually fixed."
+    },
+    {
+      "question": "What is the main purpose of a personal budget?",
+      "subtopic": "Budgeting & Saving",
+      "options": {
+        "A": "To increase your salary",
+        "B": "To avoid paying taxes",
+        "C": "To guarantee investment profits",
+        "D": "To plan how income will be spent and saved"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "A budget gives every unit of income a purpose so spending stays within what you earn."
+    },
+    {
+      "question": "What is the simple interest on 10,000 at 5% per year for 3 years?",
+      "subtopic": "Interest & Returns",
+      "options": {
+        "A": "500",
+        "B": "1,576.25",
+        "C": "15,000",
+        "D": "1,500"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "Simple interest = Principal x Rate x Time = 10,000 x 0.05 x 3 = 1,500."
+    },
+    {
+      "question": "How does compound interest differ from simple interest?",
+      "subtopic": "Interest & Returns",
+      "options": {
+        "A": "Interest is calculated only on the original principal",
+        "B": "Interest is paid only at the end of the year",
+        "C": "There is no difference",
+        "D": "Interest is earned on previously earned interest as well as the principal"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "Compounding adds earned interest to the base, so later interest is calculated on a growing amount."
+    },
+    {
+      "question": "What is the amount after 2 years if 1,000 is invested at 10% compound interest per year?",
+      "subtopic": "Interest & Returns",
+      "options": {
+        "A": "1,200",
+        "B": "1,210",
+        "C": "1,100",
+        "D": "1,331"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "1,000 x 1.10 x 1.10 = 1,210. Simple interest would give only 1,200."
+    },
+    {
+      "question": "Using the Rule of 72, roughly how many years does it take for money to double at 6% per year?",
+      "subtopic": "Interest & Returns",
+      "options": {
+        "A": "6 years",
+        "B": "8 years",
+        "C": "12 years",
+        "D": "16 years"
+      },
+      "correct": "C",
+      "difficulty": "hard",
+      "explanation": "Divide 72 by the annual rate: 72 / 6 = 12 years."
+    },
+    {
+      "question": "If inflation is higher than the interest rate on your savings, what happens to your purchasing power?",
+      "subtopic": "Interest & Returns",
+      "options": {
+        "A": "It rises",
+        "B": "It falls",
+        "C": "It stays the same",
+        "D": "It doubles"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Prices rise faster than your money grows, so your savings can buy less over time."
+    },
+    {
+      "question": "A savings account pays 4% interest while inflation is 6%. What is the approximate real return?",
+      "subtopic": "Interest & Returns",
+      "options": {
+        "A": "About +2%",
+        "B": "About 10%",
+        "C": "About -2%",
+        "D": "About 4%"
+      },
+      "correct": "C",
+      "difficulty": "hard",
+      "explanation": "Real return is roughly the nominal rate minus inflation: 4% - 6% = -2%."
+    },
+    {
+      "question": "What does diversification mean in investing?",
+      "subtopic": "Investing Basics",
+      "options": {
+        "A": "Putting all money into one stock",
+        "B": "Investing only in fixed deposits",
+        "C": "Spreading money across different assets to reduce risk",
+        "D": "Selling investments every week"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Holding different kinds of assets means one poor performer hurts the whole portfolio less."
+    },
+    {
+      "question": "Generally, which statement about risk and return is true?",
+      "subtopic": "Investing Basics",
+      "options": {
+        "A": "Higher return always comes with lower risk",
+        "B": "Higher potential return usually comes with higher risk",
+        "C": "Risk and return are unrelated",
+        "D": "Low-risk investments always give the highest returns"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Investors demand higher expected returns as compensation for taking on more risk."
+    },
+    {
+      "question": "What does owning a share of a company represent?",
+      "subtopic": "Investing Basics",
+      "options": {
+        "A": "A loan given to the company",
+        "B": "A guaranteed fixed income",
+        "C": "Part ownership in the company",
+        "D": "A promise of a job at the company"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "A share is a unit of ownership; shareholders own a small part of the company."
+    },
+    {
+      "question": "What is a mutual fund?",
+      "subtopic": "Investing Basics",
+      "options": {
+        "A": "A loan from a bank to a company",
+        "B": "A fund that pools money from many investors to invest in a portfolio",
+        "C": "A type of insurance policy",
+        "D": "A savings account with a fixed rate"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Mutual funds collect money from many investors and a fund manager invests it in a diversified portfolio."
+    },
+    {
+      "question": "Which of these is generally considered the lowest-risk investment?",
+      "subtopic": "Investing Basics",
+      "options": {
+        "A": "Shares of a start-up",
+        "B": "Cryptocurrency",
+        "C": "Speculative penny stocks",
+        "D": "Government-issued bonds"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "Bonds backed by a stable government carry far lower default risk than the other choices."
+    },
+    {
+      "question": "What is a bond essentially?",
+      "subtopic": "Investing Basics",
+      "options": {
+        "A": "A share of ownership in a company",
+        "B": "A type of insurance cover",
+        "C": "A loan made by an investor to a borrower",
+        "D": "A bank charge"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "When you buy a bond you lend money to the issuer, who pays interest and returns the principal at maturity."
+    },
+    {
+      "question": "What does a SIP (Systematic Investment Plan) in a mutual fund involve?",
+      "subtopic": "Investing Basics",
+      "options": {
+        "A": "Investing a fixed amount at regular intervals",
+        "B": "Investing a large amount only once",
+        "C": "Withdrawing money every month automatically",
+        "D": "Borrowing money to invest"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "SIPs let you invest a fixed sum on a regular schedule, which spreads purchases across market ups and downs."
+    },
+    {
+      "question": "Why is it beneficial to start investing early?",
+      "subtopic": "Investing Basics",
+      "options": {
+        "A": "Early investments never lose value",
+        "B": "Compounding has more time to grow the money",
+        "C": "You pay no tax on early investments",
+        "D": "Markets always rise in the early years"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The longer money stays invested, the more earnings are themselves reinvested and grow."
+    },
+    {
+      "question": "What does a credit score reflect?",
+      "subtopic": "Credit & Debt",
+      "options": {
+        "A": "How reliably you have repaid borrowed money",
+        "B": "Your monthly salary",
+        "C": "The size of your savings account",
+        "D": "Your age"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Credit scores summarise your repayment history and borrowing behaviour for lenders."
+    },
+    {
+      "question": "Which habit improves a credit score the most?",
+      "subtopic": "Credit & Debt",
+      "options": {
+        "A": "Paying bills and EMIs on time",
+        "B": "Applying for many loans at once",
+        "C": "Missing payments occasionally",
+        "D": "Using the maximum card limit every month"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Payment history is a major factor in credit scores, so paying on time consistently helps most."
+    },
+    {
+      "question": "What happens if you pay only the minimum due on your credit card each month?",
+      "subtopic": "Credit & Debt",
+      "options": {
+        "A": "The remaining balance keeps accruing interest",
+        "B": "The full balance is cleared",
+        "C": "No interest is charged",
+        "D": "Your credit limit doubles"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Paying only the minimum leaves most of the balance outstanding, and interest is charged on it."
+    },
+    {
+      "question": "What does EMI stand for?",
+      "subtopic": "Credit & Debt",
+      "options": {
+        "A": "Equated Monthly Instalment",
+        "B": "Estimated Money Interest",
+        "C": "Equal Monthly Income",
+        "D": "Extra Monthly Interest"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "An EMI is the fixed monthly payment made to repay a loan with interest."
+    },
+    {
+      "question": "Which form of borrowing is typically the most expensive?",
+      "subtopic": "Credit & Debt",
+      "options": {
+        "A": "Home loans",
+        "B": "Education loans",
+        "C": "Loans against fixed deposits",
+        "D": "Unpaid credit card balances"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "Credit card interest rates are usually much higher than those on secured or purpose-specific loans."
+    },
+    {
+      "question": "What is a secured loan?",
+      "subtopic": "Credit & Debt",
+      "options": {
+        "A": "A loan with no repayment",
+        "B": "A loan that never charges interest",
+        "C": "A loan given only to businesses",
+        "D": "A loan backed by collateral such as property or a vehicle"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "Collateral gives the lender something to claim if the borrower defaults, which usually lowers the interest rate."
+    },
+    {
+      "question": "What is an insurance premium?",
+      "subtopic": "Insurance & Risk",
+      "options": {
+        "A": "The regular amount paid to keep a policy active",
+        "B": "The money paid out when you make a claim",
+        "C": "A tax on your income",
+        "D": "A refund at the end of the year"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A premium is the price you pay, monthly or yearly, for insurance coverage."
+    },
+    {
+      "question": "What is the main purpose of health insurance?",
+      "subtopic": "Insurance & Risk",
+      "options": {
+        "A": "To earn guaranteed profits",
+        "B": "To protect against large medical expenses",
+        "C": "To avoid paying tax",
+        "D": "To replace your regular savings"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Health insurance shares the risk of costly medical treatment so one illness does not wreck your finances."
+    },
+    {
+      "question": "What does a term life insurance policy do?",
+      "subtopic": "Insurance & Risk",
+      "options": {
+        "A": "Pays a benefit to the nominee if the policyholder dies within the term",
+        "B": "Pays out every year regardless of death",
+        "C": "Returns all premiums with a bonus after any claim",
+        "D": "Covers only medical bills"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Term insurance is pure protection: it pays the sum assured only if death occurs during the policy term."
+    },
+    {
+      "question": "In a health insurance policy, what is a co-payment?",
+      "subtopic": "Insurance & Risk",
+      "options": {
+        "A": "The extra premium for family members",
+        "B": "A refund of the premium",
+        "C": "The amount the insurer pays in advance",
+        "D": "The share of a claim amount that you pay yourself"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "With co-payment, you pay a fixed percentage of each claim and the insurer pays the rest."
+    },
+    {
+      "question": "Your monthly take-home income is 40,000 and your expenses are 34,000. How much remains before other goals or unexpected costs?",
+      "subtopic": "Budgeting & Saving",
+      "options": {
+        "A": "4,000",
+        "B": "5,000",
+        "C": "6,000",
+        "D": "7,000"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Subtract expenses from take-home income: 40,000 - 34,000 = 6,000."
+    },
+    {
+      "question": "At 4% simple interest per year, how much interest does 5,000 earn in one year?",
+      "subtopic": "Interest & Returns",
+      "options": {
+        "A": "100",
+        "B": "200",
+        "C": "400",
+        "D": "5,200"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Simple interest is principal multiplied by rate and time: 5,000 × 0.04 × 1 = 200."
+    },
+    {
+      "question": "What is the main goal of a broad-market index fund?",
+      "subtopic": "Investing Basics",
+      "options": {
+        "A": "To guarantee a fixed return every month",
+        "B": "To track the performance of a selected market index",
+        "C": "To invest in only one company's shares",
+        "D": "To prevent all losses during a market decline"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "An index fund aims to match the returns of a chosen index by holding a representative portfolio."
+    },
+    {
+      "question": "What does a loan's annual percentage rate (APR) describe?",
+      "subtopic": "Credit & Debt",
+      "options": {
+        "A": "The amount of principal repaid each month",
+        "B": "The yearly cost of borrowing expressed as a percentage",
+        "C": "The borrower's credit score",
+        "D": "The total balance remaining after one year"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "APR expresses the yearly cost of borrowing as a percentage and can include interest and applicable fees."
+    },
+    {
+      "question": "What is an insurance deductible?",
+      "subtopic": "Insurance & Risk",
+      "options": {
+        "A": "The amount you pay toward a covered claim before the insurer pays its share",
+        "B": "The amount the insurer pays every month",
+        "C": "A discount for renewing a policy",
+        "D": "The policy's total coverage limit"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A deductible is the portion of a covered loss the policyholder pays before insurance benefits apply."
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "subject": "Science",
+  "topic": "Zoology Fundamentals",
+  "description": "Animal classification, body systems, life cycles, ecology, behavior and evolution.",
+  "questions": [
+    {
+      "question": "What feature defines vertebrates?",
+      "subtopic": "Animal Groups",
+      "options": {
+        "A": "They have a backbone",
+        "B": "They all have wings",
+        "C": "They live only on land",
+        "D": "They have six legs"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Vertebrates are animals with a backbone or vertebral column."
+    },
+    {
+      "question": "Which description best fits invertebrates?",
+      "subtopic": "Animal Groups",
+      "options": {
+        "A": "Animals without a vertebral column",
+        "B": "Animals that all live in water",
+        "C": "Animals with feathers",
+        "D": "Animals that make their own food"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Invertebrates lack a vertebral column."
+    },
+    {
+      "question": "Which feature is characteristic of mammals?",
+      "subtopic": "Animal Groups",
+      "options": {
+        "A": "Mothers produce milk for their young",
+        "B": "All adults lay eggs",
+        "C": "They have feathers",
+        "D": "They breathe only through gills"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Mammary glands that produce milk are a defining mammalian feature."
+    },
+    {
+      "question": "Which feature is unique to birds among living animals?",
+      "subtopic": "Animal Groups",
+      "options": {
+        "A": "Feathers",
+        "B": "A backbone",
+        "C": "A heart",
+        "D": "Paired eyes"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Feathers are a defining feature of birds."
+    },
+    {
+      "question": "Which description commonly applies to amphibians?",
+      "subtopic": "Animal Groups",
+      "options": {
+        "A": "Many have life stages associated with both water and land",
+        "B": "They all have feathers",
+        "C": "They are all warm-blooded",
+        "D": "They have no vertebrae"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Many amphibians begin life in water and later live partly or fully on land."
+    },
+    {
+      "question": "What does ectothermic mean for many reptiles?",
+      "subtopic": "Animal Groups",
+      "options": {
+        "A": "Body temperature depends substantially on external heat sources",
+        "B": "The animal produces milk",
+        "C": "The animal has feathers",
+        "D": "The animal has no lungs"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Ectothermic animals rely substantially on environmental heat to regulate body temperature."
+    },
+    {
+      "question": "How many pairs of legs does an adult insect have?",
+      "subtopic": "Animal Groups",
+      "options": {
+        "A": "Two",
+        "B": "Three",
+        "C": "Four",
+        "D": "Five"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Adult insects have three pairs of legs, or six legs total."
+    },
+    {
+      "question": "What is a tissue?",
+      "subtopic": "Body Systems",
+      "options": {
+        "A": "A group of similar cells working together",
+        "B": "A single organ system",
+        "C": "A group of unrelated ecosystems",
+        "D": "A type of bone only"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A tissue is a group of cells organized to perform related functions."
+    },
+    {
+      "question": "What is an organ?",
+      "subtopic": "Body Systems",
+      "options": {
+        "A": "A structure made of tissues that performs a function",
+        "B": "A single cell",
+        "C": "A group of animal populations",
+        "D": "A type of food"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Organs contain different tissues that work together for specific functions."
+    },
+    {
+      "question": "What is the main function of the heart in most vertebrates?",
+      "subtopic": "Body Systems",
+      "options": {
+        "A": "Pumping blood through the circulatory system",
+        "B": "Filtering air in the lungs",
+        "C": "Producing digestive enzymes",
+        "D": "Storing genetic information"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The heart pumps blood through the circulatory system."
+    },
+    {
+      "question": "What is the main role of lungs in many land vertebrates?",
+      "subtopic": "Body Systems",
+      "options": {
+        "A": "Gas exchange",
+        "B": "Breaking down bones",
+        "C": "Producing red blood cells",
+        "D": "Filtering sound"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Lungs exchange oxygen and carbon dioxide between air and blood."
+    },
+    {
+      "question": "What is the primary function of gills in many aquatic animals?",
+      "subtopic": "Body Systems",
+      "options": {
+        "A": "Taking oxygen from water",
+        "B": "Producing feathers",
+        "C": "Pumping air into bones",
+        "D": "Digesting plant cellulose"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Gills enable many aquatic animals to extract dissolved oxygen from water."
+    },
+    {
+      "question": "What is one important function of the kidneys?",
+      "subtopic": "Body Systems",
+      "options": {
+        "A": "Filtering wastes from blood and regulating water balance",
+        "B": "Pumping blood to the body",
+        "C": "Exchanging gases with air",
+        "D": "Producing movement at joints"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Kidneys filter blood and help regulate water and dissolved substances."
+    },
+    {
+      "question": "What do neurons primarily do?",
+      "subtopic": "Body Systems",
+      "options": {
+        "A": "Transmit signals in the nervous system",
+        "B": "Store fat in feathers",
+        "C": "Digest food in the stomach",
+        "D": "Produce antibodies only"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Neurons are specialized cells that transmit signals."
+    },
+    {
+      "question": "What is fertilization?",
+      "subtopic": "Life Cycles & Reproduction",
+      "options": {
+        "A": "The fusion of sperm and egg cells",
+        "B": "The hatching of every egg",
+        "C": "The growth of a bone",
+        "D": "The movement of animals between habitats"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Fertilization is the joining of male and female gametes."
+    },
+    {
+      "question": "What does oviparous mean?",
+      "subtopic": "Life Cycles & Reproduction",
+      "options": {
+        "A": "Reproducing by laying eggs",
+        "B": "Giving birth to live young only",
+        "C": "Changing color seasonally",
+        "D": "Living only in the ocean"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Oviparous animals lay eggs from which offspring develop."
+    },
+    {
+      "question": "What does viviparous mean?",
+      "subtopic": "Life Cycles & Reproduction",
+      "options": {
+        "A": "Giving birth to live young after development inside a parent",
+        "B": "Producing spores",
+        "C": "Laying eggs in water only",
+        "D": "Reproducing without cells"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Viviparous animals give birth to live young that developed inside a parent."
+    },
+    {
+      "question": "What is metamorphosis?",
+      "subtopic": "Life Cycles & Reproduction",
+      "options": {
+        "A": "A major change in body form during an animal's life cycle",
+        "B": "A daily change in body temperature",
+        "C": "The process of finding food",
+        "D": "The movement of blood through vessels"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Metamorphosis is a distinct change in body form during development."
+    },
+    {
+      "question": "What is an advantage of internal fertilization for some animals?",
+      "subtopic": "Life Cycles & Reproduction",
+      "options": {
+        "A": "Gametes meet inside the body, reducing exposure to external conditions",
+        "B": "It guarantees every offspring survives",
+        "C": "It removes the need for gametes",
+        "D": "It always produces more offspring"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Internal fertilization brings gametes together inside the body and can protect them from external conditions."
+    },
+    {
+      "question": "What is an amniotic egg adapted to do?",
+      "subtopic": "Life Cycles & Reproduction",
+      "options": {
+        "A": "Protect an embryo developing on land",
+        "B": "Allow an adult fish to breathe air",
+        "C": "Store food for all mammals",
+        "D": "Replace the need for fertilization"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The amniotic egg's membranes protect the embryo and support development outside water."
+    },
+    {
+      "question": "What is parental care in zoology?",
+      "subtopic": "Life Cycles & Reproduction",
+      "options": {
+        "A": "Behavior by a parent that supports the survival or development of offspring",
+        "B": "A type of animal classification",
+        "C": "The movement of a species to a new continent",
+        "D": "A process that creates fossils"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Parental care includes actions that protect, feed or otherwise support offspring."
+    },
+    {
+      "question": "What does a herbivore primarily eat?",
+      "subtopic": "Ecology & Behavior",
+      "options": {
+        "A": "Plants or algae",
+        "B": "Other animals only",
+        "C": "Rocks and minerals",
+        "D": "Fungi only"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Herbivores feed primarily on plants or algae."
+    },
+    {
+      "question": "What does an omnivore eat?",
+      "subtopic": "Ecology & Behavior",
+      "options": {
+        "A": "Both plant and animal matter",
+        "B": "Only plants",
+        "C": "Only other animals",
+        "D": "Only dead wood"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Omnivores consume both plant and animal matter."
+    },
+    {
+      "question": "In a predator-prey relationship, what is the predator?",
+      "subtopic": "Ecology & Behavior",
+      "options": {
+        "A": "The animal that hunts and consumes another animal",
+        "B": "The animal being hunted",
+        "C": "A plant that provides shelter",
+        "D": "A decomposing microorganism"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A predator hunts and consumes prey."
+    },
+    {
+      "question": "What is mutualism?",
+      "subtopic": "Ecology & Behavior",
+      "options": {
+        "A": "An interaction in which both species benefit",
+        "B": "An interaction where both species are harmed",
+        "C": "A relationship with no contact",
+        "D": "A competition between members of one species only"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Mutualism is an ecological interaction that benefits both participating species."
+    },
+    {
+      "question": "What is animal migration?",
+      "subtopic": "Ecology & Behavior",
+      "options": {
+        "A": "Regular movement between regions, often with seasonal timing",
+        "B": "A permanent change in species identity",
+        "C": "The hatching of an egg",
+        "D": "The digestion of food"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Migration is regular movement between locations, often linked to seasons or resources."
+    },
+    {
+      "question": "How can camouflage help an animal?",
+      "subtopic": "Ecology & Behavior",
+      "options": {
+        "A": "It can make the animal harder to detect",
+        "B": "It guarantees the animal has no predators",
+        "C": "It changes the animal into another species",
+        "D": "It replaces the need for food"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Camouflage can reduce detection by predators or prey."
+    },
+    {
+      "question": "In a food-web diagram, what does an arrow generally show?",
+      "subtopic": "Ecology & Behavior",
+      "options": {
+        "A": "The direction of energy transfer from food to consumer",
+        "B": "The direction an animal must migrate",
+        "C": "The age of each species",
+        "D": "The size of each population"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Food-web arrows commonly point from the organism consumed toward the consumer."
+    },
+    {
+      "question": "What is taxonomy?",
+      "subtopic": "Evolution & Classification",
+      "options": {
+        "A": "The science of naming and classifying organisms",
+        "B": "The study of weather patterns",
+        "C": "The measurement of animal speed",
+        "D": "The process of digestion"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Taxonomy organizes, names and classifies organisms."
+    },
+    {
+      "question": "What are the two parts of a scientific species name in binomial nomenclature?",
+      "subtopic": "Evolution & Classification",
+      "options": {
+        "A": "Genus and species",
+        "B": "Family and habitat",
+        "C": "Kingdom and diet",
+        "D": "Order and color"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A scientific binomial consists of a genus name and a species epithet."
+    },
+    {
+      "question": "What is natural selection?",
+      "subtopic": "Evolution & Classification",
+      "options": {
+        "A": "Heritable traits linked to greater reproductive success become more common over generations",
+        "B": "An individual chooses which genes to inherit",
+        "C": "All individuals change in the same way during life",
+        "D": "A species changes because it needs to"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Natural selection changes trait frequencies when heritable differences affect reproductive success."
+    },
+    {
+      "question": "What is an adaptation in evolutionary biology?",
+      "subtopic": "Evolution & Classification",
+      "options": {
+        "A": "An inherited feature that can improve survival or reproduction in a particular environment",
+        "B": "Any change an individual chooses to make",
+        "C": "A trait that is always useful in every environment",
+        "D": "A learned behavior passed directly through genes"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "An adaptation is a heritable trait shaped by selection that can improve fitness in a particular environment."
+    },
+    {
+      "question": "What can homologous structures provide evidence for?",
+      "subtopic": "Evolution & Classification",
+      "options": {
+        "A": "Common ancestry",
+        "B": "Identical behavior in every species",
+        "C": "The same habitat",
+        "D": "A lack of evolution"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Homologous structures share an underlying pattern because of common ancestry."
+    },
+    {
+      "question": "What can fossils provide evidence about?",
+      "subtopic": "Evolution & Classification",
+      "options": {
+        "A": "Past life and changes in organisms over time",
+        "B": "The exact behavior of every living animal",
+        "C": "Only modern climate",
+        "D": "The future size of a population"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Fossils preserve evidence about organisms that lived in the past."
+    },
+    {
+      "question": "What does biodiversity describe?",
+      "subtopic": "Evolution & Classification",
+      "options": {
+        "A": "The variety of life in an area or on Earth",
+        "B": "The number of bones in one animal",
+        "C": "The age of a single fossil",
+        "D": "The speed of an ecosystem"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Biodiversity refers to variety among living organisms at different levels."
+    }
+  ]
+}

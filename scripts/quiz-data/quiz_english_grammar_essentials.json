@@ -1,0 +1,462 @@
+{
+  "subject": "Language",
+  "topic": "English Grammar Essentials",
+  "description": "Parts of speech, tenses, punctuation, sentence structure and common usage errors.",
+  "questions": [
+    {
+      "question": "Which of the following words is a noun?",
+      "subtopic": "Parts of Speech",
+      "options": {
+        "A": "Quickly",
+        "B": "Beautiful",
+        "C": "Run",
+        "D": "Happiness"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "Happiness names a feeling (an abstract noun); the other words are an adverb, an adjective and a verb."
+    },
+    {
+      "question": "In the sentence 'She sings beautifully', which word is the adverb?",
+      "subtopic": "Parts of Speech",
+      "options": {
+        "A": "She",
+        "B": "sings",
+        "C": "None of these",
+        "D": "beautifully"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "An adverb modifies a verb; 'beautifully' tells how she sings."
+    },
+    {
+      "question": "What is the function of a pronoun?",
+      "subtopic": "Parts of Speech",
+      "options": {
+        "A": "It describes a noun",
+        "B": "It joins two sentences",
+        "C": "It replaces a noun",
+        "D": "It shows an action"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Pronouns such as he, she and they stand in for nouns."
+    },
+    {
+      "question": "Which word is the conjunction in 'I wanted to go, but it rained'?",
+      "subtopic": "Parts of Speech",
+      "options": {
+        "A": "wanted",
+        "B": "go",
+        "C": "but",
+        "D": "rained"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "A conjunction joins words or clauses; 'but' joins the two clauses here."
+    },
+    {
+      "question": "In 'The book is on the table', what part of speech is 'on'?",
+      "subtopic": "Parts of Speech",
+      "options": {
+        "A": "Adjective",
+        "B": "Preposition",
+        "C": "Conjunction",
+        "D": "Verb"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Prepositions show the relationship between a noun and another word, such as position."
+    },
+    {
+      "question": "What does an adjective do?",
+      "subtopic": "Parts of Speech",
+      "options": {
+        "A": "Describes a verb",
+        "B": "Describes a noun or pronoun",
+        "C": "Replaces a noun",
+        "D": "Joins two clauses"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Adjectives give more information about nouns and pronouns, such as 'tall' in 'tall boy'."
+    },
+    {
+      "question": "What is the past tense of the verb 'go'?",
+      "subtopic": "Tenses & Verbs",
+      "options": {
+        "A": "goed",
+        "B": "gone",
+        "C": "went",
+        "D": "going"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "'Go' is irregular: go - went - gone."
+    },
+    {
+      "question": "Choose the correct option: 'She ___ here since 2020.'",
+      "subtopic": "Tenses & Verbs",
+      "options": {
+        "A": "lives",
+        "B": "has lived",
+        "C": "lived",
+        "D": "is living"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "'Since' with a starting point in the past calls for the present perfect: has lived."
+    },
+    {
+      "question": "Which sentence is in the present continuous tense?",
+      "subtopic": "Tenses & Verbs",
+      "options": {
+        "A": "They are playing football.",
+        "B": "They played football.",
+        "C": "They play football.",
+        "D": "They will play football."
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The present continuous uses am/is/are plus the -ing form of the verb."
+    },
+    {
+      "question": "Choose the correct option: 'The list of items ___ on the desk.'",
+      "subtopic": "Tenses & Verbs",
+      "options": {
+        "A": "is",
+        "B": "are",
+        "C": "were",
+        "D": "be"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The subject is the singular noun 'list', not 'items', so the singular verb 'is' is used."
+    },
+    {
+      "question": "Choose the correct option: 'By the time we arrived, the film ___.'",
+      "subtopic": "Tenses & Verbs",
+      "options": {
+        "A": "had started",
+        "B": "starts",
+        "C": "will start",
+        "D": "has started"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The past perfect (had + past participle) shows an action completed before another past event."
+    },
+    {
+      "question": "What is the past participle of the verb 'write'?",
+      "subtopic": "Tenses & Verbs",
+      "options": {
+        "A": "wrote",
+        "B": "writed",
+        "C": "writing",
+        "D": "written"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "Write - wrote - written. 'Written' is used with have/has/had and in the passive."
+    },
+    {
+      "question": "Which sentence is in the passive voice?",
+      "subtopic": "Tenses & Verbs",
+      "options": {
+        "A": "The window was broken by the ball.",
+        "B": "The ball broke the window.",
+        "C": "The ball is breaking the window.",
+        "D": "The ball will break the window."
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "In the passive voice the subject receives the action: was + past participle."
+    },
+    {
+      "question": "Which punctuation mark is placed at the end of a direct question?",
+      "subtopic": "Punctuation",
+      "options": {
+        "A": "Full stop (.)",
+        "B": "Question mark (?)",
+        "C": "Comma (,)",
+        "D": "Semicolon (;)"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Direct questions end with a question mark."
+    },
+    {
+      "question": "Which sentence uses the apostrophe correctly?",
+      "subtopic": "Punctuation",
+      "options": {
+        "A": "This is Priyas notebook.",
+        "B": "This is Priyas' notebook.",
+        "C": "This is Priya,s notebook.",
+        "D": "This is Priya's notebook."
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "An apostrophe plus s shows singular possession: Priya's notebook."
+    },
+    {
+      "question": "Which sentence uses commas correctly in a list?",
+      "subtopic": "Punctuation",
+      "options": {
+        "A": "I bought, apples oranges and bananas.",
+        "B": "I bought apples oranges, and, bananas.",
+        "C": "I bought apples, oranges, and bananas.",
+        "D": "I, bought apples, oranges and bananas."
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "Commas separate the items in a list; they should not appear after the verb or around single items randomly."
+    },
+    {
+      "question": "What is a semicolon mainly used to do?",
+      "subtopic": "Punctuation",
+      "options": {
+        "A": "End a question",
+        "B": "Show possession",
+        "C": "Join two closely related independent clauses",
+        "D": "Introduce direct speech"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "A semicolon links two independent clauses that are closely connected in meaning."
+    },
+    {
+      "question": "What are quotation marks used for?",
+      "subtopic": "Punctuation",
+      "options": {
+        "A": "To end a sentence",
+        "B": "To join two words",
+        "C": "To show possession",
+        "D": "To show the exact words someone said"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "Quotation marks enclose direct speech or a quoted text."
+    },
+    {
+      "question": "What two parts must a complete sentence have?",
+      "subtopic": "Sentence Structure",
+      "options": {
+        "A": "A subject and a predicate",
+        "B": "A noun and an adjective",
+        "C": "A verb and an adverb",
+        "D": "Two clauses"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A complete sentence names who or what it is about (subject) and says something about it (predicate)."
+    },
+    {
+      "question": "Which of these is a sentence fragment?",
+      "subtopic": "Sentence Structure",
+      "options": {
+        "A": "It was raining.",
+        "B": "Rain fell all day.",
+        "C": "Because it was raining.",
+        "D": "We stayed home."
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "'Because it was raining' is a dependent clause that does not express a complete thought on its own."
+    },
+    {
+      "question": "Which of these is a run-on sentence?",
+      "subtopic": "Sentence Structure",
+      "options": {
+        "A": "I love reading it relaxes me.",
+        "B": "I love reading, and it relaxes me.",
+        "C": "I love reading because it relaxes me.",
+        "D": "I love reading."
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Two independent clauses are joined with no punctuation or conjunction."
+    },
+    {
+      "question": "A compound sentence contains:",
+      "subtopic": "Sentence Structure",
+      "options": {
+        "A": "One independent clause only",
+        "B": "Only dependent clauses",
+        "C": "Two independent clauses joined by a conjunction",
+        "D": "A single phrase"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "Compound sentences join independent clauses with words like and, but or or."
+    },
+    {
+      "question": "Which is the correct indirect speech of: She said, 'I am tired.'?",
+      "subtopic": "Sentence Structure",
+      "options": {
+        "A": "She said that I am tired.",
+        "B": "She said that she is tired now.",
+        "C": "She says that she was tired.",
+        "D": "She said that she was tired."
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "In reported speech the pronoun changes to match the speaker and the present tense moves back to the past."
+    },
+    {
+      "question": "What is a clause that cannot stand alone as a complete sentence called?",
+      "subtopic": "Sentence Structure",
+      "options": {
+        "A": "A dependent (subordinate) clause",
+        "B": "An independent clause",
+        "C": "A compound clause",
+        "D": "A main clause"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Dependent clauses rely on a main clause to complete their meaning."
+    },
+    {
+      "question": "Choose the correct word: '___ going to the market this evening.'",
+      "subtopic": "Common Usage Errors",
+      "options": {
+        "A": "Their",
+        "B": "They're",
+        "C": "There",
+        "D": "Theyre"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "'They're' is the contraction of 'they are'."
+    },
+    {
+      "question": "Choose the correct word: 'The weather may ___ our plans.'",
+      "subtopic": "Common Usage Errors",
+      "options": {
+        "A": "effect",
+        "B": "affect",
+        "C": "effected",
+        "D": "effects"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "'Affect' is usually the verb meaning to influence; 'effect' is usually the noun."
+    },
+    {
+      "question": "Which sentence is correct?",
+      "subtopic": "Common Usage Errors",
+      "options": {
+        "A": "She doesn't know nothing.",
+        "B": "She don't know anything.",
+        "C": "She not know anything.",
+        "D": "She doesn't know anything."
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "Standard English avoids double negatives, and 'doesn't' agrees with 'she'."
+    },
+    {
+      "question": "Choose the correct word: 'There are ___ students today than yesterday.'",
+      "subtopic": "Common Usage Errors",
+      "options": {
+        "A": "less",
+        "B": "fewer",
+        "C": "lesser",
+        "D": "least"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Use 'fewer' with countable nouns such as students and 'less' with uncountable ones."
+    },
+    {
+      "question": "Choose the correct word: 'The cat licked ___ paw.'",
+      "subtopic": "Common Usage Errors",
+      "options": {
+        "A": "it's",
+        "B": "its",
+        "C": "its'",
+        "D": "itself"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "'Its' is the possessive; 'it's' always means 'it is' or 'it has'."
+    },
+    {
+      "question": "Choose the correct word: 'To ___ did you give the book?'",
+      "subtopic": "Common Usage Errors",
+      "options": {
+        "A": "whom",
+        "B": "who",
+        "C": "whose",
+        "D": "who's"
+      },
+      "correct": "A",
+      "difficulty": "hard",
+      "explanation": "'Whom' is the object form, used after a preposition such as 'to'."
+    },
+    {
+      "question": "In the sentence 'The careful driver stopped', which word is the adjective?",
+      "subtopic": "Parts of Speech",
+      "options": {
+        "A": "careful",
+        "B": "driver",
+        "C": "stopped",
+        "D": "the"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The adjective 'careful' describes the noun 'driver'."
+    },
+    {
+      "question": "Complete the sentence: 'By the time the guests arrive, we ___ dinner.'",
+      "subtopic": "Tenses & Verbs",
+      "options": {
+        "A": "prepared",
+        "B": "will prepare",
+        "C": "will have prepared",
+        "D": "are prepared"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "The future perfect 'will have prepared' describes an action that will be complete before a future time."
+    },
+    {
+      "question": "Which sentence uses a colon correctly?",
+      "subtopic": "Punctuation",
+      "options": {
+        "A": "My bag contains: a book and a pen.",
+        "B": "She had one goal: to finish the race.",
+        "C": "We arrived: and sat down.",
+        "D": "The: meeting starts at noon."
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "A colon can introduce an explanation or elaboration of the complete clause before it."
+    },
+    {
+      "question": "Which sentence is a complex sentence?",
+      "subtopic": "Sentence Structure",
+      "options": {
+        "A": "The sun set, and the streetlights came on.",
+        "B": "Because the road was icy, the driver slowed down.",
+        "C": "The child laughed loudly.",
+        "D": "We packed our bags and left."
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "A complex sentence contains an independent clause and a dependent clause; 'Because the road was icy' is dependent."
+    },
+    {
+      "question": "Choose the grammatically correct sentence.",
+      "subtopic": "Common Usage Errors",
+      "options": {
+        "A": "Each of the players has a locker.",
+        "B": "Each of the players have a locker.",
+        "C": "Each players has a locker.",
+        "D": "Each of players have a locker."
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "'Each' is singular, so it takes the singular verb 'has'."
+    }
+  ]
+}

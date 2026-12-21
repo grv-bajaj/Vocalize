@@ -1,0 +1,462 @@
+{
+  "subject": "Science",
+  "topic": "General Science Essentials",
+  "description": "Matter, biology, forces, energy, Earth and space, cells and scientific inquiry.",
+  "questions": [
+    {
+      "question": "Which state of matter has a fixed volume but takes the shape of its container?",
+      "subtopic": "Matter",
+      "options": {
+        "A": "Solid",
+        "B": "Liquid",
+        "C": "Gas",
+        "D": "Plasma"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Liquids have fixed volume and variable shape."
+    },
+    {
+      "question": "What is the smallest unit of an element?",
+      "subtopic": "Matter",
+      "options": {
+        "A": "Cell",
+        "B": "Atom",
+        "C": "Molecule",
+        "D": "Tissue"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "An atom is the smallest unit retaining an element's properties."
+    },
+    {
+      "question": "Which change turns liquid water into ice?",
+      "subtopic": "Matter",
+      "options": {
+        "A": "Melting",
+        "B": "Freezing",
+        "C": "Evaporation",
+        "D": "Condensation"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Freezing removes heat and changes liquid water to solid ice."
+    },
+    {
+      "question": "Which gas do humans need for respiration?",
+      "subtopic": "Matter",
+      "options": {
+        "A": "Nitrogen",
+        "B": "Carbon dioxide",
+        "C": "Oxygen",
+        "D": "Hydrogen"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Cells use oxygen for aerobic respiration."
+    },
+    {
+      "question": "What instrument measures temperature?",
+      "subtopic": "Matter",
+      "options": {
+        "A": "Barometer",
+        "B": "Thermometer",
+        "C": "Ammeter",
+        "D": "Ruler"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "A thermometer measures temperature."
+    },
+    {
+      "question": "Which kingdom contains multicellular organisms that make their own food?",
+      "subtopic": "Living Things",
+      "options": {
+        "A": "Animals",
+        "B": "Plants",
+        "C": "Fungi",
+        "D": "Bacteria"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Plants use photosynthesis to make food."
+    },
+    {
+      "question": "What process do plants use to make food?",
+      "subtopic": "Living Things",
+      "options": {
+        "A": "Respiration",
+        "B": "Fermentation",
+        "C": "Photosynthesis",
+        "D": "Digestion"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Photosynthesis uses light energy to produce glucose."
+    },
+    {
+      "question": "Which part of a plant absorbs water?",
+      "subtopic": "Living Things",
+      "options": {
+        "A": "Leaves",
+        "B": "Flowers",
+        "C": "Roots",
+        "D": "Fruit"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Root hairs absorb water and minerals."
+    },
+    {
+      "question": "Which organ pumps blood?",
+      "subtopic": "Living Things",
+      "options": {
+        "A": "Lungs",
+        "B": "Heart",
+        "C": "Brain",
+        "D": "Kidney"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The heart pumps blood through the circulatory system."
+    },
+    {
+      "question": "Which category describes animals that eat only plants?",
+      "subtopic": "Living Things",
+      "options": {
+        "A": "Carnivores",
+        "B": "Omnivores",
+        "C": "Herbivores",
+        "D": "Decomposers"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Herbivores primarily eat plants."
+    },
+    {
+      "question": "What force pulls objects toward Earth?",
+      "subtopic": "Forces & Motion",
+      "options": {
+        "A": "Friction",
+        "B": "Gravity",
+        "C": "Magnetism",
+        "D": "Electricity"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Gravity attracts masses toward one another."
+    },
+    {
+      "question": "Which force opposes motion between surfaces?",
+      "subtopic": "Forces & Motion",
+      "options": {
+        "A": "Gravity",
+        "B": "Friction",
+        "C": "Tension",
+        "D": "Buoyancy"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Friction acts against relative motion."
+    },
+    {
+      "question": "Speed is distance divided by what?",
+      "subtopic": "Forces & Motion",
+      "options": {
+        "A": "Mass",
+        "B": "Time",
+        "C": "Force",
+        "D": "Volume"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Average speed equals distance divided by time."
+    },
+    {
+      "question": "A car turns but its speed stays constant. Its velocity...",
+      "subtopic": "Forces & Motion",
+      "options": {
+        "A": "Is unchanged",
+        "B": "Is changing",
+        "C": "Becomes zero",
+        "D": "Becomes negative"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Velocity includes direction, so a turn changes velocity."
+    },
+    {
+      "question": "What unit measures force?",
+      "subtopic": "Forces & Motion",
+      "options": {
+        "A": "Watt",
+        "B": "Newton",
+        "C": "Joule",
+        "D": "Volt"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The SI unit of force is the newton."
+    },
+    {
+      "question": "Which energy conversion occurs in a battery-powered torch?",
+      "subtopic": "Energy",
+      "options": {
+        "A": "Light to chemical",
+        "B": "Chemical to electrical to light",
+        "C": "Heat to sound",
+        "D": "Nuclear to mechanical"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Chemical energy becomes electrical energy and then light."
+    },
+    {
+      "question": "Which source is renewable?",
+      "subtopic": "Energy",
+      "options": {
+        "A": "Coal",
+        "B": "Natural gas",
+        "C": "Solar",
+        "D": "Oil"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Solar energy comes from the continuously available Sun."
+    },
+    {
+      "question": "What unit measures electrical energy?",
+      "subtopic": "Energy",
+      "options": {
+        "A": "Joule",
+        "B": "Newton",
+        "C": "Metre",
+        "D": "Second"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Electrical energy can be measured in joules."
+    },
+    {
+      "question": "A stretched spring stores which energy?",
+      "subtopic": "Energy",
+      "options": {
+        "A": "Elastic potential",
+        "B": "Sound",
+        "C": "Chemical",
+        "D": "Nuclear"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A deformed elastic object stores elastic potential energy."
+    },
+    {
+      "question": "What is the main energy source for Earth's climate system?",
+      "subtopic": "Energy",
+      "options": {
+        "A": "Moon",
+        "B": "Sun",
+        "C": "Earth core",
+        "D": "Ocean"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Solar radiation supplies most energy to Earth's climate."
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "subtopic": "Earth & Space",
+      "options": {
+        "A": "Venus",
+        "B": "Mars",
+        "C": "Jupiter",
+        "D": "Mercury"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Iron minerals give Mars a reddish appearance."
+    },
+    {
+      "question": "What causes day and night?",
+      "subtopic": "Earth & Space",
+      "options": {
+        "A": "Earth orbiting Sun",
+        "B": "Moon orbiting Earth",
+        "C": "Earth rotation",
+        "D": "Sun rotation"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Earth's rotation exposes different regions to sunlight."
+    },
+    {
+      "question": "What is Earth's largest ocean?",
+      "subtopic": "Earth & Space",
+      "options": {
+        "A": "Atlantic",
+        "B": "Indian",
+        "C": "Pacific",
+        "D": "Arctic"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "The Pacific is Earth's largest and deepest ocean."
+    },
+    {
+      "question": "What is the centre of the Solar System?",
+      "subtopic": "Earth & Space",
+      "options": {
+        "A": "Earth",
+        "B": "Moon",
+        "C": "Sun",
+        "D": "Jupiter"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "The Sun is the star around which planets orbit."
+    },
+    {
+      "question": "Which layer surrounds Earth and contains gases?",
+      "subtopic": "Earth & Space",
+      "options": {
+        "A": "Atmosphere",
+        "B": "Core",
+        "C": "Mantle",
+        "D": "Crust"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The atmosphere is the envelope of gases around Earth."
+    },
+    {
+      "question": "Which organelle controls a cell?",
+      "subtopic": "Cells",
+      "options": {
+        "A": "Nucleus",
+        "B": "Vacuole",
+        "C": "Cell wall",
+        "D": "Cytoplasm"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The nucleus contains genetic material and controls activities."
+    },
+    {
+      "question": "Which structure is found in plant cells but not animal cells?",
+      "subtopic": "Cells",
+      "options": {
+        "A": "Cell membrane",
+        "B": "Mitochondria",
+        "C": "Cell wall",
+        "D": "Nucleus"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Plant cells have a rigid cell wall."
+    },
+    {
+      "question": "Where does aerobic respiration occur mainly?",
+      "subtopic": "Cells",
+      "options": {
+        "A": "Mitochondria",
+        "B": "Chloroplast",
+        "C": "Vacuole",
+        "D": "Ribosome"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Mitochondria are the main site of aerobic respiration."
+    },
+    {
+      "question": "What is the gel-like material inside a cell?",
+      "subtopic": "Cells",
+      "options": {
+        "A": "Cytoplasm",
+        "B": "Nucleus",
+        "C": "Membrane",
+        "D": "DNA"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Cytoplasm fills much of the cell."
+    },
+    {
+      "question": "Which tissue carries water in plants?",
+      "subtopic": "Cells",
+      "options": {
+        "A": "Phloem",
+        "B": "Xylem",
+        "C": "Skin",
+        "D": "Muscle"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Xylem transports water and minerals."
+    },
+    {
+      "question": "What is a hypothesis?",
+      "subtopic": "Scientific Method",
+      "options": {
+        "A": "A proven fact",
+        "B": "A testable explanation",
+        "C": "A final conclusion",
+        "D": "An instrument"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "A hypothesis is a testable proposed explanation."
+    },
+    {
+      "question": "What is the variable changed by a scientist?",
+      "subtopic": "Scientific Method",
+      "options": {
+        "A": "Dependent",
+        "B": "Controlled",
+        "C": "Independent",
+        "D": "Constant"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "The independent variable is deliberately changed."
+    },
+    {
+      "question": "Why repeat an experiment?",
+      "subtopic": "Scientific Method",
+      "options": {
+        "A": "To hide errors",
+        "B": "To improve reliability",
+        "C": "To change results",
+        "D": "To remove variables"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Repeated trials show whether results are consistent."
+    },
+    {
+      "question": "What is data?",
+      "subtopic": "Scientific Method",
+      "options": {
+        "A": "Only photographs",
+        "B": "Recorded observations or measurements",
+        "C": "A guess",
+        "D": "A theory"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Data are recorded observations or measurements."
+    },
+    {
+      "question": "Which graph best shows a change over time?",
+      "subtopic": "Scientific Method",
+      "options": {
+        "A": "Line graph",
+        "B": "Pie chart",
+        "C": "Pictogram",
+        "D": "Table only"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A line graph clearly shows trends over time."
+    }
+  ]
+}

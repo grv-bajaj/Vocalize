@@ -1,0 +1,462 @@
+{
+  "subject": "Coding",
+  "topic": "Software Testing Foundations",
+  "description": "Testing principles, test levels, design techniques, automation and defect reporting.",
+  "questions": [
+    {
+      "question": "What is a primary purpose of software testing?",
+      "subtopic": "Testing Principles",
+      "options": {
+        "A": "Finding defects and checking behavior against expectations",
+        "B": "Proving that software has no defects",
+        "C": "Replacing all code reviews",
+        "D": "Guaranteeing future requirements never change"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Testing can reveal defects and provide evidence about behavior, but cannot prove their total absence."
+    },
+    {
+      "question": "Why is exhaustive testing usually impractical?",
+      "subtopic": "Testing Principles",
+      "options": {
+        "A": "The possible inputs and paths can be extremely numerous",
+        "B": "Tests cannot use expected results",
+        "C": "Software has only one possible input",
+        "D": "Testing is limited to user interfaces"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Large input spaces and execution paths make checking every possibility impractical."
+    },
+    {
+      "question": "Why is it useful to test early in development?",
+      "subtopic": "Testing Principles",
+      "options": {
+        "A": "Defects can be found before they spread into later work",
+        "B": "Early tests always replace acceptance testing",
+        "C": "Requirements are unnecessary after coding",
+        "D": "It guarantees zero maintenance"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Finding a defect earlier can reduce the cost and effort of fixing it later."
+    },
+    {
+      "question": "What does the defect-clustering principle describe?",
+      "subtopic": "Testing Principles",
+      "options": {
+        "A": "A small number of areas may contain many discovered defects",
+        "B": "Every module contains exactly one defect",
+        "C": "Defects occur only in new code",
+        "D": "All tests should target one file"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Defects are often concentrated in a relatively small number of modules."
+    },
+    {
+      "question": "What is the pesticide paradox in testing?",
+      "subtopic": "Testing Principles",
+      "options": {
+        "A": "Repeated tests may stop finding new defects, so tests need review",
+        "B": "A test suite should run only once",
+        "C": "Every defect is caused by test data",
+        "D": "Automated tests eliminate all risk"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A set of tests can lose effectiveness over time unless it is reviewed and expanded."
+    },
+    {
+      "question": "What does context-dependent testing mean?",
+      "subtopic": "Testing Principles",
+      "options": {
+        "A": "The appropriate testing approach depends on the product and its risks",
+        "B": "All projects must use identical tests",
+        "C": "Only regulated software needs testing",
+        "D": "Testing should happen only after release"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Testing is tailored to the software's purpose, users, and risk profile."
+    },
+    {
+      "question": "In risk-based testing, what is normally tested first?",
+      "subtopic": "Testing Principles",
+      "options": {
+        "A": "Features with greater likelihood or impact of failure",
+        "B": "The shortest source files",
+        "C": "Features alphabetically",
+        "D": "Only features that already passed"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Risk-based testing prioritizes areas with higher probability or consequence of failure."
+    },
+    {
+      "question": "What does a unit test usually check?",
+      "subtopic": "Test Levels & Types",
+      "options": {
+        "A": "A small isolated function or component",
+        "B": "The full production deployment",
+        "C": "An agreement with a customer",
+        "D": "All systems across an organization"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Unit tests focus on small pieces of behavior in isolation."
+    },
+    {
+      "question": "What is the main focus of integration testing?",
+      "subtopic": "Test Levels & Types",
+      "options": {
+        "A": "Interactions between combined components",
+        "B": "A single line of code only",
+        "C": "User acceptance of the whole product",
+        "D": "The visual design of a logo"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Integration testing checks whether components work together correctly."
+    },
+    {
+      "question": "What does system testing evaluate?",
+      "subtopic": "Test Levels & Types",
+      "options": {
+        "A": "The complete integrated system against its requirements",
+        "B": "One isolated method only",
+        "C": "The source control server",
+        "D": "The developer's typing speed"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "System testing evaluates the integrated product as a whole."
+    },
+    {
+      "question": "Who commonly performs or approves user acceptance testing?",
+      "subtopic": "Test Levels & Types",
+      "options": {
+        "A": "Customers or representative end users",
+        "B": "Only the compiler",
+        "C": "Only the database engine",
+        "D": "The operating system"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Acceptance testing checks whether the solution meets user or business needs."
+    },
+    {
+      "question": "What is regression testing intended to detect?",
+      "subtopic": "Test Levels & Types",
+      "options": {
+        "A": "Previously working behavior broken by a change",
+        "B": "Whether a feature has a name",
+        "C": "The age of the source code",
+        "D": "The number of developers"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Regression tests check that changes have not broken existing behavior."
+    },
+    {
+      "question": "What is a smoke test?",
+      "subtopic": "Test Levels & Types",
+      "options": {
+        "A": "A small set of checks that quickly assesses whether a build is usable",
+        "B": "A test that measures only network speed",
+        "C": "A test run only after a release is deleted",
+        "D": "A substitute for all detailed tests"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Smoke testing checks critical basics before spending time on deeper testing."
+    },
+    {
+      "question": "Which test type focuses on how easy a product is for people to learn and use?",
+      "subtopic": "Test Levels & Types",
+      "options": {
+        "A": "Usability testing",
+        "B": "Unit testing",
+        "C": "Mutation testing",
+        "D": "Load testing"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Usability testing evaluates ease of use for representative users."
+    },
+    {
+      "question": "What is boundary-value analysis especially useful for?",
+      "subtopic": "Test Design Techniques",
+      "options": {
+        "A": "Testing values at and near input limits",
+        "B": "Checking only random colors",
+        "C": "Measuring team size",
+        "D": "Generating documentation"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Many input defects occur at boundaries, so limit values and nearby values are tested."
+    },
+    {
+      "question": "What does equivalence partitioning do?",
+      "subtopic": "Test Design Techniques",
+      "options": {
+        "A": "Groups inputs expected to behave similarly and samples from each group",
+        "B": "Tests every possible input",
+        "C": "Combines source files",
+        "D": "Measures execution time only"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Equivalence partitioning divides inputs into classes that should be treated alike."
+    },
+    {
+      "question": "When is a decision table useful?",
+      "subtopic": "Test Design Techniques",
+      "options": {
+        "A": "When outcomes depend on combinations of conditions",
+        "B": "When a program has no conditions",
+        "C": "When measuring screen brightness",
+        "D": "When checking spelling only"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Decision tables organize rules and outcomes across combinations of conditions."
+    },
+    {
+      "question": "What does state-transition testing examine?",
+      "subtopic": "Test Design Techniques",
+      "options": {
+        "A": "Behavior as a system moves between states after events",
+        "B": "Only the order of source files",
+        "C": "The spelling of variable names",
+        "D": "The size of a database backup"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "State-transition tests check valid and invalid state changes caused by events."
+    },
+    {
+      "question": "What is a positive test?",
+      "subtopic": "Test Design Techniques",
+      "options": {
+        "A": "A test using valid input and an expected valid action",
+        "B": "A test that must pass regardless of behavior",
+        "C": "A test that checks only negative numbers",
+        "D": "A test without an expected result"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Positive testing checks expected behavior with valid inputs."
+    },
+    {
+      "question": "What is a negative test?",
+      "subtopic": "Test Design Techniques",
+      "options": {
+        "A": "A test of invalid or unexpected input handling",
+        "B": "A test that cannot have assertions",
+        "C": "A test that runs only at night",
+        "D": "A test of successful input only"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Negative testing checks that invalid or unexpected conditions are handled safely."
+    },
+    {
+      "question": "What characterizes exploratory testing?",
+      "subtopic": "Test Design Techniques",
+      "options": {
+        "A": "Learning, designing tests and executing them iteratively",
+        "B": "Running only pre-recorded scripts",
+        "C": "Testing without observing results",
+        "D": "Checking only code formatting"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Exploratory testing combines investigation, test design, and execution."
+    },
+    {
+      "question": "What does an assertion do in an automated test?",
+      "subtopic": "Test Automation",
+      "options": {
+        "A": "Compares an observed result with an expected condition",
+        "B": "Installs the application",
+        "C": "Creates a production database",
+        "D": "Measures code authorship"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "An assertion fails the test when the observed result does not meet the expectation."
+    },
+    {
+      "question": "What is a flaky test?",
+      "subtopic": "Test Automation",
+      "options": {
+        "A": "A test that passes and fails inconsistently without relevant code changes",
+        "B": "A test with too many comments",
+        "C": "A test that always reports the same failure",
+        "D": "A test that has no inputs"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Flaky tests produce inconsistent results, often due to timing or shared state."
+    },
+    {
+      "question": "Why might a test use a mock?",
+      "subtopic": "Test Automation",
+      "options": {
+        "A": "To simulate a dependency and control its responses",
+        "B": "To replace every assertion",
+        "C": "To make production code slower",
+        "D": "To remove the need for test cases"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A mock stands in for a dependency so a test can control and verify interactions."
+    },
+    {
+      "question": "What is a test fixture?",
+      "subtopic": "Test Automation",
+      "options": {
+        "A": "The setup and data needed for a test",
+        "B": "A production bug report",
+        "C": "A browser rendering engine",
+        "D": "A code coverage percentage"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A fixture establishes the state or data required to run a test."
+    },
+    {
+      "question": "What is a common role of tests in continuous integration?",
+      "subtopic": "Test Automation",
+      "options": {
+        "A": "Run checks automatically when changes are submitted",
+        "B": "Prevent developers from reviewing changes",
+        "C": "Replace version control",
+        "D": "Deploy every change without checks"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Continuous integration commonly runs automated checks on new changes."
+    },
+    {
+      "question": "Why are small unit tests often faster than end-to-end UI tests?",
+      "subtopic": "Test Automation",
+      "options": {
+        "A": "They exercise less infrastructure and fewer system boundaries",
+        "B": "They always use more servers",
+        "C": "They test every user workflow",
+        "D": "They do not need code"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Unit tests typically run with fewer external dependencies than full UI flows."
+    },
+    {
+      "question": "Which task is often better suited to exploratory testing than immediate automation?",
+      "subtopic": "Test Automation",
+      "options": {
+        "A": "Investigating a new interface whose risks are not yet understood",
+        "B": "Checking a stable calculation on every commit",
+        "C": "Verifying a fixed parser rule repeatedly",
+        "D": "Running a known regression check"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Exploration helps discover unknown risks before the expected behavior is fully understood."
+    },
+    {
+      "question": "What does defect severity describe?",
+      "subtopic": "Defects & Quality",
+      "options": {
+        "A": "The impact of a defect on the system or user",
+        "B": "How soon the team plans to fix it",
+        "C": "How many people wrote the feature",
+        "D": "The age of the test case"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Severity describes the seriousness or impact of a defect."
+    },
+    {
+      "question": "What does defect priority describe?",
+      "subtopic": "Defects & Quality",
+      "options": {
+        "A": "How urgently the defect should be addressed",
+        "B": "How many lines of code it affects",
+        "C": "Whether it was found by a human",
+        "D": "The number of test environments"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Priority is about the order or urgency for fixing a defect."
+    },
+    {
+      "question": "Which information most helps another person reproduce a bug?",
+      "subtopic": "Defects & Quality",
+      "options": {
+        "A": "Clear steps, environment details and input data",
+        "B": "Only the reporter's job title",
+        "C": "A guess about the cause",
+        "D": "A screenshot with no context"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Reproduction steps and relevant environment or input details make a defect repeatable."
+    },
+    {
+      "question": "Why should a defect report include expected and actual results?",
+      "subtopic": "Defects & Quality",
+      "options": {
+        "A": "It makes the observed mismatch clear",
+        "B": "It guarantees the fix is correct",
+        "C": "It removes the need to reproduce the issue",
+        "D": "It identifies the code author automatically"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Comparing expected with actual behavior communicates the problem precisely."
+    },
+    {
+      "question": "After a defect is fixed, what does confirmation testing check?",
+      "subtopic": "Defects & Quality",
+      "options": {
+        "A": "That the specific reported defect is corrected",
+        "B": "That every possible defect is gone",
+        "C": "That the application has no requirements",
+        "D": "That unrelated features were removed"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Confirmation testing reruns checks for the defect that was fixed."
+    },
+    {
+      "question": "What does statement coverage measure?",
+      "subtopic": "Defects & Quality",
+      "options": {
+        "A": "Which executable statements ran during tests",
+        "B": "Whether every requirement is correct",
+        "C": "How many users like the product",
+        "D": "How quickly a team writes code"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Statement coverage reports which executable statements were exercised, not overall quality."
+    },
+    {
+      "question": "What does an exit criterion specify in a test plan?",
+      "subtopic": "Defects & Quality",
+      "options": {
+        "A": "Conditions for considering a testing activity complete",
+        "B": "The order in which source files are compiled",
+        "C": "The number of developers on a team",
+        "D": "The expected price of the software"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Exit criteria define measurable conditions for completing a testing activity."
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "subject": "Economics",
+  "topic": "Microeconomics Basics",
+  "description": "Demand and supply, elasticity, costs, market structures and core economic concepts.",
+  "questions": [
+    {
+      "question": "According to the law of demand, what happens to the quantity demanded of a good when its price rises, other things being equal?",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "It rises",
+        "B": "It stays the same",
+        "C": "It doubles",
+        "D": "It falls"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "The law of demand states an inverse relationship between price and quantity demanded, ceteris paribus."
+    },
+    {
+      "question": "Which of the following would shift the demand curve for a normal good to the right?",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "A fall in the price of the good itself",
+        "B": "An increase in consumers' income",
+        "C": "An increase in the cost of raw materials",
+        "D": "A fall in consumers' income"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "For a normal good, higher income raises demand at every price. A change in the good's own price causes a movement along the curve, not a shift."
+    },
+    {
+      "question": "A movement along the demand curve is caused by a change in which factor?",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "Consumers' income",
+        "B": "The price of the good itself",
+        "C": "Consumers' tastes",
+        "D": "The price of a substitute"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Only a change in the good's own price moves you along the curve; the other factors shift the whole curve."
+    },
+    {
+      "question": "An improvement in production technology will most likely have what effect on the supply curve?",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "It shifts to the right",
+        "B": "It shifts to the left",
+        "C": "It becomes vertical",
+        "D": "It causes a movement up along the curve"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Better technology lowers costs, so firms supply more at every price and the supply curve shifts right."
+    },
+    {
+      "question": "What is true at the market equilibrium price?",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "Quantity demanded is higher than quantity supplied",
+        "B": "Quantity supplied is higher than quantity demanded",
+        "C": "Quantity demanded equals quantity supplied",
+        "D": "The price is the lowest possible price"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Equilibrium is the price at which the market clears: buyers want to buy exactly what sellers want to sell."
+    },
+    {
+      "question": "If the price of a good is set above the equilibrium price, the market will have:",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "A shortage",
+        "B": "Perfect balance",
+        "C": "A rise in demand",
+        "D": "A surplus (excess supply)"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "Above equilibrium, quantity supplied exceeds quantity demanded, creating a surplus."
+    },
+    {
+      "question": "A binding price ceiling set below the equilibrium price will typically cause:",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "A shortage",
+        "B": "A surplus",
+        "C": "A rightward shift of supply",
+        "D": "No change in the market"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A price held below equilibrium raises quantity demanded and lowers quantity supplied, so demand exceeds supply."
+    },
+    {
+      "question": "If the price of tea rises, what will most likely happen to the demand for coffee, a substitute?",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "It will decrease",
+        "B": "It will stay unchanged",
+        "C": "It will become zero",
+        "D": "It will increase"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "When a substitute becomes more expensive, consumers switch to the alternative, raising its demand."
+    },
+    {
+      "question": "If the price of printers rises, what will most likely happen to the demand for printer ink, a complement?",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "It will rise",
+        "B": "It will fall",
+        "C": "It will stay unchanged",
+        "D": "It will become perfectly elastic"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Complements are used together, so a higher printer price reduces printer purchases and therefore ink demand."
+    },
+    {
+      "question": "What does price elasticity of demand measure?",
+      "subtopic": "Elasticity",
+      "options": {
+        "A": "How much quantity demanded responds to a change in price",
+        "B": "How much price responds to a change in income",
+        "C": "How much supply responds to technology",
+        "D": "The total revenue of a firm"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Price elasticity of demand is the percentage change in quantity demanded divided by the percentage change in price."
+    },
+    {
+      "question": "If price elasticity of demand is greater than 1, demand is described as:",
+      "subtopic": "Elasticity",
+      "options": {
+        "A": "Inelastic",
+        "B": "Unit elastic",
+        "C": "Elastic",
+        "D": "Perfectly inelastic"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "A value above 1 means quantity demanded changes proportionally more than price."
+    },
+    {
+      "question": "Which of these goods is likely to have the most inelastic demand?",
+      "subtopic": "Elasticity",
+      "options": {
+        "A": "Table salt",
+        "B": "Luxury holiday packages",
+        "C": "A specific brand of soft drink",
+        "D": "Restaurant meals"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Necessities with few substitutes and a small share of income, such as salt, have inelastic demand."
+    },
+    {
+      "question": "A firm raises its price and its total revenue falls. What does this suggest about demand for its product?",
+      "subtopic": "Elasticity",
+      "options": {
+        "A": "Demand is inelastic",
+        "B": "Demand is elastic",
+        "C": "Demand is unit elastic",
+        "D": "Supply is elastic"
+      },
+      "correct": "B",
+      "difficulty": "hard",
+      "explanation": "With elastic demand, the fall in quantity sold outweighs the higher price, so total revenue decreases."
+    },
+    {
+      "question": "Income elasticity of demand is negative for which type of good?",
+      "subtopic": "Elasticity",
+      "options": {
+        "A": "Normal goods",
+        "B": "Luxury goods",
+        "C": "Inferior goods",
+        "D": "Complementary goods"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "For inferior goods, demand falls as income rises, giving a negative income elasticity."
+    },
+    {
+      "question": "Which of these is an example of a fixed cost in the short run?",
+      "subtopic": "Costs & Production",
+      "options": {
+        "A": "Monthly rent of a factory",
+        "B": "Raw materials",
+        "C": "Wages paid per unit produced",
+        "D": "Electricity used by machines"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Fixed costs such as rent do not change with the level of output in the short run."
+    },
+    {
+      "question": "What is marginal cost?",
+      "subtopic": "Costs & Production",
+      "options": {
+        "A": "The total cost divided by output",
+        "B": "The cost of fixed inputs only",
+        "C": "The extra cost of producing one more unit",
+        "D": "The price paid by the consumer"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Marginal cost is the change in total cost from producing one additional unit."
+    },
+    {
+      "question": "The law of diminishing marginal returns states that:",
+      "subtopic": "Costs & Production",
+      "options": {
+        "A": "Output always doubles when inputs double",
+        "B": "Costs fall forever as output rises",
+        "C": "Fixed costs rise with output",
+        "D": "Adding more of a variable input to fixed inputs eventually gives smaller extra output"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "With some inputs fixed, each extra unit of the variable input eventually adds less to output than the one before."
+    },
+    {
+      "question": "Total cost is equal to:",
+      "subtopic": "Costs & Production",
+      "options": {
+        "A": "Fixed cost + variable cost",
+        "B": "Fixed cost - variable cost",
+        "C": "Variable cost x price",
+        "D": "Marginal cost + revenue"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Total cost is the sum of fixed costs and variable costs."
+    },
+    {
+      "question": "Average cost falling in the long run as a firm expands output is called:",
+      "subtopic": "Costs & Production",
+      "options": {
+        "A": "Diseconomies of scale",
+        "B": "Diminishing returns",
+        "C": "Opportunity cost",
+        "D": "Economies of scale"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "Economies of scale occur when a larger scale of production lowers the average cost per unit."
+    },
+    {
+      "question": "A market with many sellers, identical products and free entry and exit is called:",
+      "subtopic": "Market Structures",
+      "options": {
+        "A": "Monopoly",
+        "B": "Oligopoly",
+        "C": "Monopolistic competition",
+        "D": "Perfect competition"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "These are the defining features of perfect competition."
+    },
+    {
+      "question": "A market with a single seller and high barriers to entry is called:",
+      "subtopic": "Market Structures",
+      "options": {
+        "A": "Perfect competition",
+        "B": "Monopoly",
+        "C": "Monopolistic competition",
+        "D": "Duopoly of buyers"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "A monopoly has one seller who faces no close competition because of barriers to entry."
+    },
+    {
+      "question": "A market dominated by a few large firms whose decisions affect each other is called:",
+      "subtopic": "Market Structures",
+      "options": {
+        "A": "Monopoly",
+        "B": "Perfect competition",
+        "C": "Oligopoly",
+        "D": "Monopsony"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "Interdependence between a few large firms is the key feature of an oligopoly."
+    },
+    {
+      "question": "Many sellers offering differentiated products, such as restaurants or clothing brands, describes:",
+      "subtopic": "Market Structures",
+      "options": {
+        "A": "Perfect competition",
+        "B": "Monopoly",
+        "C": "Monopolistic competition",
+        "D": "Oligopoly"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "Monopolistic competition combines many sellers with product differentiation and relatively easy entry."
+    },
+    {
+      "question": "In perfect competition, an individual firm is a:",
+      "subtopic": "Market Structures",
+      "options": {
+        "A": "Price taker",
+        "B": "Price maker",
+        "C": "Monopolist",
+        "D": "Price fixer"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Because each firm is tiny and products are identical, it must accept the market price."
+    },
+    {
+      "question": "Which of the following is a barrier to entry?",
+      "subtopic": "Market Structures",
+      "options": {
+        "A": "Identical products",
+        "B": "Exclusive patents held by a firm",
+        "C": "Low start-up costs",
+        "D": "Many buyers"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Patents legally block rivals from copying a product, which restricts entry into the market."
+    },
+    {
+      "question": "What does scarcity mean in economics?",
+      "subtopic": "Core Concepts",
+      "options": {
+        "A": "Resources are unlimited",
+        "B": "Wants are unlimited but resources are limited",
+        "C": "There is no demand for a good",
+        "D": "Prices are always high"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Scarcity is the basic economic problem: limited resources cannot satisfy unlimited wants."
+    },
+    {
+      "question": "What is opportunity cost?",
+      "subtopic": "Core Concepts",
+      "options": {
+        "A": "The value of the next best alternative given up",
+        "B": "The money price of a good",
+        "C": "The total cost of production",
+        "D": "The cost of borrowing money"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Every choice means giving up something else; the best alternative forgone is the opportunity cost."
+    },
+    {
+      "question": "Which of the following is a factor of production?",
+      "subtopic": "Core Concepts",
+      "options": {
+        "A": "Money in a bank account",
+        "B": "Labour",
+        "C": "A government budget",
+        "D": "Consumer demand"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The factors of production are land, labour, capital (physical) and enterprise."
+    },
+    {
+      "question": "Which of these is a positive (factual) economic statement?",
+      "subtopic": "Core Concepts",
+      "options": {
+        "A": "The government should reduce unemployment",
+        "B": "Taxes ought to be lower",
+        "C": "It is unfair that some people earn more",
+        "D": "The unemployment rate rose from 5% to 6% last year"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "Positive statements can be tested against evidence; normative statements express opinions or value judgements."
+    },
+    {
+      "question": "A good that is non-excludable and non-rival in consumption is called a:",
+      "subtopic": "Core Concepts",
+      "options": {
+        "A": "Private good",
+        "B": "Inferior good",
+        "C": "Public good",
+        "D": "Club good"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "Public goods like street lighting or national defence can't exclude non-payers and one person's use doesn't reduce another's."
+    },
+    {
+      "question": "If a market price is below its equilibrium level, which outcome is most likely?",
+      "subtopic": "Demand & Supply",
+      "options": {
+        "A": "A shortage, because quantity demanded exceeds quantity supplied",
+        "B": "A surplus, because quantity supplied exceeds quantity demanded",
+        "C": "No trade, because both curves disappear",
+        "D": "An increase in equilibrium price set by law"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Below equilibrium, buyers want more than sellers provide, creating excess demand or a shortage."
+    },
+    {
+      "question": "A perfectly inelastic demand curve means that quantity demanded:",
+      "subtopic": "Elasticity",
+      "options": {
+        "A": "Changes by a larger percentage than price",
+        "B": "Does not change when price changes",
+        "C": "Always equals quantity supplied",
+        "D": "Falls to zero when price rises"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "With perfectly inelastic demand, the quantity demanded remains constant as price changes; the demand curve is vertical."
+    },
+    {
+      "question": "When some inputs are fixed, what does the law of diminishing marginal returns predict as more units of a variable input are added?",
+      "subtopic": "Costs & Production",
+      "options": {
+        "A": "Each added unit eventually contributes less additional output",
+        "B": "Total output immediately falls to zero",
+        "C": "Fixed inputs become variable automatically",
+        "D": "Every added unit contributes exactly the same additional output forever"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "With at least one input fixed, adding more of a variable input eventually reduces the marginal product of that input."
+    },
+    {
+      "question": "In a perfectly competitive market, what tends to happen to positive economic profit in the long run?",
+      "subtopic": "Market Structures",
+      "options": {
+        "A": "It increases because firms cannot enter",
+        "B": "It is competed away as firms enter the market",
+        "C": "It becomes equal to total revenue",
+        "D": "It is guaranteed by the government"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Free entry attracts firms when economic profits exist, increasing supply and pushing price and economic profit down toward zero."
+    },
+    {
+      "question": "On a production possibilities frontier, a point inside the frontier represents:",
+      "subtopic": "Core Concepts",
+      "options": {
+        "A": "An unattainable production combination",
+        "B": "An efficient use of all available resources",
+        "C": "An inefficient use of available resources",
+        "D": "A point that requires no opportunity cost"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "A point inside the frontier is attainable but indicates that some resources are underused or allocated inefficiently."
+    }
+  ]
+}

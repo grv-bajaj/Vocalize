@@ -1,0 +1,462 @@
+{
+  "subject": "History",
+  "topic": "World History Essentials",
+  "description": "Ancient civilizations, revolutions, modern India, world wars and historical evidence.",
+  "questions": [
+    {
+      "question": "Which civilization built the pyramids at Giza?",
+      "subtopic": "Ancient Civilizations",
+      "options": {
+        "A": "Roman",
+        "B": "Egyptian",
+        "C": "Mayan",
+        "D": "Chinese"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Ancient Egyptians built the Giza pyramids."
+    },
+    {
+      "question": "Which river supported Mesopotamian civilization?",
+      "subtopic": "Ancient Civilizations",
+      "options": {
+        "A": "Nile",
+        "B": "Amazon",
+        "C": "Tigris and Euphrates",
+        "D": "Thames"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "Mesopotamia developed between the Tigris and Euphrates."
+    },
+    {
+      "question": "Which ancient city is associated with Roman civilization?",
+      "subtopic": "Ancient Civilizations",
+      "options": {
+        "A": "Athens",
+        "B": "Sparta",
+        "C": "Rome",
+        "D": "Alexandria"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Rome was the centre of Roman civilization."
+    },
+    {
+      "question": "The Indus Valley Civilization is known for...",
+      "subtopic": "Ancient Civilizations",
+      "options": {
+        "A": "Railways",
+        "B": "Planned cities",
+        "C": "Printing presses",
+        "D": "Steam engines"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "Indus cities had planned streets and drainage."
+    },
+    {
+      "question": "Writing on clay tablets was common in...",
+      "subtopic": "Ancient Civilizations",
+      "options": {
+        "A": "Mesopotamia",
+        "B": "Inca Empire",
+        "C": "Australia",
+        "D": "Iceland"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Mesopotamians used cuneiform writing on clay."
+    },
+    {
+      "question": "A letter written during an event is usually...",
+      "subtopic": "Historical Evidence",
+      "options": {
+        "A": "Primary source",
+        "B": "Secondary source",
+        "C": "Fiction",
+        "D": "Myth"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "A primary source was created at or near the event."
+    },
+    {
+      "question": "A modern historian's analysis of old records is...",
+      "subtopic": "Historical Evidence",
+      "options": {
+        "A": "Primary source",
+        "B": "Secondary source",
+        "C": "Artefact",
+        "D": "Chronicle"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Secondary sources interpret primary evidence."
+    },
+    {
+      "question": "Coins help historians study...",
+      "subtopic": "Historical Evidence",
+      "options": {
+        "A": "Economy and rulers",
+        "B": "Clouds",
+        "C": "Tides",
+        "D": "Plant growth"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Coins provide evidence about rulers, trade and economy."
+    },
+    {
+      "question": "Carbon dating is used to estimate...",
+      "subtopic": "Historical Evidence",
+      "options": {
+        "A": "Age of organic remains",
+        "B": "Map scale",
+        "C": "Population density",
+        "D": "Weather"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Carbon dating estimates the age of once-living material."
+    },
+    {
+      "question": "Which is a written primary source?",
+      "subtopic": "Historical Evidence",
+      "options": {
+        "A": "A modern textbook",
+        "B": "A diary from the period",
+        "C": "A later documentary",
+        "D": "A museum label"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "A contemporary diary is a primary written source."
+    },
+    {
+      "question": "The French Revolution began in...",
+      "subtopic": "Revolutions",
+      "options": {
+        "A": "1789",
+        "B": "1492",
+        "C": "1914",
+        "D": "1947"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The French Revolution began in 1789."
+    },
+    {
+      "question": "Which idea was central to the Enlightenment?",
+      "subtopic": "Revolutions",
+      "options": {
+        "A": "Divine inheritance",
+        "B": "Reason and individual rights",
+        "C": "Absolute monarchy",
+        "D": "Feudal loyalty"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Enlightenment thinkers emphasized reason and rights."
+    },
+    {
+      "question": "The Industrial Revolution began in...",
+      "subtopic": "Revolutions",
+      "options": {
+        "A": "Britain",
+        "B": "Japan",
+        "C": "India",
+        "D": "Brazil"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Industrial mechanization began in Britain."
+    },
+    {
+      "question": "The American Revolution led to independence from...",
+      "subtopic": "Revolutions",
+      "options": {
+        "A": "France",
+        "B": "Britain",
+        "C": "Spain",
+        "D": "Portugal"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The thirteen colonies won independence from Britain."
+    },
+    {
+      "question": "Which invention improved steam power?",
+      "subtopic": "Revolutions",
+      "options": {
+        "A": "Steam engine",
+        "B": "Telescope",
+        "C": "Compass",
+        "D": "Printing press"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Steam engines became central to factories and transport."
+    },
+    {
+      "question": "World War I began in...",
+      "subtopic": "World Wars",
+      "options": {
+        "A": "1914",
+        "B": "1939",
+        "C": "1945",
+        "D": "1911"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "World War I began in 1914."
+    },
+    {
+      "question": "World War II began in...",
+      "subtopic": "World Wars",
+      "options": {
+        "A": "1914",
+        "B": "1939",
+        "C": "1945",
+        "D": "1929"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "World War II began in 1939."
+    },
+    {
+      "question": "Which organization was founded after World War II?",
+      "subtopic": "World Wars",
+      "options": {
+        "A": "League of Nations",
+        "B": "United Nations",
+        "C": "NATO only",
+        "D": "European Union"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The United Nations was founded in 1945."
+    },
+    {
+      "question": "The Treaty of Versailles ended...",
+      "subtopic": "World Wars",
+      "options": {
+        "A": "World War I",
+        "B": "World War II",
+        "C": "The Cold War",
+        "D": "The American Revolution"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The Treaty of Versailles formally ended World War I."
+    },
+    {
+      "question": "Which country led the Axis Powers with Germany and Italy?",
+      "subtopic": "World Wars",
+      "options": {
+        "A": "Japan",
+        "B": "Canada",
+        "C": "India",
+        "D": "Australia"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Japan was a major Axis power."
+    },
+    {
+      "question": "When did India gain independence?",
+      "subtopic": "Modern India",
+      "options": {
+        "A": "1947",
+        "B": "1950",
+        "C": "1930",
+        "D": "1942"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "India became independent on 15 August 1947."
+    },
+    {
+      "question": "Who is associated with non-violent civil disobedience?",
+      "subtopic": "Modern India",
+      "options": {
+        "A": "M. K. Gandhi",
+        "B": "Napoleon",
+        "C": "Nelson Mandela",
+        "D": "Karl Marx"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Gandhi led major non-violent resistance movements."
+    },
+    {
+      "question": "The Dandi March opposed...",
+      "subtopic": "Modern India",
+      "options": {
+        "A": "Salt tax",
+        "B": "Income tax",
+        "C": "Railways",
+        "D": "Land tax"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The 1930 Dandi March challenged the British salt monopoly."
+    },
+    {
+      "question": "Which body adopted India's Constitution?",
+      "subtopic": "Modern India",
+      "options": {
+        "A": "Constituent Assembly",
+        "B": "Parliament",
+        "C": "Rajya Sabha",
+        "D": "Supreme Court"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The Constituent Assembly adopted the Constitution in 1949."
+    },
+    {
+      "question": "India became a republic in...",
+      "subtopic": "Modern India",
+      "options": {
+        "A": "1947",
+        "B": "1950",
+        "C": "1952",
+        "D": "1949"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The Constitution came into force on 26 January 1950."
+    },
+    {
+      "question": "The Quit India Movement began in...",
+      "subtopic": "Independence Movements",
+      "options": {
+        "A": "1942",
+        "B": "1857",
+        "C": "1930",
+        "D": "1947"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "The Quit India Movement was launched in 1942."
+    },
+    {
+      "question": "The revolt of 1857 began in...",
+      "subtopic": "Independence Movements",
+      "options": {
+        "A": "Bombay",
+        "B": "Calcutta",
+        "C": "Meerut",
+        "D": "Madras"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "The uprising began in Meerut."
+    },
+    {
+      "question": "Which act introduced separate communal electorates?",
+      "subtopic": "Independence Movements",
+      "options": {
+        "A": "Morley-Minto Reforms",
+        "B": "Rowlatt Act",
+        "C": "Regulating Act",
+        "D": "Pitts India Act"
+      },
+      "correct": "A",
+      "difficulty": "hard",
+      "explanation": "The Morley-Minto reforms introduced separate electorates."
+    },
+    {
+      "question": "Who founded the Indian National Congress?",
+      "subtopic": "Independence Movements",
+      "options": {
+        "A": "A. O. Hume",
+        "B": "Bal Gangadhar Tilak",
+        "C": "Subhas Bose",
+        "D": "Jawaharlal Nehru"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A. O. Hume helped found the Indian National Congress."
+    },
+    {
+      "question": "The Jallianwala Bagh massacre took place in...",
+      "subtopic": "Independence Movements",
+      "options": {
+        "A": "Amritsar",
+        "B": "Delhi",
+        "C": "Lucknow",
+        "D": "Calcutta"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "It occurred in Amritsar in 1919."
+    },
+    {
+      "question": "Which institution represented the British Crown in India before 1947?",
+      "subtopic": "Empires & Leadership",
+      "options": {
+        "A": "Viceroy",
+        "B": "President",
+        "C": "Prime Minister",
+        "D": "Governor-General only"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "The Viceroy represented the Crown and governed British India."
+    },
+    {
+      "question": "The partition of British India created...",
+      "subtopic": "Empires & Leadership",
+      "options": {
+        "A": "India and Pakistan",
+        "B": "India and China",
+        "C": "Pakistan and Nepal",
+        "D": "India and Bangladesh"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Partition created India and Pakistan in 1947."
+    },
+    {
+      "question": "The Mughal Empire is associated with...",
+      "subtopic": "Empires & Leadership",
+      "options": {
+        "A": "Babur",
+        "B": "Ashoka",
+        "C": "Akbar",
+        "D": "Both Babur and Akbar"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "Babur founded the dynasty and Akbar was one of its major rulers."
+    },
+    {
+      "question": "Ashoka is linked with the spread of...",
+      "subtopic": "Empires & Leadership",
+      "options": {
+        "A": "Buddhism",
+        "B": "Zoroastrianism",
+        "C": "Sikhism",
+        "D": "Jainism"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Ashoka promoted Buddhist ideals after the Kalinga War."
+    },
+    {
+      "question": "The Mauryan Empire was founded by...",
+      "subtopic": "Empires & Leadership",
+      "options": {
+        "A": "Chandragupta Maurya",
+        "B": "Harsha",
+        "C": "Shivaji",
+        "D": "Akbar"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "Chandragupta Maurya founded the Mauryan Empire."
+    }
+  ]
+}

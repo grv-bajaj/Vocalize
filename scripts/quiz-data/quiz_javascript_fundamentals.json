@@ -1,0 +1,527 @@
+{
+  "subject": "Coding",
+  "topic": "JavaScript Fundamentals",
+  "description": "Variables, types, arrays, functions, closures, async basics and common JavaScript quirks.",
+  "questions": [
+    {
+      "question": "Which keyword declares a block-scoped variable that can be reassigned?",
+      "subtopic": "Variables & Scope",
+      "options": {
+        "A": "var",
+        "B": "let",
+        "C": "const",
+        "D": "static"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "let is block-scoped and can be reassigned; const is block-scoped but cannot be reassigned; var is function-scoped; static is not a variable keyword."
+    },
+    {
+      "question": "What does typeof null return?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "\"null\"",
+        "B": "\"object\"",
+        "C": "\"undefined\"",
+        "D": "\"number\""
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "This is a long-standing quirk of JavaScript: typeof null returns \"object\"."
+    },
+    {
+      "question": "Which of the following is NOT a primitive type in JavaScript?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "String",
+        "B": "Boolean",
+        "C": "Object",
+        "D": "Symbol"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Primitives are string, number, bigint, boolean, undefined, null and symbol. Objects are reference types."
+    },
+    {
+      "question": "What is the result of \"5\" + 3?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "8",
+        "B": "\"53\"",
+        "C": "NaN",
+        "D": "TypeError"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "With + and a string operand, JavaScript converts the number to a string and concatenates, giving \"53\"."
+    },
+    {
+      "question": "What is the result of \"5\" - 3?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "\"53\"",
+        "B": "2",
+        "C": "NaN",
+        "D": "\"2\""
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "The - operator converts both operands to numbers, so \"5\" - 3 is the number 2."
+    },
+    {
+      "question": "Which operator checks equality of both value and type without coercion?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "===",
+        "B": "==",
+        "C": "=",
+        "D": "!="
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "=== is strict equality: no type coercion is performed."
+    },
+    {
+      "question": "What does console.log(0.1 + 0.2 === 0.3) print?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "false",
+        "B": "true",
+        "C": "undefined",
+        "D": "TypeError"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Floating-point arithmetic makes 0.1 + 0.2 equal 0.30000000000000004, so the comparison is false."
+    },
+    {
+      "question": "Which array method adds one or more elements to the end of an array?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "pop",
+        "B": "push",
+        "C": "shift",
+        "D": "unshift"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "push appends to the end; unshift adds to the start; pop and shift remove elements."
+    },
+    {
+      "question": "Which array method returns a new array containing only the elements that pass a test?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "map",
+        "B": "reduce",
+        "C": "forEach",
+        "D": "filter"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "filter keeps elements for which the callback returns a truthy value. map transforms every element; forEach returns nothing."
+    },
+    {
+      "question": "What does [1, 2, 3].map(x => x * 2) return?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "[1, 2, 3]",
+        "B": "12",
+        "C": "[2, 4, 6]",
+        "D": "undefined"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "map applies the callback to every element and returns a new array of the results."
+    },
+    {
+      "question": "What does [1, 2, 3, 4].reduce((acc, x) => acc + x, 0) return?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "4",
+        "B": "10",
+        "C": "24",
+        "D": "[1, 2, 3, 4]"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "reduce accumulates the values starting from 0: 0+1+2+3+4 = 10."
+    },
+    {
+      "question": "Variables declared with var are scoped to which level?",
+      "subtopic": "Variables & Scope",
+      "options": {
+        "A": "The enclosing block",
+        "B": "The enclosing function",
+        "C": "The enclosing statement",
+        "D": "Always the whole file only"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "var is function-scoped (or global when declared outside a function), unlike let and const which are block-scoped."
+    },
+    {
+      "question": "What does this code print? console.log(a); var a = 5;",
+      "subtopic": "Variables & Scope",
+      "options": {
+        "A": "5",
+        "B": "ReferenceError",
+        "C": "undefined",
+        "D": "null"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "var declarations are hoisted and initialised with undefined, so a exists but has no value yet at the first log."
+    },
+    {
+      "question": "What does this code do? console.log(b); let b = 5;",
+      "subtopic": "Variables & Scope",
+      "options": {
+        "A": "Prints undefined",
+        "B": "Prints 5",
+        "C": "Throws a ReferenceError",
+        "D": "Prints null"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "let variables are hoisted but stay in the temporal dead zone until their declaration runs, so accessing them early throws a ReferenceError."
+    },
+    {
+      "question": "What is true about this in an arrow function?",
+      "subtopic": "Functions & Closures",
+      "options": {
+        "A": "It is bound to the object that calls it",
+        "B": "It always refers to window",
+        "C": "It is always undefined",
+        "D": "It is inherited from the enclosing scope"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "Arrow functions have no this of their own; they use the this of the surrounding lexical scope."
+    },
+    {
+      "question": "What does Array.isArray([]) return?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "false",
+        "B": "\"array\"",
+        "C": "true",
+        "D": "undefined"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Array.isArray is the reliable way to check for arrays, since typeof [] is \"object\"."
+    },
+    {
+      "question": "Which method converts a JSON string into a JavaScript object?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "JSON.parse()",
+        "B": "JSON.stringify()",
+        "C": "JSON.object()",
+        "D": "parseJSON()"
+      },
+      "correct": "A",
+      "difficulty": "easy",
+      "explanation": "JSON.parse turns a JSON string into a value; JSON.stringify does the reverse."
+    },
+    {
+      "question": "What happens when this code runs? const obj = { a: 1 }; obj.a = 2;",
+      "subtopic": "Variables & Scope",
+      "options": {
+        "A": "obj.a becomes 2 without any error",
+        "B": "A TypeError is thrown",
+        "C": "A SyntaxError is thrown",
+        "D": "The assignment is silently ignored"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "const prevents reassigning the binding, not mutating the object it points to."
+    },
+    {
+      "question": "What is a closure in JavaScript?",
+      "subtopic": "Functions & Closures",
+      "options": {
+        "A": "A function that remembers variables from its outer scope even after the outer function has returned",
+        "B": "A function with no name",
+        "C": "A function that runs immediately after it is defined",
+        "D": "A function that can only be called once"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "A closure is a function together with the lexical environment it was created in, so it keeps access to outer variables."
+    },
+    {
+      "question": "What is the value of b? const a = [1, 2]; const b = [...a, 3];",
+      "subtopic": "Modern Syntax",
+      "options": {
+        "A": "[[1, 2], 3]",
+        "B": "[3, 1, 2]",
+        "C": "A SyntaxError occurs",
+        "D": "[1, 2, 3]"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "The spread operator expands the elements of a into the new array."
+    },
+    {
+      "question": "Given const { x, y } = { x: 1, y: 2 }; what is the value of y?",
+      "subtopic": "Modern Syntax",
+      "options": {
+        "A": "1",
+        "B": "undefined",
+        "C": "2",
+        "D": "{ y: 2 }"
+      },
+      "correct": "C",
+      "difficulty": "easy",
+      "explanation": "Object destructuring pulls out properties by name, so y is 2."
+    },
+    {
+      "question": "Which characters are used to create a template literal?",
+      "subtopic": "Modern Syntax",
+      "options": {
+        "A": "Single quotes (')",
+        "B": "Backticks (`)",
+        "C": "Double quotes (\")",
+        "D": "Parentheses ( )"
+      },
+      "correct": "B",
+      "difficulty": "easy",
+      "explanation": "Template literals use backticks and allow ${expression} interpolation and multi-line strings."
+    },
+    {
+      "question": "What are the three states of a Promise?",
+      "subtopic": "Async JavaScript",
+      "options": {
+        "A": "Waiting, done, failed",
+        "B": "Open, closed, error",
+        "C": "Start, running, stop",
+        "D": "Pending, fulfilled, rejected"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "A Promise starts pending and ends either fulfilled (success) or rejected (failure)."
+    },
+    {
+      "question": "What does an async function always return?",
+      "subtopic": "Async JavaScript",
+      "options": {
+        "A": "A Promise",
+        "B": "Its return value directly",
+        "C": "undefined",
+        "D": "A callback function"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "An async function wraps its return value in a Promise automatically."
+    },
+    {
+      "question": "What happens if await is used inside a normal (non-async) function in a regular script?",
+      "subtopic": "Async JavaScript",
+      "options": {
+        "A": "A SyntaxError",
+        "B": "It waits synchronously",
+        "C": "It returns undefined",
+        "D": "Only a console warning is shown"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "await is only valid inside async functions (or at the top level of modules)."
+    },
+    {
+      "question": "What is the output order? console.log(1); setTimeout(() => console.log(2), 0); Promise.resolve().then(() => console.log(3)); console.log(4);",
+      "subtopic": "Async JavaScript",
+      "options": {
+        "A": "1, 2, 3, 4",
+        "B": "1, 4, 2, 3",
+        "C": "1, 3, 4, 2",
+        "D": "1, 4, 3, 2"
+      },
+      "correct": "D",
+      "difficulty": "hard",
+      "explanation": "Synchronous code runs first (1, 4). Then the microtask queue (promise callback, 3) runs before the macrotask queue (setTimeout, 2)."
+    },
+    {
+      "question": "What does null == undefined evaluate to?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "false",
+        "B": "TypeError",
+        "C": "NaN",
+        "D": "true"
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "With loose equality, null and undefined are equal to each other (and to nothing else). null === undefined is false."
+    },
+    {
+      "question": "What does NaN === NaN evaluate to?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "true",
+        "B": "false",
+        "C": "NaN",
+        "D": "undefined"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "NaN is the only value not equal to itself. Use Number.isNaN() to test for it."
+    },
+    {
+      "question": "Which array method removes the last element and returns it?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "shift",
+        "B": "slice",
+        "C": "concat",
+        "D": "pop"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "pop removes from the end; shift removes from the start; slice does not modify the array."
+    },
+    {
+      "question": "Which expression checks whether the property \"name\" exists in the object user, including inherited properties?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "user.has(\"name\")",
+        "B": "user.includes(\"name\")",
+        "C": "\"name\" in user",
+        "D": "user.exists(\"name\")"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "The in operator tests for a property key anywhere on the prototype chain."
+    },
+    {
+      "question": "What does Object.keys({ a: 1, b: 2 }) return?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "[1, 2]",
+        "B": "[[\"a\", 1], [\"b\", 2]]",
+        "C": "2",
+        "D": "[\"a\", \"b\"]"
+      },
+      "correct": "D",
+      "difficulty": "easy",
+      "explanation": "Object.keys returns an array of the object's own enumerable property names."
+    },
+    {
+      "question": "What does parseInt(\"42px\") return?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "NaN",
+        "B": "42",
+        "C": "\"42\"",
+        "D": "TypeError"
+      },
+      "correct": "B",
+      "difficulty": "medium",
+      "explanation": "parseInt reads leading digits and stops at the first non-digit character."
+    },
+    {
+      "question": "In for (const k in [\"a\", \"b\"]), what are the values of k?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "\"a\" and \"b\"",
+        "B": "0 and 1 (numbers)",
+        "C": "\"0\" and \"1\" (strings)",
+        "D": "The loop does not run"
+      },
+      "correct": "C",
+      "difficulty": "hard",
+      "explanation": "for...in iterates over enumerable property keys, which are always strings. Use for...of to iterate over values."
+    },
+    {
+      "question": "What does o.f() return? const o = { n: \"x\", f() { return this.n; } };",
+      "subtopic": "Functions & Closures",
+      "options": {
+        "A": "undefined",
+        "B": "ReferenceError",
+        "C": "The global object",
+        "D": "\"x\""
+      },
+      "correct": "D",
+      "difficulty": "medium",
+      "explanation": "When a method is called on an object, this refers to that object."
+    },
+    {
+      "question": "What does [10, 20, 30, 40].slice(1, 3) return?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "[20, 30]",
+        "B": "[10, 20, 30]",
+        "C": "[20, 30, 40]",
+        "D": "[10, 20]"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "slice(start, end) returns elements from start up to but not including end, without changing the original array."
+    },
+    {
+      "question": "What does 0 ?? \"default\" evaluate to?",
+      "subtopic": "Modern Syntax",
+      "options": {
+        "A": "0",
+        "B": "\"default\"",
+        "C": "null",
+        "D": "undefined"
+      },
+      "correct": "A",
+      "difficulty": "hard",
+      "explanation": "The nullish coalescing operator ?? only falls back for null or undefined, not for other falsy values like 0 or \"\"."
+    },
+    {
+      "question": "What does [10, 9, 1].sort() return?",
+      "subtopic": "Arrays & Objects",
+      "options": {
+        "A": "[1, 9, 10]",
+        "B": "[10, 9, 1]",
+        "C": "[9, 10, 1]",
+        "D": "[1, 10, 9]"
+      },
+      "correct": "D",
+      "difficulty": "hard",
+      "explanation": "Without a compare function, sort converts elements to strings and sorts lexicographically, so \"1\" < \"10\" < \"9\"."
+    },
+    {
+      "question": "What does {} === {} evaluate to?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "true",
+        "B": "TypeError",
+        "C": "false",
+        "D": "undefined"
+      },
+      "correct": "C",
+      "difficulty": "medium",
+      "explanation": "Objects are compared by reference, and two separately created objects are different references."
+    },
+    {
+      "question": "What does Number(\"\") return?",
+      "subtopic": "Types & Coercion",
+      "options": {
+        "A": "NaN",
+        "B": "undefined",
+        "C": "0",
+        "D": "A TypeError"
+      },
+      "correct": "C",
+      "difficulty": "hard",
+      "explanation": "An empty (or whitespace-only) string converts to 0 with Number()."
+    },
+    {
+      "question": "What is the purpose of \"use strict\"?",
+      "subtopic": "Variables & Scope",
+      "options": {
+        "A": "It enables strict mode, which catches common mistakes by throwing errors",
+        "B": "It makes code run faster in all browsers",
+        "C": "It enables TypeScript features",
+        "D": "It automatically declares all variables"
+      },
+      "correct": "A",
+      "difficulty": "medium",
+      "explanation": "Strict mode turns silent mistakes (like assigning to undeclared variables) into errors."
+    }
+  ]
+}
