@@ -129,6 +129,33 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). 🎉
 
+### 🐳 Run with Docker
+
+Build the production image, supplying the public values used by Next.js during
+the build:
+
+```bash
+docker build -t vocalize \
+  --build-arg NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=YOUR_CLERK_KEY \
+  --build-arg NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in \
+  --build-arg NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL=/ \
+  --build-arg NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL=/ \
+  --build-arg NEXT_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_URL \
+  --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_KEY \
+  --build-arg NEXT_PUBLIC_VAPI_WEB_TOKEN=YOUR_VAPI_TOKEN \
+  .
+```
+
+Run it locally with server-side environment variables from `.env.local`:
+
+```bash
+docker run --rm --env-file .env.local -p 3000:3000 vocalize
+```
+
+Open [http://localhost:3000](http://localhost:3000). `.env.local` is excluded
+from the Docker build context and is only passed to the running container.
+Never pass private keys as build arguments; provide them at runtime.
+
 ## 🗄️ Database setup
 
 The Supabase migrations are in `supabase/migrations/`. Apply them in filename
