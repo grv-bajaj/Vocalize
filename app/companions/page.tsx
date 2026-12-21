@@ -4,14 +4,19 @@ import {getSubjectColor} from "@/lib/utils";
 import SearchInput from "@/components/SearchInput";
 import SubjectFilter from "@/components/SubjectFilter";
 import Link from "next/link";
+import Image from "next/image";
 import { Library, Plus } from "lucide-react";
+import { auth } from "@clerk/nextjs/server";
 
 const CompanionsLibrary = async ({ searchParams }: SearchParams) => {
     const filters = await searchParams;
     const subject = filters.subject ? filters.subject : '';
     const topic = filters.topic ? filters.topic : '';
+    const { userId } = await auth();
 
-    const companions = await getAllCompanions({ subject, topic });
+    const companions = userId
+        ? await getAllCompanions({ author: userId, subject, topic })
+        : [];
 
     return (
         <main>
@@ -33,13 +38,37 @@ const CompanionsLibrary = async ({ searchParams }: SearchParams) => {
                 </div>
             </section>
             <section className="companions-grid">
-                {companions.map((companion) => (
-                    <CompanionCard
-                        key={`${companion.id}-${companion.bookmarked}`}
-                        {...companion}
-                        color={getSubjectColor(companion.subject)}
-                    />
-                ))}
+                {companions.length > 0 ? (
+                    companions.map((companion) => (
+                        <CompanionCard
+                            key={`${companion.id}-${companion.bookmarked}`}
+                            {...companion}
+                            color={getSubjectColor(companion.subject)}
+                        />
+                    ))
+                ) : (
+                    <section className="companion-list flex w-full flex-col items-center justify-center gap-4 py-10 text-center">
+                        <Image
+                            src="/images/cta.svg"
+                            alt="Build a personalized learning companion"
+                            width={220}
+                            height={140}
+                        />
+                        <h2 className="text-2xl font-bold">
+                            {userId && (subject || topic)
+                                ? "No companions match these filters"
+                                : "Your companion library starts here"}
+                        </h2>
+                        <p className="max-w-md text-muted-foreground">
+                            {userId && (subject || topic)
+                                ? "Try changing your search or filters, or build a new companion for your learning goals."
+                                : "Build a personalized learning companion and start exploring topics through voice conversations."}
+                        </p>
+                        <Link href="/companions/new" className="btn-primary">
+                            Build a Companion
+                        </Link>
+                    </section>
+                )}
             </section>
         </main>
     )

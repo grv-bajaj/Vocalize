@@ -39,6 +39,7 @@ interface CreateCompanion {
 interface GetAllCompanions {
   limit?: number;
   page?: number;
+  author?: string;
   subject?: string | string[];
   topic?: string | string[];
 }

@@ -23,11 +23,15 @@ export const createCompanion = async (formData: CreateCompanion) => {
     return data;
 }
 
-export const getAllCompanions = async ({ limit = 10, page = 1, subject, topic }: GetAllCompanions) => {
+export const getAllCompanions = async ({ limit = 10, page = 1, author, subject, topic }: GetAllCompanions) => {
     const { userId } = await auth();
     const supabase = createSupabaseClient();
 
     let query = supabase.from('companions').select();
+
+    if (author) {
+        query = query.eq('author', author);
+    }
 
     if(subject && topic) {
         query = query.ilike('subject', `%${subject}%`)
