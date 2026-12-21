@@ -7,7 +7,7 @@ import Image from "next/image";
 import {Lottie, LottieHandle} from "lottie-react";
 import soundwaves from '@/constants/soundwaves.json'
 import {addToSessionHistory, canStartSession} from "@/lib/actions/companion.actions";
-import { Mic, MicOff, Radio, Square } from "lucide-react";
+import { CircleAlert, Mic, MicOff, Radio, Square } from "lucide-react";
 
 enum CallStatus {
     INACTIVE = 'INACTIVE',
@@ -24,6 +24,7 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
     const [messages, setMessages] = useState<SavedMessage[]>([]);
     const [sessionError, setSessionError] = useState<string | null>(null);
     const [sessionStartedAt, setSessionStartedAt] = useState<number | null>(null);
+    const [endConfirmationOpen, setEndConfirmationOpen] = useState(false);
 
     const lottieRef = useRef<LottieHandle>(null);
     const autoEndTriggeredRef = useRef(false);
@@ -206,7 +207,7 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
                             {isMuted ? 'Turn on microphone' : 'Turn off microphone'}
                         </p>
                     </button>
-                    <button className={cn('btn-session flex items-center justify-center gap-2', callStatus ===CallStatus.ACTIVE && 'bg-red-700 hover:bg-red-800', callStatus === CallStatus.CONNECTING && 'animate-pulse')} onClick={callStatus === CallStatus.ACTIVE ? handleDisconnect : handleCall}>
+                    <button className={cn('btn-session flex items-center justify-center gap-2', callStatus ===CallStatus.ACTIVE && 'bg-red-700 hover:bg-red-800', callStatus === CallStatus.CONNECTING && 'animate-pulse')} onClick={callStatus === CallStatus.ACTIVE ? () => setEndConfirmationOpen(true) : handleCall}>
                         {callStatus === CallStatus.ACTIVE
                             ? <Square size={15} fill="currentColor" />
                             : callStatus === CallStatus.CONNECTING
@@ -226,6 +227,54 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
                     )}
                 </div>
             </section>
+
+            {endConfirmationOpen && (
+                <div className="fixed inset-0 z-[1000] grid place-items-center bg-black/55 p-5 backdrop-blur-md">
+                    <section
+                        className="w-full max-w-md rounded-3xl border border-border bg-card p-7 text-center text-card-foreground shadow-2xl"
+                        role="alertdialog"
+                        aria-modal="true"
+                        aria-labelledby="companion-end-title"
+                        aria-describedby="companion-end-description"
+                        onKeyDown={(event) => {
+                            if (event.key === "Escape") setEndConfirmationOpen(false);
+                        }}
+                    >
+                        <div className="mx-auto mb-4 grid size-16 place-items-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                            <CircleAlert size={30} aria-hidden="true" />
+                        </div>
+                        <span className="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-sm font-semibold text-amber-600 dark:text-amber-400">
+                            Session in progress
+                        </span>
+                        <h2 id="companion-end-title" className="mt-4 text-2xl font-bold text-foreground">
+                            End this session?
+                        </h2>
+                        <p id="companion-end-description" className="mt-2 text-muted-foreground">
+                            Your conversation will be saved to Recent Sessions, but you will need to start a new session to continue learning.
+                        </p>
+                        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                            <button
+                                type="button"
+                                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 px-5 font-semibold text-red-600 transition-colors hover:bg-red-500/15 dark:text-red-400"
+                                onClick={() => {
+                                    setEndConfirmationOpen(false);
+                                    handleDisconnect();
+                                }}
+                            >
+                                End session
+                            </button>
+                            <button
+                                type="button"
+                                className="btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5"
+                                autoFocus
+                                onClick={() => setEndConfirmationOpen(false)}
+                            >
+                                Continue session
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            )}
 
             <section className="transcript">
                 <div className="transcript-message no-scrollbar">
