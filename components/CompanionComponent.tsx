@@ -16,15 +16,17 @@ enum CallStatus {
     FINISHED = 'FINISHED',
 }
 
-const CompanionComponent = ({ companionId, subject, topic, name, userName, userImage, style, voice }: CompanionComponentProps) => {
+const CompanionComponent = ({ companionId, subject, topic, name, userName, userImage, style, voice, duration, onSessionTimerChange, onSessionEnd }: CompanionComponentProps) => {
     const [callStatus, setCallStatus] = useState<CallStatus>(CallStatus.INACTIVE);
     const [isSpeaking, setIsSpeaking] = useState(false);
     const [speechCycle, setSpeechCycle] = useState(0);
     const [isMuted, setIsMuted] = useState(false);
     const [messages, setMessages] = useState<SavedMessage[]>([]);
     const [sessionError, setSessionError] = useState<string | null>(null);
+    const [sessionStartedAt, setSessionStartedAt] = useState<number | null>(null);
 
     const lottieRef = useRef<LottieHandle>(null);
+    const autoEndTriggeredRef = useRef(false);
     const assistant = useMemo(
         () => configureAssistant(voice, style),
         [voice, style],
@@ -43,11 +45,21 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
     }, [isSpeaking, speechCycle])
 
     useEffect(() => {
-        const onCallStart = () => setCallStatus(CallStatus.ACTIVE);
+        const onCallStart = () => {
+            autoEndTriggeredRef.current = false;
+            setSessionStartedAt(Date.now());
+            setCallStatus(CallStatus.ACTIVE);
+            onSessionTimerChange?.(duration * 60);
+        };
 
         const onCallEnd = () => {
             setCallStatus(CallStatus.FINISHED);
-            addToSessionHistory(companionId)
+            setSessionStartedAt(null);
+            onSessionTimerChange?.(null);
+            onSessionEnd?.();
+            void addToSessionHistory(companionId).catch((error) => {
+                console.error("Failed to save session history", error);
+            });
         }
 
         const onMessage = (message: Message) => {
@@ -80,7 +92,29 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
             vapi.off('speech-start', onSpeechStart);
             vapi.off('speech-end', onSpeechEnd);
         }
-    }, [companionId])
+    }, [companionId, duration, onSessionEnd, onSessionTimerChange])
+
+    useEffect(() => {
+        if (callStatus !== CallStatus.ACTIVE || sessionStartedAt === null) return;
+
+        const updateRemainingTime = () => {
+            const endTime = sessionStartedAt + duration * 60 * 1000;
+            const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+            onSessionTimerChange?.(remaining);
+
+            if (remaining === 0 && !autoEndTriggeredRef.current) {
+                autoEndTriggeredRef.current = true;
+                void vapi.stop().catch((error) => {
+                    console.error("Failed to automatically end the session", error);
+                    setSessionError("The session could not be ended automatically. Please end it manually.");
+                });
+            }
+        };
+
+        updateRemainingTime();
+        const intervalId = window.setInterval(updateRemainingTime, 1000);
+        return () => window.clearInterval(intervalId);
+    }, [callStatus, duration, onSessionTimerChange, sessionStartedAt]);
 
     const toggleMicrophone = () => {
         const isMuted = vapi.isMuted();
@@ -123,7 +157,11 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
 
     const handleDisconnect = () => {
         setCallStatus(CallStatus.FINISHED)
-        vapi.stop()
+        void vapi.stop().catch((error) => {
+            console.error("Failed to end the session", error);
+            setSessionError("Unable to end the session. Please try again.");
+            setCallStatus(CallStatus.ACTIVE);
+        });
     }
 
     return (
