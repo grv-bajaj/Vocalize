@@ -2,7 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, History, TrendingUp } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  History,
+  TrendingUp,
+} from "lucide-react";
 import type {
   QuizHistoryAttempt,
   QuizTopicProgress,
@@ -18,6 +24,8 @@ const submittedAtFormatter = new Intl.DateTimeFormat("en-IN", {
   timeStyle: "short",
   timeZone: "Asia/Kolkata",
 });
+
+const PAGE_SIZE = 3;
 
 function ProgressChart({ attempts }: { attempts: QuizTopicProgress["attempts"] }) {
   const width = 300;
@@ -84,6 +92,7 @@ export function QuizHistoryView({
   progress,
 }: QuizHistoryViewProps) {
   const [topicFilter, setTopicFilter] = useState("all");
+  const [page, setPage] = useState(0);
 
   const topics = useMemo(
     () =>
@@ -102,6 +111,9 @@ export function QuizHistoryView({
     topicFilter === "all"
       ? history
       : history.filter((attempt) => attempt.topicId === topicFilter);
+  const pageCount = Math.ceil(filteredHistory.length / PAGE_SIZE);
+  const start = page * PAGE_SIZE;
+  const visibleHistory = filteredHistory.slice(start, start + PAGE_SIZE);
 
   return (
     <div className="quiz-history-layout">
@@ -164,7 +176,10 @@ export function QuizHistoryView({
             <span className="sr-only">Filter history by topic</span>
             <select
               value={topicFilter}
-              onChange={(event) => setTopicFilter(event.target.value)}
+              onChange={(event) => {
+                setTopicFilter(event.target.value);
+                setPage(0);
+              }}
             >
               <option value="all">All topics</option>
               {topics.map(([topicId, topicTitle]) => (
@@ -184,41 +199,87 @@ export function QuizHistoryView({
             </Link>
           </div>
         ) : (
-          <div className="quiz-history-table">
-            {filteredHistory.map((attempt) => (
-              <Link
-                href={`/quiz/attempts/${attempt.id}`}
-                className="quiz-history-row"
-                key={attempt.id}
-              >
-                <div>
-                  <span className="quiz-history-subject">
-                    {attempt.subject}
+          <>
+            <div className="quiz-history-table">
+              {visibleHistory.map((attempt) => (
+                <Link
+                  href={`/quiz/attempts/${attempt.id}`}
+                  className="quiz-history-row"
+                  key={attempt.id}
+                >
+                  <div>
+                    <span className="quiz-history-subject">
+                      {attempt.subject}
+                    </span>
+                    <strong>{attempt.topicTitle}</strong>
+                  </div>
+                  <div>
+                    <span>Score</span>
+                    <strong>{attempt.score}/{attempt.totalQuestions}</strong>
+                  </div>
+                  <div>
+                    <span>Percentage</span>
+                    <strong>{attempt.percentage}%</strong>
+                  </div>
+                  <div>
+                    <span>Submitted</span>
+                    <strong>
+                      <time dateTime={attempt.submittedAt}>
+                        {submittedAtFormatter.format(
+                          new Date(attempt.submittedAt),
+                        )}
+                      </time>
+                    </strong>
+                  </div>
+                  <ArrowUpRight size={16} />
+                </Link>
+              ))}
+            </div>
+            {pageCount > 1 && (
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-4 max-sm:flex-col">
+                <p className="text-sm text-muted-foreground">
+                  Showing {start + 1}-
+                  {Math.min(start + PAGE_SIZE, filteredHistory.length)} of{" "}
+                  {filteredHistory.length} attempts
+                </p>
+                <nav
+                  aria-label="Quiz history pagination"
+                  className="flex items-center gap-2"
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPage((current) => Math.max(current - 1, 0))
+                    }
+                    disabled={page === 0}
+                    aria-label="Previous quiz attempts"
+                    className="flex size-9 items-center justify-center rounded-full border border-border transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <span
+                    aria-live="polite"
+                    className="min-w-16 text-center text-sm"
+                  >
+                    Page {page + 1} of {pageCount}
                   </span>
-                  <strong>{attempt.topicTitle}</strong>
-                </div>
-                <div>
-                  <span>Score</span>
-                  <strong>{attempt.score}/{attempt.totalQuestions}</strong>
-                </div>
-                <div>
-                  <span>Percentage</span>
-                  <strong>{attempt.percentage}%</strong>
-                </div>
-                <div>
-                  <span>Submitted</span>
-                  <strong>
-                    <time dateTime={attempt.submittedAt}>
-                      {submittedAtFormatter.format(
-                        new Date(attempt.submittedAt),
-                      )}
-                    </time>
-                  </strong>
-                </div>
-                <ArrowUpRight size={16} />
-              </Link>
-            ))}
-          </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPage((current) =>
+                        Math.min(current + 1, pageCount - 1),
+                      )
+                    }
+                    disabled={page === pageCount - 1}
+                    aria-label="Next quiz attempts"
+                    className="flex size-9 items-center justify-center rounded-full border border-border transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </nav>
+              </div>
+            )}
+          </>
         )}
       </section>
     </div>
