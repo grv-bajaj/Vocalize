@@ -14,15 +14,15 @@ const Navbar = () => {
           <Image
             src="/images/icon.png"
             alt="Vocalize"
-            width={136}
-            height={44}
+            width={120}
+            height={39}
             className="dark:hidden"
           />
           <Image
             src="/images/icon_dark.png"
             alt="Vocalize"
-            width={136}
-            height={44}
+            width={120}
+            height={39}
             className="hidden dark:block"
           />
         </div>
@@ -39,7 +39,7 @@ const Navbar = () => {
           <Show when="signed-in">
             <div className="flex items-center gap-4">
               <SubscriptionBadge />
-              <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#fe5933] p-0.5">
+              <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#fe5933] p-0.5">
                 <UserButton />
               </div>
             </div>
