@@ -4,15 +4,14 @@ import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const shouldUseDark = savedTheme ? savedTheme === "dark" : prefersDark;
+    const frame = window.requestAnimationFrame(() => {
+      setIsDark(document.documentElement.classList.contains("dark"));
+    });
 
-    document.documentElement.classList.toggle("dark", shouldUseDark);
-    requestAnimationFrame(() => setIsDark(shouldUseDark));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const toggleTheme = () => {
