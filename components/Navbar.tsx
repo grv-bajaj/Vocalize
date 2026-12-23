@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import NavItems from "./NavItems";
 import SubscriptionBadge from "./SubscriptionBadge";
@@ -6,25 +5,13 @@ import ThemeToggle from "./ThemeToggle";
 import { SignInButton, Show, UserButton } from "@clerk/nextjs";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
+import VocalizeLogo from "./VocalizeLogo";
 
 const Navbar = () => {
   return (
     <header className="navbar">
       <Link href="/" className="navbar-brand" aria-label="Vocalize home">
-        <Image
-          src="/images/icon.png"
-          alt="Vocalize"
-          width={120}
-          height={39}
-          className="dark:hidden"
-        />
-        <Image
-          src="/images/icon_dark.png"
-          alt="Vocalize"
-          width={120}
-          height={39}
-          className="hidden dark:block"
-        />
+        <VocalizeLogo width={120} />
       </Link>
       <div className="navbar-content">
         <Suspense fallback={null}>

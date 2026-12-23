@@ -1,4 +1,4 @@
-import Image from "next/image";
+import VocalizeLogo from "@/components/VocalizeLogo";
 
 export default function QuizHistoryLoading() {
   return (
@@ -12,22 +12,7 @@ export default function QuizHistoryLoading() {
         role="status"
         aria-label="Loading quiz history"
       >
-        <Image
-          src="/images/icon.png"
-          alt="Vocalize"
-          width={272}
-          height={88}
-          className="dark:hidden"
-          priority
-        />
-        <Image
-          src="/images/icon_dark.png"
-          alt="Vocalize"
-          width={272}
-          height={88}
-          className="hidden dark:block"
-          priority
-        />
+        <VocalizeLogo width={272} priority />
       </div>
       <style>{`
         @keyframes logo-breathe {
