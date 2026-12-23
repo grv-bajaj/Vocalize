@@ -276,12 +276,12 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
                 </div>
             )}
 
-            <section className="transcript">
-                <div className="transcript-message no-scrollbar">
-                    {messages.map((message, index) => {
+            <section className="transcript" aria-label="Recent conversation transcript">
+                <div className="transcript-message" aria-live="polite">
+                    {messages.slice(0, 3).map((message, index) => {
                         if(message.role === 'assistant') {
                             return (
-                                <p key={index} className="max-sm:text-sm">
+                                <p key={index} className="transcript-line max-sm:text-sm">
                                     {
                                         name
                                             .split(' ')[0]
@@ -290,14 +290,13 @@ const CompanionComponent = ({ companionId, subject, topic, name, userName, userI
                                 </p>
                             )
                         } else {
-                           return <p key={index} className="text-primary max-sm:text-sm">
+                           return <p key={index} className="transcript-line text-primary max-sm:text-sm">
                                 {userName}: {message.content}
                             </p>
                         }
                     })}
                 </div>
 
-                <div className="transcript-fade" />
             </section>
         </section>
     )
