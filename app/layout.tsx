@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import { ClerkProvider } from "@clerk/nextjs";
 import HomeNavigationIntro from "@/components/HomeNavigationIntro";
+import { Suspense } from "react";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -35,7 +36,9 @@ export default function RootLayout({
         <ClerkProvider appearance={{ variables: { colorPrimary: '#fe5933'}} }>
           <Navbar />
           {children}
-          <HomeNavigationIntro />
+          <Suspense fallback={null}>
+            <HomeNavigationIntro />
+          </Suspense>
         </ClerkProvider>
       </body>
     </html>
