@@ -206,6 +206,53 @@ body {
   .home-section {
     @apply flex gap-4 justify-between items-start w-full max-lg:flex-col-reverse max-lg:items-center;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .home-page-heading {
+      animation: home-wave-arrive 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .home-page-companions > .companion-card {
+      animation: home-wave-arrive 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .home-page-companions > .companion-card:nth-child(1) {
+      animation-delay: 80ms;
+    }
+
+    .home-page-companions > .companion-card:nth-child(2) {
+      animation-delay: 170ms;
+    }
+
+    .home-page-companions > .companion-card:nth-child(3) {
+      animation-delay: 260ms;
+    }
+
+    .home-page-content-column {
+      animation: home-wave-arrive 760ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+    }
+
+    .home-page-content > .cta-section {
+      animation: home-wave-arrive 760ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both;
+    }
+  }
+
+  @keyframes home-wave-arrive {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0) scale(0.985);
+    }
+
+    68% {
+      opacity: 1;
+      transform: translate3d(0, -3px, 0) scale(1.002);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
   .home-content-column {
     display: flex;
     width: 66.666%;

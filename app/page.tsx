@@ -36,15 +36,15 @@ const Page = async () => {
   const quizProgress = progressResult.ok ? progressResult.data : [];
 
   return (
-    <main>
-      <div className="page-heading">
+    <main className="home-page-motion">
+      <div className="page-heading home-page-heading">
         <div className="page-heading-icon"><Sparkles size={20} /></div>
         <div>
           <p className="page-heading-eyebrow">Recommended for you</p>
           <h1>Popular Companions</h1>
         </div>
       </div>
-      <section className='home-section'>
+      <section className="home-section home-page-companions">
         {companions.map((companion) => (
           <CompanionCard
             key={`${companion.id}-${companion.bookmarked}`}
@@ -54,8 +54,8 @@ const Page = async () => {
         ))}
       </section>
 
-      <section className='home-section'>
-        <div className="home-content-column">
+      <section className="home-section home-page-content">
+        <div className="home-content-column home-page-content-column">
           {recentSessionsCompanions.length > 0 ? (
             <HomeRecentSessions companions={recentSessionsCompanions} />
           ) : (
