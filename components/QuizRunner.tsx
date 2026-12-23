@@ -488,64 +488,108 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
 
   if (!hasStarted) {
     return (
-      <section className="mx-auto flex w-full max-w-2xl flex-col gap-6 rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-xl sm:p-8">
-        <div>
-          <p className="page-heading-eyebrow">{quiz.subject}</p>
-          <h1 className="mt-2">{quiz.topicTitle}</h1>
-          <p className="mt-2 text-muted-foreground">
-            Review the quiz rules before starting. The timer begins when you
-            confirm.
-          </p>
-        </div>
+      <section className="mx-auto flex w-full max-w-3xl flex-col gap-8 py-6 sm:gap-10 sm:py-10">
+        <header className="flex items-start gap-4 sm:gap-6">
+          <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#fe5933]/10 text-[#fe5933] sm:size-16">
+            <Maximize size={27} aria-hidden="true" />
+          </div>
+          <div>
+            <p className="page-heading-eyebrow">{quiz.subject} · Timed quiz</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              {quiz.topicTitle}
+            </h1>
+            <p className="mt-2 max-w-xl text-muted-foreground">
+              Take a moment to review the rules. Your timer starts only after
+              fullscreen is active.
+            </p>
+          </div>
+        </header>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4">
-            <Clock className="text-[#fe5933]" aria-hidden="true" />
+        <div className="grid grid-cols-2 gap-y-5 border-y border-border py-5 sm:grid-cols-3 sm:gap-0">
+          <div className="flex items-center gap-3 sm:border-r sm:border-border sm:px-5 sm:first:pl-0">
+            <Clock className="shrink-0 text-[#fe5933]" aria-hidden="true" />
             <div>
               <p className="font-bold">{QUIZ_DURATION_SECONDS / 60} minutes</p>
               <p className="text-sm text-muted-foreground">Time limit</p>
             </div>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4">
-            <CircleAlert className="text-[#fe5933]" aria-hidden="true" />
+          <div className="flex items-center gap-3 sm:border-r sm:border-border sm:px-5">
+            <Check className="shrink-0 text-[#fe5933]" aria-hidden="true" />
             <div>
               <p className="font-bold">{quiz.questionCount} questions</p>
+              <p className="text-sm text-muted-foreground">One attempt</p>
+            </div>
+          </div>
+          <div className="col-span-2 flex items-center gap-3 sm:col-span-1 sm:pl-5">
+            <CircleAlert className="shrink-0 text-[#fe5933]" aria-hidden="true" />
+            <div>
+              <p className="font-bold">Focus monitored</p>
               <p className="text-sm text-muted-foreground">
-                Answers auto-submit when time runs out
+                Third switch submits
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#fe5933]/25 bg-[#fe5933]/5 p-4">
-          <div className="mb-2 flex items-center gap-2 font-bold">
-            <Maximize size={17} className="text-[#fe5933]" aria-hidden="true" />
-            Focus rules
+        <div className="space-y-5">
+          <div>
+            <p className="page-heading-eyebrow">Before you begin</p>
+            <h2 className="mt-1 text-xl font-bold">A few things to know</h2>
           </div>
-          <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-            <li>Fullscreen will be requested when you start.</li>
-            <li>The quiz cannot begin until fullscreen is active.</li>
-            <li>The timer keeps running if you switch tabs or windows.</li>
-            <li>
-              The first two switches show warnings; a third switch
-              automatically submits your current answers.
+          <ol className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            <li className="flex items-start gap-3">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#fe5933]/10 text-sm font-bold text-[#fe5933]">
+                01
+              </span>
+              <p className="pt-1 text-sm text-muted-foreground">
+                The quiz opens in fullscreen. You must return to fullscreen to
+                continue answering if you exit it.
+              </p>
             </li>
-            <li>
-              Browsers cannot block tab switching, but this quiz can detect it.
+            <li className="flex items-start gap-3">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#fe5933]/10 text-sm font-bold text-[#fe5933]">
+                02
+              </span>
+              <p className="pt-1 text-sm text-muted-foreground">
+                The {QUIZ_DURATION_SECONDS / 60}-minute timer keeps running
+                while you are away and answers submit when time expires.
+              </p>
             </li>
-          </ul>
+            <li className="flex items-start gap-3">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#fe5933]/10 text-sm font-bold text-[#fe5933]">
+                03
+              </span>
+              <p className="pt-1 text-sm text-muted-foreground">
+                Your first two tab or window switches show a warning. A third
+                switch submits your current answers.
+              </p>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#fe5933]/10 text-sm font-bold text-[#fe5933]">
+                04
+              </span>
+              <p className="pt-1 text-sm text-muted-foreground">
+                Browsers cannot block tab switching, but this quiz detects it
+                and applies the warning limit.
+              </p>
+            </li>
+          </ol>
         </div>
 
         {fullscreenNotice && (
-          <p className="quiz-submit-error" role="alert">
+          <p className="border-l-2 border-[#fe5933] pl-4 text-sm text-red-600 dark:text-red-400" role="alert">
             {fullscreenNotice}
           </p>
         )}
 
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            Ready when you are. The clock starts on entry.
+          </p>
+          <div className="flex flex-col-reverse gap-3 sm:flex-row">
           <button
             type="button"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-background px-5 font-semibold text-foreground transition-colors hover:bg-muted"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl px-5 font-semibold text-foreground transition-colors hover:text-[#fe5933]"
             onClick={() => router.push("/quiz")}
             disabled={isStarting}
           >
@@ -564,6 +608,7 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
                 ? "Try fullscreen again"
                 : "Enter fullscreen & start"}
           </button>
+          </div>
         </div>
       </section>
     );
