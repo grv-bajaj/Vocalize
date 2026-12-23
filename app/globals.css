@@ -252,7 +252,7 @@ body {
     gap: 20px;
     isolation: isolate;
     margin: 12px auto 0;
-    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    border: 1px solid color-mix(in srgb, #fe5933 28%, var(--border));
     border-radius: 22px;
     padding: 8px 12px;
     background: color-mix(in srgb, var(--background) 78%, transparent);
@@ -262,57 +262,12 @@ body {
       inset 0 1px 0 rgb(255 255 255 / 45%);
     backdrop-filter: blur(24px) saturate(1.4);
     -webkit-backdrop-filter: blur(24px) saturate(1.4);
-    animation: navbar-arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-  }
-
-  .navbar::after {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: linear-gradient(
-      118deg,
-      rgb(254 89 51 / 13%),
-      transparent 30%,
-      rgb(255 145 77 / 10%) 55%,
-      transparent 76%,
-      rgb(252 204 65 / 12%)
-    );
-    background-size: 240% 240%;
-    content: "";
-    pointer-events: none;
-    animation: navbar-spectrum 11s ease-in-out infinite alternate;
   }
 
   .dark .navbar {
     box-shadow:
       0 16px 42px -30px rgb(0 0 0 / 80%),
       inset 0 1px 0 rgb(255 255 255 / 9%);
-  }
-
-  .navbar::before {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border: 1px solid transparent;
-    border-radius: inherit;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgb(254 89 51 / 82%),
-      rgb(252 204 65 / 88%),
-      rgb(255 255 255 / 78%),
-      rgb(254 89 51 / 82%),
-      transparent
-    ) border-box;
-    background-size: 240% 100%;
-    content: "";
-    pointer-events: none;
-    animation: navbar-shine 6s ease-in-out infinite;
-    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
   }
 
   .navbar-brand {
@@ -425,7 +380,6 @@ body {
     border-color: transparent;
     background: transparent;
     box-shadow: none;
-    animation: none;
   }
 
   .navbar-links.is-hovering .nav-item[aria-current="page"] {
@@ -438,10 +392,6 @@ body {
 
   .nav-item.is-highlighted svg {
     transform: scale(1.08);
-  }
-
-  .nav-item[aria-current="page"] svg {
-    animation: navbar-icon-pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
   .navbar-actions {
@@ -467,7 +417,6 @@ body {
     padding: 2px;
     background: color-mix(in srgb, var(--card) 70%, transparent);
     transition: transform 220ms ease, box-shadow 220ms ease;
-    animation: navbar-control-glow 8s ease-in-out infinite;
   }
 
   .navbar-user:hover {
@@ -496,7 +445,6 @@ body {
       background-color 180ms ease,
       border-color 180ms ease,
       transform 180ms ease;
-    animation: navbar-control-glow 7s ease-in-out infinite;
   }
 
   .theme-toggle-button:hover {
@@ -504,10 +452,6 @@ body {
     border-color: color-mix(in srgb, #fe5933 42%, var(--border));
     background: color-mix(in srgb, #fe5933 8%, var(--card));
     box-shadow: 0 0 15px -7px rgb(254 89 51 / 75%);
-  }
-
-  .theme-toggle-icon {
-    animation: navbar-icon-pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
   .navbar-plan-badge {
@@ -531,8 +475,7 @@ body {
     border: 1px solid #fe5933;
     border-radius: 999px;
     padding: 0 14px;
-    background: linear-gradient(110deg, #fe5933, #f04428, #fb923c, #fe5933);
-    background-size: 240% 100%;
+    background: linear-gradient(135deg, #fe5933, #f04428);
     color: white;
     font-size: 13px;
     font-weight: 750;
@@ -541,7 +484,6 @@ body {
       0 8px 20px -13px rgb(254 89 51 / 90%),
       inset 0 1px 0 rgb(255 255 255 / 35%);
     transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
-    animation: navbar-signin-sheen 5s ease-in-out infinite;
   }
 
   .btn-signin:hover {
@@ -558,77 +500,6 @@ body {
 
   .btn-signin:hover svg {
     transform: translateX(3px);
-  }
-
-  @keyframes navbar-arrive {
-    from {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.985);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  @keyframes navbar-shine {
-    0%,
-    100% {
-      background-position: 100% center;
-      opacity: 0.45;
-    }
-
-    50% {
-      background-position: 0% center;
-      opacity: 1;
-    }
-  }
-
-  @keyframes navbar-spectrum {
-    from {
-      background-position: 0% 35%;
-    }
-
-    to {
-      background-position: 100% 65%;
-    }
-  }
-
-  @keyframes navbar-control-glow {
-    0%,
-    100% {
-      border-color: color-mix(in srgb, #fe5933 48%, var(--border));
-      box-shadow: 0 0 0 0 rgb(254 89 51 / 0%);
-    }
-
-    50% {
-      border-color: color-mix(in srgb, #fccc41 48%, var(--border));
-      box-shadow: 0 0 12px -8px rgb(252 204 65 / 70%);
-    }
-  }
-
-  @keyframes navbar-signin-sheen {
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  @keyframes navbar-icon-pop {
-    from {
-      opacity: 0.5;
-      transform: scale(0.72) rotate(-12deg);
-    }
-
-    to {
-      opacity: 1;
-      transform: scale(1) rotate(0);
-    }
   }
 
   .companion-list {
@@ -2115,19 +1986,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .navbar,
-  .navbar::before,
-  .navbar::after,
-  .navbar-links,
-  .nav-active-indicator,
-  .nav-item[aria-current="page"] svg,
-  .theme-toggle-icon,
-  .theme-toggle-button,
-  .navbar-user,
-  .btn-signin {
-    animation: none;
-  }
-
   .navbar *,
   .navbar *::before,
   .navbar *::after {
