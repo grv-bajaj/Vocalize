@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Maximize,
   Send,
 } from "lucide-react";
 import type { QuizStarted } from "@/lib/actions/quiz.actions";
@@ -35,6 +36,9 @@ function formatTime(seconds: number): string {
 
 export function QuizRunner({ quiz }: QuizRunnerProps) {
   const router = useRouter();
+  const [hasStarted, setHasStarted] = useState(false);
+  const [isStarting, setIsStarting] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<string | null>>(
     () => Array.from({ length: quiz.questions.length }, () => null),
@@ -42,9 +46,15 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
   const [attemptStartedAt, setAttemptStartedAt] = useState(quiz.startedAt);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [fullscreenNotice, setFullscreenNotice] = useState<string | null>(null);
   const [remainingSeconds, setRemainingSeconds] = useState(
     QUIZ_DURATION_SECONDS,
   );
+  const [tabWarningOpen, setTabWarningOpen] = useState(false);
+  const [focusViolationCount, setFocusViolationCount] = useState(0);
+  const [autoSubmitReason, setAutoSubmitReason] = useState<
+    "time-limit" | "tab-switch" | null
+  >(null);
   const [submitConfirmationOpen, setSubmitConfirmationOpen] = useState(false);
   const [leaveConfirmation, setLeaveConfirmation] =
     useState<LeaveDestination | null>(null);
@@ -55,6 +65,60 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
   const backGuardEntryAdded = useRef(false);
   const allowBackNavigation = useRef(false);
   const pendingLeaveRef = useRef<LeaveDestination | null>(null);
+  const tabSwitchCount = useRef(0);
+  const isFocusAway = useRef(false);
+  const fullscreenRestoreButton = useRef<HTMLButtonElement>(null);
+
+  const requestQuizFullscreen = useCallback(async () => {
+    if (document.fullscreenElement) {
+      setIsFullscreen(true);
+      setFullscreenNotice(null);
+      return true;
+    }
+
+    if (!document.fullscreenEnabled) {
+      setIsFullscreen(false);
+      setFullscreenNotice(
+        "Fullscreen is unavailable in this browser. Use a browser that supports fullscreen to take this quiz.",
+      );
+      return false;
+    }
+
+    try {
+      await document.documentElement.requestFullscreen();
+      const enteredFullscreen = Boolean(document.fullscreenElement);
+      setIsFullscreen(enteredFullscreen);
+      setFullscreenNotice(
+        enteredFullscreen
+          ? null
+          : "Fullscreen did not activate. Select the button and allow fullscreen to continue.",
+      );
+      return enteredFullscreen;
+    } catch {
+      setIsFullscreen(false);
+      setFullscreenNotice(
+        "Fullscreen was not enabled. Select the button again and allow fullscreen to continue.",
+      );
+      return false;
+    }
+  }, []);
+
+  const exitQuizFullscreen = useCallback(async () => {
+    if (!document.fullscreenElement) {
+      setIsFullscreen(false);
+      return;
+    }
+
+    try {
+      await document.exitFullscreen();
+      setIsFullscreen(false);
+      setFullscreenNotice(null);
+    } catch {
+      setFullscreenNotice(
+        "Fullscreen could not be closed automatically. Press Esc to exit fullscreen.",
+      );
+    }
+  }, []);
 
   const answeredCount = answers.filter((answer) => answer !== null).length;
   const unansweredCount = quiz.questions.length - answeredCount;
@@ -66,6 +130,8 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
     backGuardEntryAdded.current = false;
     allowBackNavigation.current = false;
     pendingLeaveRef.current = null;
+    tabSwitchCount.current = 0;
+    isFocusAway.current = false;
 
     flushSync(() => {
       setCurrentIndex(0);
@@ -73,7 +139,11 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
       setAttemptStartedAt(new Date().toISOString());
       setIsSubmitting(false);
       setSubmitError(null);
+      setFullscreenNotice(null);
       setRemainingSeconds(QUIZ_DURATION_SECONDS);
+      setTabWarningOpen(false);
+      setFocusViolationCount(0);
+      setAutoSubmitReason(null);
       setSubmitConfirmationOpen(false);
       setLeaveConfirmation(null);
       setSavedAttemptId(null);
@@ -97,10 +167,11 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
     }
   }, []);
 
-  const confirmLeave = useCallback(() => {
+  const confirmLeave = useCallback(async () => {
     const destination = pendingLeaveRef.current;
     if (!destination) return;
 
+    await exitQuizFullscreen();
     resetQuizProgress();
 
     if (destination.kind === "back") {
@@ -117,7 +188,50 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
       allowBackNavigation.current = true;
       window.location.assign(url.href);
     }
-  }, [resetQuizProgress, router]);
+  }, [exitQuizFullscreen, resetQuizProgress, router]);
+
+  const beginQuiz = async () => {
+    if (isStarting || hasStarted) return;
+
+    setIsStarting(true);
+    const enteredFullscreen = await requestQuizFullscreen();
+    if (enteredFullscreen) {
+      setAttemptStartedAt(new Date().toISOString());
+      setHasStarted(true);
+    }
+    setIsStarting(false);
+  };
+
+  const restoreFullscreen = async () => {
+    if (isStarting) return;
+
+    setIsStarting(true);
+    const enteredFullscreen = await requestQuizFullscreen();
+    if (enteredFullscreen) setTabWarningOpen(false);
+    setIsStarting(false);
+  };
+
+  useEffect(() => {
+    const updateFullscreenState = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+
+    updateFullscreenState();
+    document.addEventListener("fullscreenchange", updateFullscreenState);
+    return () =>
+      document.removeEventListener("fullscreenchange", updateFullscreenState);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (document.fullscreenElement) {
+        void document.exitFullscreen().catch((error: unknown) => {
+          console.error("Unable to exit fullscreen after leaving the quiz.", error);
+        });
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     if (answeredCount === 0 || backGuardEntryAdded.current) return;
@@ -241,12 +355,16 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
   };
 
   const handleSubmit = useCallback(
-    async (automatic = false) => {
+    async (
+      automatic = false,
+      automaticReason: "time-limit" | "tab-switch" = "time-limit",
+    ) => {
       if (submissionStarted.current) return;
 
       if (automatic) {
         if (autoSubmissionStarted.current) return;
         autoSubmissionStarted.current = true;
+        setAutoSubmitReason(automaticReason);
       }
 
       setSubmitConfirmationOpen(false);
@@ -272,6 +390,7 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
 
         submitted = true;
         navigationAllowed.current = true;
+        await exitQuizFullscreen();
 
         if (automatic) {
           setSavedAttemptId(result.data.attemptId);
@@ -289,7 +408,7 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
         if (!submitted) submissionStarted.current = false;
       }
     },
-    [answers, attemptStartedAt, quiz, router],
+    [answers, attemptStartedAt, exitQuizFullscreen, quiz, router],
   );
 
   useEffect(() => {
@@ -303,6 +422,8 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
   }, [router, savedAttemptId]);
 
   useEffect(() => {
+    if (!hasStarted) return;
+
     const updateRemainingTime = () => {
       const remaining = getRemainingQuizSeconds(attemptStartedAt);
       setRemainingSeconds(remaining);
@@ -316,7 +437,43 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
       window.clearTimeout(initialUpdateId);
       window.clearInterval(intervalId);
     };
-  }, [attemptStartedAt, handleSubmit]);
+  }, [attemptStartedAt, handleSubmit, hasStarted]);
+
+  useEffect(() => {
+    if (!hasStarted || savedAttemptId || isSubmitting) return;
+
+    const recordFocusLoss = () => {
+      if (isFocusAway.current || submissionStarted.current) return;
+      isFocusAway.current = true;
+      tabSwitchCount.current += 1;
+      setFocusViolationCount(tabSwitchCount.current);
+
+      if (tabSwitchCount.current < 3) {
+        setTabWarningOpen(true);
+        return;
+      }
+
+      setTabWarningOpen(false);
+      void handleSubmit(true, "tab-switch");
+    };
+    const recordFocusReturn = () => {
+      isFocusAway.current = false;
+    };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") recordFocusLoss();
+      else recordFocusReturn();
+    };
+
+    window.addEventListener("blur", recordFocusLoss);
+    window.addEventListener("focus", recordFocusReturn);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      window.removeEventListener("blur", recordFocusLoss);
+      window.removeEventListener("focus", recordFocusReturn);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [handleSubmit, hasStarted, isSubmitting, savedAttemptId]);
 
   useEffect(() => {
     const handlePageShow = (event: PageTransitionEvent) => {
@@ -329,9 +486,119 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
 
   const question = quiz.questions[currentIndex];
 
+  if (!hasStarted) {
+    return (
+      <section className="mx-auto flex w-full max-w-2xl flex-col gap-6 rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-xl sm:p-8">
+        <div>
+          <p className="page-heading-eyebrow">{quiz.subject}</p>
+          <h1 className="mt-2">{quiz.topicTitle}</h1>
+          <p className="mt-2 text-muted-foreground">
+            Review the quiz rules before starting. The timer begins when you
+            confirm.
+          </p>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4">
+            <Clock className="text-[#fe5933]" aria-hidden="true" />
+            <div>
+              <p className="font-bold">{QUIZ_DURATION_SECONDS / 60} minutes</p>
+              <p className="text-sm text-muted-foreground">Time limit</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4">
+            <CircleAlert className="text-[#fe5933]" aria-hidden="true" />
+            <div>
+              <p className="font-bold">{quiz.questionCount} questions</p>
+              <p className="text-sm text-muted-foreground">
+                Answers auto-submit when time runs out
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[#fe5933]/25 bg-[#fe5933]/5 p-4">
+          <div className="mb-2 flex items-center gap-2 font-bold">
+            <Maximize size={17} className="text-[#fe5933]" aria-hidden="true" />
+            Focus rules
+          </div>
+          <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+            <li>Fullscreen will be requested when you start.</li>
+            <li>The quiz cannot begin until fullscreen is active.</li>
+            <li>The timer keeps running if you switch tabs or windows.</li>
+            <li>
+              The first two switches show warnings; a third switch
+              automatically submits your current answers.
+            </li>
+            <li>
+              Browsers cannot block tab switching, but this quiz can detect it.
+            </li>
+          </ul>
+        </div>
+
+        {fullscreenNotice && (
+          <p className="quiz-submit-error" role="alert">
+            {fullscreenNotice}
+          </p>
+        )}
+
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-background px-5 font-semibold text-foreground transition-colors hover:bg-muted"
+            onClick={() => router.push("/quiz")}
+            disabled={isStarting}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5"
+            onClick={() => void beginQuiz()}
+            disabled={isStarting}
+          >
+            <Maximize size={16} aria-hidden="true" />
+            {isStarting
+              ? "Entering fullscreen..."
+              : fullscreenNotice
+                ? "Try fullscreen again"
+                : "Enter fullscreen & start"}
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  const fullscreenGateOpen =
+    hasStarted && !isFullscreen && !savedAttemptId && !isSubmitting;
+
   return (
     <div className="quiz-runner">
-      <header className="quiz-runner-header">
+      <div
+        className="flex flex-col gap-4"
+        inert={fullscreenGateOpen}
+      >
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/25 bg-amber-500/5 px-4 py-2 text-sm"
+          role="status"
+          aria-live="polite"
+          aria-label={`Focus warnings used: ${Math.min(focusViolationCount, 2)} of 2. A third focus loss submits the quiz.`}
+        >
+          <span className="flex items-center gap-2 font-semibold">
+            <CircleAlert size={16} className="text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            Focus warnings
+          </span>
+          <span className="font-bold tabular-nums">
+            {Math.min(focusViolationCount, 2)} / 2 used
+          </span>
+          <span className="text-muted-foreground">
+            {focusViolationCount >= 3
+              ? "Submitting after the third focus loss..."
+              : "A third tab or window switch submits the quiz."}
+          </span>
+        </div>
+
+        <header className="quiz-runner-header">
         <div>
           <p className="page-heading-eyebrow">{quiz.subject}</p>
           <h1>{quiz.topicTitle}</h1>
@@ -366,6 +633,12 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
           </button>
         </div>
       </header>
+
+      {fullscreenNotice && (
+        <p className="quiz-submit-error" role="status">
+          {fullscreenNotice}
+        </p>
+      )}
 
       <div
         className="quiz-progress"
@@ -470,6 +743,7 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
           <ChevronRight size={17} />
         </button>
       </footer>
+      </div>
 
       {submitConfirmationOpen && (
         <div className="fixed inset-0 z-[1000] grid place-items-center bg-black/55 p-5 backdrop-blur-md">
@@ -578,6 +852,103 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
         </div>
       )}
 
+      {tabWarningOpen && (
+        <div className="fixed inset-0 z-[1000] grid place-items-center bg-black/55 p-5 backdrop-blur-md">
+          <section
+            className="w-full max-w-md rounded-3xl border border-amber-500/30 bg-card p-7 text-center text-card-foreground shadow-2xl"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="quiz-focus-warning-title"
+            aria-describedby="quiz-focus-warning-description"
+          >
+            <div className="mx-auto mb-4 grid size-16 place-items-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+              <CircleAlert size={30} aria-hidden="true" />
+            </div>
+            <span className="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-sm font-semibold text-amber-600 dark:text-amber-400">
+              Focus warning
+            </span>
+            <h2
+              id="quiz-focus-warning-title"
+              className="mt-4 text-2xl font-bold text-foreground"
+            >
+              You left the quiz
+            </h2>
+            <p
+              id="quiz-focus-warning-description"
+              className="mt-2 text-muted-foreground"
+            >
+              This is warning {Math.min(focusViolationCount, 2)} of 2. A third
+              tab or window switch automatically submits your current answers.
+              The timer is still running.
+            </p>
+            <button
+              type="button"
+              className="btn-primary mt-6 inline-flex min-h-11 items-center justify-center rounded-xl px-5"
+              autoFocus
+              onClick={() => setTabWarningOpen(false)}
+            >
+              Return to quiz
+            </button>
+          </section>
+        </div>
+      )}
+
+      {fullscreenGateOpen && (
+        <div className="fixed inset-0 z-[1100] grid place-items-center bg-black/70 p-5 backdrop-blur-md">
+          <section
+            className="w-full max-w-md rounded-3xl border border-[#fe5933]/35 bg-card p-7 text-center text-card-foreground shadow-2xl"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="quiz-fullscreen-title"
+            aria-describedby="quiz-fullscreen-description"
+            onKeyDown={(event) => {
+              if (event.key === "Tab") {
+                event.preventDefault();
+                fullscreenRestoreButton.current?.focus();
+              }
+            }}
+          >
+            <div className="mx-auto mb-4 grid size-16 place-items-center rounded-2xl bg-[#fe5933]/10 text-[#fe5933]">
+              <Maximize size={30} aria-hidden="true" />
+            </div>
+            <span className="inline-flex rounded-full bg-[#fe5933]/10 px-3 py-1 text-sm font-semibold text-[#fe5933]">
+              Quiz paused
+            </span>
+            <h2
+              id="quiz-fullscreen-title"
+              className="mt-4 text-2xl font-bold text-foreground"
+            >
+              Return to fullscreen
+            </h2>
+            <p
+              id="quiz-fullscreen-description"
+              className="mt-2 text-muted-foreground"
+            >
+              You cannot answer or navigate the quiz outside fullscreen. The
+              timer continues while paused. Use the button below to resume.
+              {focusViolationCount > 0 &&
+                ` You have used ${Math.min(focusViolationCount, 2)} of 2 focus warnings; a third switch will submit your answers.`}
+            </p>
+            {fullscreenNotice && (
+              <p className="mt-3 text-sm text-red-600 dark:text-red-400" role="alert">
+                {fullscreenNotice}
+              </p>
+            )}
+            <button
+              ref={fullscreenRestoreButton}
+              type="button"
+              className="btn-primary mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5"
+              autoFocus
+              disabled={isStarting}
+              onClick={() => void restoreFullscreen()}
+            >
+              <Maximize size={16} aria-hidden="true" />
+              {isStarting ? "Restoring fullscreen..." : "Resume in fullscreen"}
+            </button>
+          </section>
+        </div>
+      )}
+
       {savedAttemptId && (
         <div className="fixed inset-0 z-[1000] grid place-items-center bg-black/55 p-5 backdrop-blur-md">
           <section
@@ -598,14 +969,17 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
               id="quiz-time-up-title"
               className="mt-4 text-2xl font-bold text-foreground"
             >
-              Time&apos;s up!
+              {autoSubmitReason === "tab-switch"
+                ? "Quiz submitted"
+                : "Time&apos;s up!"}
             </h2>
             <p
               id="quiz-time-up-description"
               className="mt-2 text-muted-foreground"
             >
-              Your answers have been submitted and saved. We&apos;ll take you
-              to your result in 5 seconds.
+              {autoSubmitReason === "tab-switch"
+                ? "Your answers were automatically submitted after a second tab or window switch. We'll take you to your result in 5 seconds."
+                : "Your answers have been submitted and saved. We&apos;ll take you to your result in 5 seconds."}
             </p>
           </section>
         </div>
