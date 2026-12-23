@@ -1,5 +1,10 @@
 import {PricingTable} from "@clerk/nextjs";
 import { Crown, Sparkles, Zap } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Plans & Membership",
+};
 
 const Subscription = () => {
     return (

@@ -3,6 +3,11 @@ import { QuizTopicList } from "@/components/QuizTopicList";
 import { ClipboardCheck } from "lucide-react";
 import Link from "next/link";
 import { History } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Quiz Library",
+};
 
 export default async function QuizPage() {
   const result = await getQuizTopics();

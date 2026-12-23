@@ -17,6 +17,11 @@ import CompanionsList from "@/components/CompanionsList";
 import { GraduationCap, Trophy } from "lucide-react";
 import { getAttemptHistory, getProgress } from "@/lib/actions/quiz.actions";
 import { JourneyQuizInsights } from "@/components/JourneyQuizInsights";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "My Learning Journey",
+};
 
 const Profile = async () => {
   const user = await currentUser();

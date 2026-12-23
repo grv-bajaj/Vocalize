@@ -3,6 +3,11 @@ import { QuizRunner } from "@/components/QuizRunner";
 import { currentUser } from "@clerk/nextjs/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Quiz Session",
+};
 
 interface QuizTopicPageProps {
   params: Promise<{ topicId: string }>;

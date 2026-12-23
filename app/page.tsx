@@ -9,6 +9,11 @@ import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { getAttemptHistory, getProgress } from "@/lib/actions/quiz.actions";
 import { HomeQuizCard } from "@/components/HomeQuizCard";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "AI Voice Learning | Vocalize",
+};
 
 const Page = async () => {
   const [{ userId }, companions] = await Promise.all([

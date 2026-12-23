@@ -7,6 +7,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { Library, Plus } from "lucide-react";
 import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Companion Library",
+};
 
 const CompanionsLibrary = async ({ searchParams }: SearchParams) => {
     const filters = await searchParams;

@@ -2,9 +2,21 @@ import {getCompanion} from "@/lib/actions/companion.actions";
 import {currentUser} from "@clerk/nextjs/server";
 import {redirect} from "next/navigation";
 import CompanionSessionView from "@/components/CompanionSessionView";
+import type { Metadata } from "next";
 
 interface CompanionSessionPageProps {
     params: Promise<{ id: string}>;
+}
+
+export async function generateMetadata({
+    params,
+}: CompanionSessionPageProps): Promise<Metadata> {
+    const { id } = await params;
+    const companion = await getCompanion(id);
+
+    return {
+        title: companion?.name ? `${companion.name} Voice Lesson` : "Voice Lesson",
+    };
 }
 
 const CompanionSession = async ({ params }: CompanionSessionPageProps) => {

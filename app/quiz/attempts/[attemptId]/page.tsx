@@ -5,6 +5,11 @@ import {
   getMindMap,
 } from "@/lib/actions/quiz.actions";
 import { QuizAttemptTabs } from "@/components/QuizAttemptTabs";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Quiz Results",
+};
 
 interface QuizAttemptPageProps {
   params: Promise<{ attemptId: string }>;

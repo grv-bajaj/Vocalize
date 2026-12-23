@@ -5,6 +5,11 @@ import {newCompanionPermissions} from "@/lib/actions/companion.actions";
 import Image from "next/image";
 import Link from "next/link";
 import { Bot, ShieldCheck, Sparkles } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Build a Companion",
+};
 
 const NewCompanion = async () => {
     const { userId } = await auth();

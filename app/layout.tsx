@@ -13,8 +13,14 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Vocalize",
+  title: {
+    default: "Vocalize | AI-Powered Learning",
+    template: "%s | Vocalize",
+  },
   description: "Real-time AI Teaching Platform",
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
