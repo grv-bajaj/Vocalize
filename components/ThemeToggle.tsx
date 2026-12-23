@@ -26,12 +26,14 @@ const ThemeToggle = () => {
     <button
       type="button"
       onClick={toggleTheme}
-      className="flex items-center gap-2 rounded-full border border-slate-400/60 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-500/60 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 max-sm:px-2"
+      className="theme-toggle-button"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={isDark}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {isDark ? <Sun size={15} strokeWidth={2.2} /> : <Moon size={15} strokeWidth={2.2} />}
-      <span className="max-sm:hidden">{isDark ? "Light" : "Dark"} mode</span>
+      {isDark
+        ? <Sun className="theme-toggle-icon" size={16} strokeWidth={2.2} />
+        : <Moon className="theme-toggle-icon" size={16} strokeWidth={2.2} />}
     </button>
   );
 };
