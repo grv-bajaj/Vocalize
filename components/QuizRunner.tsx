@@ -391,12 +391,7 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
         submitted = true;
         navigationAllowed.current = true;
         await exitQuizFullscreen();
-
-        if (automatic) {
-          setSavedAttemptId(result.data.attemptId);
-        } else {
-          router.push(`/quiz/attempts/${result.data.attemptId}`);
-        }
+        setSavedAttemptId(result.data.attemptId);
       } catch (error) {
         setSubmitError(
           error instanceof Error
@@ -408,7 +403,7 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
         if (!submitted) submissionStarted.current = false;
       }
     },
-    [answers, attemptStartedAt, exitQuizFullscreen, quiz, router],
+    [answers, attemptStartedAt, exitQuizFullscreen, quiz],
   );
 
   useEffect(() => {
@@ -1001,8 +996,8 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
             role="dialog"
             aria-live="assertive"
             aria-modal="true"
-            aria-labelledby="quiz-time-up-title"
-            aria-describedby="quiz-time-up-description"
+            aria-labelledby="quiz-submission-title"
+            aria-describedby="quiz-submission-description"
           >
             <div className="mx-auto mb-4 grid size-16 place-items-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <CircleCheck size={32} aria-hidden="true" />
@@ -1011,20 +1006,20 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
               Attempt saved
             </span>
             <h2
-              id="quiz-time-up-title"
+              id="quiz-submission-title"
               className="mt-4 text-2xl font-bold text-foreground"
             >
-              {autoSubmitReason === "tab-switch"
-                ? "Quiz submitted"
-                : "Time&apos;s up!"}
+              {autoSubmitReason === "time-limit"
+                ? "Time's up!"
+                : "Quiz submitted"}
             </h2>
             <p
-              id="quiz-time-up-description"
+              id="quiz-submission-description"
               className="mt-2 text-muted-foreground"
             >
               {autoSubmitReason === "tab-switch"
-                ? "Your answers were automatically submitted after a second tab or window switch. We'll take you to your result in 5 seconds."
-                : "Your answers have been submitted and saved. We&apos;ll take you to your result in 5 seconds."}
+                ? "Your answers were automatically submitted after a third tab or window switch. We'll take you to your result in 5 seconds."
+                : "Your answers have been submitted and saved. We'll take you to your result in 5 seconds."}
             </p>
           </section>
         </div>
