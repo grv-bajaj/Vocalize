@@ -42,7 +42,7 @@ export default function RootLayout({
         <ClerkProvider appearance={{ variables: { colorPrimary: '#fe5933'}} }>
           <HomeFirstLoadIntro />
           <Navbar />
-          <Suspense fallback={children}>
+          <Suspense fallback={null}>
             <RoutePageMotion>{children}</RoutePageMotion>
           </Suspense>
         </ClerkProvider>
